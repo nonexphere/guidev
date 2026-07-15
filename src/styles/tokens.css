@@ -1,0 +1,156 @@
+:root {
+  /* Background */
+  --bg-page: #080807;
+  --bg-surface-primary: #0c0c0b;
+  --bg-surface-secondary: #10100f;
+  --bg-surface-elevated: #141311;
+  --bg-surface-hover: #191714;
+  --bg-card: #0d0d0c;
+
+  /* Text */
+  --text-primary: #e8e1d5;
+  --text-secondary: #b9b0a3;
+  --text-muted: #8e877d;
+  --text-disabled: #615d57;
+  --text-inverse: #090909;
+
+  /* Accent */
+  --accent-primary: #b18a52;
+  --accent-secondary: #8d6d43;
+  --accent-soft: #6c5435;
+  --accent-highlight: #d0aa70;
+  --accent-glow: rgba(177, 138, 82, 0.22);
+  --accent-focus: #c49a61;
+
+  /* Borders */
+  --border-default: rgba(177, 138, 82, 0.32);
+  --border-subtle: rgba(232, 225, 213, 0.12);
+  --border-strong: rgba(177, 138, 82, 0.56);
+  --border-soft: rgba(177, 138, 82, 0.18);
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Manrope", Arial, sans-serif;
+
+  /* Desktop type */
+  --fs-hero-title: 76px;
+  --lh-hero-title: 0.98;
+  --ls-hero-title: -0.025em;
+  --fs-hero-subtitle: 26px;
+  --fs-hero-domains: 16px;
+  --fs-hero-body: 17px;
+  --fs-section-eyebrow: 12px;
+  --ls-section-eyebrow: 0.28em;
+  --fs-section-title: 44px;
+  --fs-feature-card-title: 24px;
+  --fs-content-card-title: 28px;
+  --fs-body: 15px;
+  --fs-button: 13px;
+  --ls-button: 0.08em;
+  --fs-nav: 14px;
+  --fs-supporting: 12px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --section-gap: 96px;
+
+  /* Layout */
+  --content-max: 1380px;
+  --content-pad: 48px;
+  --header-height: 88px;
+  --header-height-scrolled: 72px;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 5px;
+  --radius-lg: 6px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.26);
+  --shadow-glow: 0 0 36px rgba(177, 138, 82, 0.14);
+  --shadow-button-hover: 0 0 24px rgba(177, 138, 82, 0.18);
+
+  /* Motion */
+  --duration-fast: 160ms;
+  --duration-default: 280ms;
+  --duration-slow: 650ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Gradients */
+  --hero-overlay: linear-gradient(
+    180deg,
+    rgba(8, 8, 7, 0.12) 0%,
+    rgba(8, 8, 7, 0.45) 52%,
+    #080807 100%
+  );
+  --hero-overlay-mobile: linear-gradient(
+    180deg,
+    rgba(8, 8, 7, 0.12) 0%,
+    rgba(8, 8, 7, 0.72) 78%,
+    #080807 100%
+  );
+  --card-gradient: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.018),
+    rgba(255, 255, 255, 0.004)
+  );
+  --image-overlay: linear-gradient(
+    180deg,
+    transparent 25%,
+    rgba(8, 8, 7, 0.72) 100%
+  );
+  --radial-light: radial-gradient(
+    circle,
+    rgba(177, 138, 82, 0.3) 0%,
+    rgba(8, 8, 7, 0) 65%
+  );
+}
+
+@media (max-width: 1439px) {
+  :root {
+    --content-max: 1240px;
+  }
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --content-pad: 32px;
+    --section-gap: 80px;
+    --fs-hero-title: 56px;
+    --fs-hero-subtitle: 22px;
+    --fs-section-title: 36px;
+    --fs-content-card-title: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --content-pad: 16px;
+    --section-gap: 64px;
+    --header-height: 68px;
+    --fs-hero-title: 39px;
+    --ls-hero-title: -0.02em;
+    --fs-hero-subtitle: 18px;
+    --fs-hero-domains: 11px;
+    --fs-hero-body: 13px;
+    --fs-section-title: 30px;
+    --fs-feature-card-title: 18px;
+    --fs-content-card-title: 20px;
+    --fs-body: 12px;
+    --fs-button: 11px;
+    --ls-button: 0.06em;
+  }
+}

@@ -1,0 +1,160 @@
+import { useEffect, useId, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { navItems } from "../../content/home";
+import styles from "./Header.module.css";
+
+export function Header() {
+  const { pathname } = useLocation();
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuId = useId();
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 64);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.classList.toggle("menu-open", menuOpen);
+    if (menuOpen) {
+      closeBtnRef.current?.focus();
+    }
+    return () => document.body.classList.remove("menu-open");
+  }, [menuOpen]);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Tab" && menuRef.current) {
+        const focusable = menuRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled])',
+        );
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
+
+  return (
+    <>
+      <header
+        id="site-header"
+        className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}
+      >
+        <div className={`site-container ${styles.inner}`}>
+          <Link
+            to="/"
+            className={styles.logo}
+            aria-label="Página inicial de Guilherme Ferreira"
+          >
+            <img
+              src="/assets/brand/brand-symbol.png"
+              alt=""
+              width={38}
+              height={38}
+            />
+          </Link>
+
+          <nav className={styles.nav} aria-label="Principal">
+            <ul className={styles.navList}>
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    to={item.href}
+                    className={`${styles.navLink} ${
+                      isActive(item.href) ? styles.active : ""
+                    }`}
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className={styles.rightSlot} aria-hidden />
+
+          <button
+            type="button"
+            className={styles.menuButton}
+            aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={menuOpen}
+            aria-controls={menuId}
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            <img
+              src={
+                menuOpen
+                  ? "/assets/icons/close.png"
+                  : "/assets/icons/menu.png"
+              }
+              alt=""
+              width={22}
+              height={22}
+            />
+          </button>
+        </div>
+      </header>
+
+      <div
+        id={menuId}
+        ref={menuRef}
+        className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ""}`}
+        hidden={!menuOpen}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu de navegação"
+      >
+        <button
+          ref={closeBtnRef}
+          type="button"
+          className={styles.mobileClose}
+          aria-label="Fechar menu"
+          onClick={() => setMenuOpen(false)}
+        >
+          <img src="/assets/icons/close.png" alt="" width={22} height={22} />
+        </button>
+        <nav aria-label="Mobile">
+          <ul className={styles.mobileList}>
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <Link
+                  to={item.href}
+                  className={`${styles.mobileLink} ${
+                    isActive(item.href) ? styles.active : ""
+                  }`}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </>
+  );
+}

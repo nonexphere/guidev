@@ -1,0 +1,305 @@
+.hero {
+  position: relative;
+  min-height: 760px;
+  padding-top: 144px;
+  padding-bottom: 88px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bgImage {
+  position: absolute;
+  inset: 0;
+  background:
+    url("/assets/images/hero-horizon.webp") center 58% / cover no-repeat;
+  opacity: 0.72;
+}
+
+.bgOverlay {
+  position: absolute;
+  inset: 0;
+  background: var(--hero-overlay);
+}
+
+.bgStars {
+  position: absolute;
+  inset: 0;
+  background: url("/assets/textures/noise-stars.png") center top / cover
+    no-repeat;
+  opacity: 0.18;
+  mix-blend-mode: screen;
+}
+
+.bgRadial {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  width: 480px;
+  height: 480px;
+  background: var(--radial-light);
+  opacity: 0.9;
+}
+
+.bgGeometry {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  width: min(720px, 90vw);
+  height: min(720px, 90vw);
+  border-radius: 50%;
+  border: 1px solid rgba(177, 138, 82, 0.08);
+  box-shadow:
+    0 0 0 80px rgba(177, 138, 82, 0.02),
+    inset 0 0 80px rgba(177, 138, 82, 0.04);
+  opacity: 0.55;
+}
+
+.bgGeometry::before,
+.bgGeometry::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  border: 1px solid rgba(177, 138, 82, 0.06);
+}
+
+.bgGeometry::after {
+  inset: 28%;
+  border-color: rgba(177, 138, 82, 0.1);
+}
+
+.corner {
+  position: absolute;
+  top: 70px;
+  width: 120px;
+  height: auto;
+  opacity: 0.7;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cornerLeft {
+  left: max(12px, calc((100% - var(--content-max)) / 2 + 8px));
+}
+
+.cornerRight {
+  right: max(12px, calc((100% - var(--content-max)) / 2 + 8px));
+  transform: scaleX(1);
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 12px 0;
+}
+
+.emblemWrap {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emblem {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  animation: slow-spin 28s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(177, 138, 82, 0.2));
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emblem {
+    animation: none;
+  }
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero-title);
+  line-height: var(--lh-hero-title);
+  font-weight: 500;
+  letter-spacing: var(--ls-hero-title);
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.subtitle {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-size: var(--fs-hero-subtitle);
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--accent-primary);
+}
+
+.domains {
+  margin-top: 12px;
+  font-size: var(--fs-hero-domains);
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.dot {
+  color: var(--accent-secondary);
+}
+
+.divider {
+  width: 220px;
+  height: auto;
+  margin: 26px auto 0;
+  opacity: 0.9;
+}
+
+.description {
+  margin-top: 22px;
+  max-width: 720px;
+  font-size: var(--fs-hero-body);
+  line-height: 1.65;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.actions {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 720px;
+  flex-wrap: wrap;
+}
+
+.primaryCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.primaryBtn {
+  min-width: 220px;
+}
+
+.secondary {
+  min-width: 280px;
+}
+
+.supporting {
+  margin-top: 10px;
+  font-size: var(--fs-supporting);
+  color: var(--accent-secondary);
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 1023px) {
+  .hero {
+    min-height: auto;
+    padding-top: 110px;
+    padding-bottom: 64px;
+  }
+
+  .corner {
+    width: 72px;
+    top: 80px;
+    opacity: 0.45;
+  }
+
+  .emblemWrap,
+  .emblem {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    padding-top: 92px;
+    padding-bottom: 54px;
+  }
+
+  .bgImage {
+    background-image: url("/assets/images/hero-horizon-mobile.webp");
+    background-position: center bottom;
+  }
+
+  .bgOverlay {
+    background: var(--hero-overlay-mobile);
+  }
+
+  .corner {
+    display: none;
+  }
+
+  .emblemWrap,
+  .emblem {
+    width: 76px;
+    height: 76px;
+    margin-bottom: 12px;
+  }
+
+  .divider {
+    width: 160px;
+    margin-top: 18px;
+  }
+
+  .description {
+    line-height: 1.55;
+    padding: 0 4px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    max-width: 100%;
+  }
+
+  .primaryCol {
+    width: 100%;
+  }
+
+  .primaryBtn,
+  .secondary {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .supporting {
+    margin-top: 8px;
+    margin-bottom: 4px;
+  }
+}
