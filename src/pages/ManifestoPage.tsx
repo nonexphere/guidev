@@ -60,11 +60,11 @@ export function ManifestoPage() {
         </div>
       </section>
 
-      <blockquote className={`site-container ${styles.pullHero}`}>
-        {c.pullQuoteHero}
-      </blockquote>
+      <div className="site-container">
+        <blockquote className={styles.pullHero}>{c.pullQuoteHero}</blockquote>
+      </div>
 
-      <div className={`site-container ${styles.body}`}>
+      <div className={styles.body}>
         <aside className={styles.sidebar}>
           <nav className={styles.toc} aria-label={c.tocLabel}>
             <p className={styles.tocEyebrow}>{c.tocLabel}</p>
@@ -119,41 +119,45 @@ export function ManifestoPage() {
         </div>
       </div>
 
-      <section className={`site-container ${styles.values}`}>
-        <div className={styles.valuesHeader}>
-          <p>{c.principlesLabel}</p>
-        </div>
-        <div className={styles.valuesGrid}>
-          {c.principles.map((p) => (
-            <article key={p.id} className={styles.valueCard}>
-              <div className={styles.valueIcon} aria-hidden>
-                {p.icon.startsWith("/") ? (
-                  <img src={p.icon} alt="" width={36} height={36} />
-                ) : (
-                  p.icon
-                )}
-              </div>
-              <h3 className={styles.valueTitle}>{p.title}</h3>
-              <p className={styles.valueDesc}>{p.description}</p>
-            </article>
-          ))}
+      <section className={styles.values}>
+        <div className="site-container">
+          <div className={styles.valuesHeader}>
+            <p>{c.principlesLabel}</p>
+          </div>
+          <div className={styles.valuesGrid}>
+            {c.principles.map((p) => (
+              <article key={p.id} className={styles.valueCard}>
+                <div className={styles.valueIcon} aria-hidden>
+                  {p.icon.startsWith("/") ? (
+                    <img src={p.icon} alt="" width={40} height={40} />
+                  ) : (
+                    p.icon
+                  )}
+                </div>
+                <h3 className={styles.valueTitle}>{p.title}</h3>
+                <p className={styles.valueDesc}>{p.description}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
-      <div className={`site-container ${styles.cta}`}>
-        <div>
-          <p className={styles.ctaEyebrow}>{c.cta.eyebrow}</p>
-          <p className={styles.ctaDesc}>{c.cta.description}</p>
-        </div>
-        <div className={styles.ctaActions}>
-          {c.cta.actions.map((a, i) => (
-            <Button
-              key={a.href}
-              href={a.href}
-              label={a.label}
-              variant={i === 0 ? "gold_outline_emphasis" : "dark_outline"}
-            />
-          ))}
+      <div className="site-container">
+        <div className={styles.cta}>
+          <div>
+            <p className={styles.ctaEyebrow}>{c.cta.eyebrow}</p>
+            <p className={styles.ctaDesc}>{c.cta.description}</p>
+          </div>
+          <div className={styles.ctaActions}>
+            {c.cta.actions.map((a, i) => (
+              <Button
+                key={a.href}
+                href={a.href}
+                label={a.label}
+                variant={i === 0 ? "gold_outline_emphasis" : "dark_outline"}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </div>

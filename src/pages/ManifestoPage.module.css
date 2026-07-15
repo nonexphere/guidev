@@ -22,19 +22,21 @@
 
 .corner {
   position: absolute;
-  top: 70px;
-  width: 100px;
-  opacity: 0.65;
+  top: 78px;
+  width: min(110px, 12vw);
+  height: auto;
+  opacity: 0.55;
   z-index: 1;
   pointer-events: none;
+  object-fit: contain;
 }
 
 .cornerL {
-  left: max(8px, calc((100% - var(--content-max)) / 2));
+  left: max(16px, calc((100% - var(--content-max)) / 2 + 8px));
 }
 
 .cornerR {
-  right: max(8px, calc((100% - var(--content-max)) / 2));
+  right: max(16px, calc((100% - var(--content-max)) / 2 + 8px));
 }
 
 .heroInner {
@@ -52,6 +54,7 @@
   height: 96px;
   object-fit: contain;
   margin-bottom: 18px;
+  filter: drop-shadow(0 0 16px rgba(177, 138, 82, 0.25));
 }
 
 .title {
@@ -78,7 +81,7 @@
 .pullHero {
   max-width: 680px;
   margin: 28px auto 40px;
-  padding: 28px 40px;
+  padding: 32px 44px;
   border: 1px solid rgba(177, 138, 82, 0.4);
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.01);
@@ -88,37 +91,19 @@
   color: var(--accent-highlight);
   text-align: center;
   position: relative;
-}
-
-.pullHero::before,
-.pullHero::after {
-  font-family: Georgia, serif;
-  font-size: 28px;
-  color: rgba(177, 138, 82, 0.55);
-  position: absolute;
-  line-height: 1;
-}
-
-.pullHero::before {
-  content: "“";
-  top: 12px;
-  left: 18px;
-}
-
-.pullHero::after {
-  content: "”";
-  bottom: 8px;
-  right: 18px;
+  box-shadow: inset 0 0 0 1px rgba(177, 138, 82, 0.08);
 }
 
 .body {
   max-width: 1180px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 260px minmax(0, 1fr);
   gap: 48px;
   align-items: start;
   padding-bottom: 48px;
+  padding-left: var(--content-pad);
+  padding-right: var(--content-pad);
 }
 
 .sidebar {
@@ -259,11 +244,14 @@
 
 .valueCard {
   min-height: 200px;
-  padding: 26px 18px;
+  padding: 26px 16px;
   border: 1px solid var(--border-default);
   border-radius: 6px;
   background: var(--card-gradient);
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   transition:
     transform var(--duration-default) var(--ease-standard),
     border-color var(--duration-default) var(--ease-standard);

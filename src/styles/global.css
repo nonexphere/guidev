@@ -86,6 +86,7 @@ p {
   margin: 0 auto;
   padding-left: var(--content-pad);
   padding-right: var(--content-pad);
+  box-sizing: border-box;
 }
 
 .visually-hidden {

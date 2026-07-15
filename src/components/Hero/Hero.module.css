@@ -81,21 +81,21 @@
 
 .corner {
   position: absolute;
-  top: 70px;
-  width: 120px;
+  top: 78px;
+  width: min(110px, 12vw);
   height: auto;
-  opacity: 0.7;
+  opacity: 0.55;
   z-index: 1;
   pointer-events: none;
+  object-fit: contain;
 }
 
 .cornerLeft {
-  left: max(12px, calc((100% - var(--content-max)) / 2 + 8px));
+  left: max(16px, calc((100% - var(--content-max)) / 2 + 8px));
 }
 
 .cornerRight {
-  right: max(12px, calc((100% - var(--content-max)) / 2 + 8px));
-  transform: scaleX(1);
+  right: max(16px, calc((100% - var(--content-max)) / 2 + 8px));
 }
 
 .content {

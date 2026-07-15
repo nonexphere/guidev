@@ -78,7 +78,8 @@ export function ContactPage() {
         </div>
       </section>
 
-      <div className={`site-container ${styles.layout}`}>
+      <div className="site-container">
+      <div className={styles.layout}>
         <div>
           <h2 className={styles.leftTitle}>{c.leftTitle}</h2>
           <p className={styles.leftBody}>{c.leftBody}</p>
@@ -106,18 +107,14 @@ export function ContactPage() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-                  <img
-                    src={iconMap[ch.id] || "/assets/social/social-email.png"}
-                    alt=""
-                    width={36}
-                    height={36}
-                    style={{ objectFit: "contain", borderRadius: "50%" }}
-                  />
-                  <div>
-                    <strong>{ch.label}</strong>
-                    <span>{ch.note}</span>
-                  </div>
+                <img
+                  className={styles.channelIcon}
+                  src={iconMap[ch.id] || "/assets/social/social-email.png"}
+                  alt=""
+                />
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <strong>{ch.label}</strong>
+                  <span>{ch.note}</span>
                 </div>
                 <span className={styles.channelArrow}>→</span>
               </a>
@@ -125,13 +122,6 @@ export function ContactPage() {
           </div>
 
           <div className={styles.careCard}>
-            <img
-              src="/assets/icons/icon-clock-response.png"
-              alt=""
-              width={28}
-              height={28}
-              style={{ marginBottom: 8, objectFit: "contain" }}
-            />
             <h3 className={styles.careTitle}>{c.careTitle}</h3>
             <p className={styles.careBody}>{c.careBody}</p>
           </div>
@@ -253,12 +243,19 @@ export function ContactPage() {
           </form>
 
           <div className={styles.bottomRow}>
-            <div className={styles.responseCard}>
+            <div className={`${styles.responseCard} ${styles.careCard}`}>
+              <img
+                src="/assets/icons/icon-clock-response.png"
+                alt=""
+                width={32}
+                height={32}
+              />
               <h3 className={styles.careTitle}>{c.responseTitle}</h3>
               <p className={styles.careBody}>{c.responseBody}</p>
             </div>
           </div>
         </div>
+      </div>
       </div>
 
       <p className={styles.quote}>“{c.closingQuote}”</p>
