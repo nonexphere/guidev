@@ -1,0 +1,1415 @@
+{
+  "spec_version": "1.0.0",
+  "project": {
+    "name": "Guilherme Ferreira — Tecnologia, Pesquisa e Impacto Real",
+    "type": "personal_brand_institutional_ecosystem",
+    "language": "pt-BR",
+    "domain": "guilhermeferreira.dev",
+    "description": "Website pessoal e institucional que apresenta Guilherme Ferreira como construtor de tecnologia, pesquisador, autor e idealizador de iniciativas de impacto humano.",
+    "primary_objectives": [
+      "Apresentar uma visão pessoal que transcende o portfólio tradicional de software.",
+      "Organizar projetos técnicos, pesquisa, artigos e iniciativas sociais em um único ecossistema.",
+      "Comunicar tecnologia, conhecimento e ação prática como instrumentos de transformação humana.",
+      "Preparar a arquitetura visual e informacional para crescimento futuro com novas áreas e conteúdos.",
+      "Criar uma identidade premium, contemplativa, humana e tecnicamente sofisticada."
+    ],
+    "audiences": [
+      "Clientes de tecnologia e software.",
+      "Parceiros técnicos e institucionais.",
+      "Leitores de artigos e manifestos.",
+      "Pesquisadores e profissionais de inteligência artificial.",
+      "Empreendedores e investidores.",
+      "Organizações sociais e possíveis parceiros do futuro instituto.",
+      "Pessoas interessadas em tecnologia, ética, sociedade e futuro."
+    ]
+  },
+  "brand": {
+    "name": "Guilherme Ferreira",
+    "positioning": "Tecnologia, Pesquisa e Impacto Real",
+    "tagline": "Tecnologia com propósito",
+    "supporting_domains": [
+      "Arquitetura",
+      "IA",
+      "Infraestrutura",
+      "Projetos Humanos"
+    ],
+    "brand_personality": [
+      "visionária",
+      "contemplativa",
+      "sofisticada",
+      "humana",
+      "tecnológica",
+      "atemporal",
+      "ética",
+      "institucional",
+      "mística de forma sutil",
+      "séria"
+    ],
+    "tone_of_voice": {
+      "primary": "reflexivo e direto",
+      "secondary": "técnico, humano e aspiracional",
+      "avoid": [
+        "linguagem excessivamente promocional",
+        "promessas impossíveis",
+        "tom messiânico",
+        "linguagem de startup genérica",
+        "jargão sem contexto",
+        "excesso de misticismo literal"
+      ]
+    },
+    "visual_metaphors": [
+      "geometria sagrada abstrata",
+      "horizonte e amanhecer",
+      "conhecimento como luz",
+      "rede neural",
+      "livro e escrita",
+      "mãos sustentando o planeta",
+      "arquitetura e infraestrutura",
+      "círculos, eixos e simetria"
+    ]
+  },
+  "design_system": {
+    "theme": "dark_mystic_editorial",
+    "color_palette": {
+      "background": {
+        "page": "#080807",
+        "surface_primary": "#0C0C0B",
+        "surface_secondary": "#10100F",
+        "surface_elevated": "#141311",
+        "surface_hover": "#191714",
+        "browser_frame": "#0B0B0A",
+        "mobile_frame": "#090909"
+      },
+      "text": {
+        "primary": "#E8E1D5",
+        "secondary": "#B9B0A3",
+        "muted": "#8E877D",
+        "disabled": "#615D57",
+        "inverse": "#090909"
+      },
+      "accent": {
+        "primary": "#B18A52",
+        "secondary": "#8D6D43",
+        "soft": "#6C5435",
+        "highlight": "#D0AA70",
+        "glow": "rgba(177,138,82,0.22)"
+      },
+      "border": {
+        "default": "rgba(177,138,82,0.32)",
+        "subtle": "rgba(232,225,213,0.12)",
+        "strong": "rgba(177,138,82,0.56)",
+        "browser": "rgba(255,255,255,0.10)"
+      },
+      "state": {
+        "focus": "#C49A61",
+        "hover": "#D0AA70",
+        "active": "#E0BD89",
+        "success": "#8EA47C",
+        "warning": "#C19A5D",
+        "error": "#B66A62"
+      },
+      "overlays": {
+        "hero_gradient": "linear-gradient(180deg, rgba(8,8,7,0.18) 0%, rgba(8,8,7,0.72) 68%, #080807 100%)",
+        "card_gradient": "linear-gradient(180deg, rgba(255,255,255,0.025) 0%, rgba(255,255,255,0.005) 100%)",
+        "image_overlay": "linear-gradient(180deg, rgba(8,8,7,0.04) 0%, rgba(8,8,7,0.78) 100%)",
+        "radial_light": "radial-gradient(circle, rgba(177,138,82,0.16) 0%, rgba(8,8,7,0) 65%)"
+      }
+    },
+    "typography": {
+      "font_families": {
+        "display": {
+          "recommended": [
+            "Cormorant Garamond",
+            "Bodoni Moda",
+            "Instrument Serif"
+          ],
+          "fallback": "Georgia, serif",
+          "usage": "Nome, títulos editoriais e títulos dos cards principais."
+        },
+        "body": {
+          "recommended": [
+            "Manrope",
+            "Inter",
+            "DM Sans"
+          ],
+          "fallback": "Arial, sans-serif",
+          "usage": "Textos, navegação, botões e descrições."
+        },
+        "micro": {
+          "recommended": [
+            "Manrope",
+            "IBM Plex Sans"
+          ],
+          "fallback": "Arial, sans-serif",
+          "usage": "Metadados, categorias e labels."
+        }
+      },
+      "desktop_scale": {
+        "hero_title": {
+          "font_family": "display",
+          "font_size": "76px",
+          "line_height": 0.98,
+          "font_weight": 500,
+          "letter_spacing": "-0.025em"
+        },
+        "hero_subtitle": {
+          "font_family": "display",
+          "font_size": "26px",
+          "line_height": 1.2,
+          "font_weight": 500,
+          "letter_spacing": "0.01em"
+        },
+        "hero_domains": {
+          "font_family": "body",
+          "font_size": "16px",
+          "line_height": 1.4,
+          "font_weight": 400,
+          "letter_spacing": "0.04em"
+        },
+        "hero_body": {
+          "font_family": "body",
+          "font_size": "17px",
+          "line_height": 1.65,
+          "font_weight": 400
+        },
+        "section_eyebrow": {
+          "font_family": "body",
+          "font_size": "12px",
+          "line_height": 1.2,
+          "font_weight": 500,
+          "letter_spacing": "0.28em",
+          "text_transform": "uppercase"
+        },
+        "section_title": {
+          "font_family": "display",
+          "font_size": "44px",
+          "line_height": 1.05,
+          "font_weight": 500
+        },
+        "feature_card_title": {
+          "font_family": "display",
+          "font_size": "24px",
+          "line_height": 1.1,
+          "font_weight": 500
+        },
+        "content_card_title": {
+          "font_family": "display",
+          "font_size": "28px",
+          "line_height": 1.05,
+          "font_weight": 500
+        },
+        "body": {
+          "font_family": "body",
+          "font_size": "15px",
+          "line_height": 1.6,
+          "font_weight": 400
+        },
+        "button": {
+          "font_family": "body",
+          "font_size": "13px",
+          "line_height": 1,
+          "font_weight": 600,
+          "letter_spacing": "0.08em",
+          "text_transform": "uppercase"
+        },
+        "navigation": {
+          "font_family": "body",
+          "font_size": "14px",
+          "line_height": 1,
+          "font_weight": 400
+        }
+      },
+      "mobile_scale": {
+        "hero_title": {
+          "font_family": "display",
+          "font_size": "39px",
+          "line_height": 0.98,
+          "font_weight": 500,
+          "letter_spacing": "-0.02em"
+        },
+        "hero_subtitle": {
+          "font_family": "display",
+          "font_size": "18px",
+          "line_height": 1.2,
+          "font_weight": 500
+        },
+        "hero_domains": {
+          "font_family": "body",
+          "font_size": "11px",
+          "line_height": 1.5,
+          "font_weight": 400
+        },
+        "hero_body": {
+          "font_family": "body",
+          "font_size": "13px",
+          "line_height": 1.55,
+          "font_weight": 400
+        },
+        "section_title": {
+          "font_family": "display",
+          "font_size": "30px",
+          "line_height": 1.05,
+          "font_weight": 500
+        },
+        "feature_card_title": {
+          "font_family": "display",
+          "font_size": "18px",
+          "line_height": 1.1,
+          "font_weight": 500
+        },
+        "content_card_title": {
+          "font_family": "display",
+          "font_size": "20px",
+          "line_height": 1.1,
+          "font_weight": 500
+        },
+        "body": {
+          "font_family": "body",
+          "font_size": "12px",
+          "line_height": 1.5,
+          "font_weight": 400
+        },
+        "button": {
+          "font_family": "body",
+          "font_size": "11px",
+          "line_height": 1,
+          "font_weight": 600,
+          "letter_spacing": "0.06em",
+          "text_transform": "uppercase"
+        }
+      }
+    },
+    "spacing": {
+      "base_unit": 4,
+      "scale": {
+        "0": "0px",
+        "1": "4px",
+        "2": "8px",
+        "3": "12px",
+        "4": "16px",
+        "5": "20px",
+        "6": "24px",
+        "8": "32px",
+        "10": "40px",
+        "12": "48px",
+        "16": "64px",
+        "20": "80px",
+        "24": "96px",
+        "32": "128px"
+      },
+      "desktop_section_gap": "96px",
+      "mobile_section_gap": "64px"
+    },
+    "radii": {
+      "none": "0px",
+      "small": "4px",
+      "medium": "8px",
+      "large": "14px",
+      "pill": "999px",
+      "browser": "18px",
+      "mobile_device": "44px"
+    },
+    "shadows": {
+      "browser": "0 28px 80px rgba(0,0,0,0.52)",
+      "mobile": "0 30px 70px rgba(0,0,0,0.64)",
+      "card": "0 12px 36px rgba(0,0,0,0.26)",
+      "glow": "0 0 36px rgba(177,138,82,0.14)",
+      "button_hover": "0 0 24px rgba(177,138,82,0.18)"
+    },
+    "borders": {
+      "thin": "1px",
+      "decorative": "1px",
+      "device": "2px"
+    },
+    "motion": {
+      "duration_fast": "160ms",
+      "duration_default": "280ms",
+      "duration_slow": "650ms",
+      "easing_standard": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "easing_soft": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "reduced_motion_behavior": "Desabilitar parallax, rotações e deslocamentos. Manter apenas fades instantâneos ou transições inferiores a 100ms."
+    }
+  },
+  "responsive": {
+    "breakpoints": {
+      "mobile_small": {
+        "min": 0,
+        "max": 374
+      },
+      "mobile": {
+        "min": 375,
+        "max": 767
+      },
+      "tablet": {
+        "min": 768,
+        "max": 1023
+      },
+      "desktop": {
+        "min": 1024,
+        "max": 1439
+      },
+      "desktop_large": {
+        "min": 1440,
+        "max": 1919
+      },
+      "desktop_xl": {
+        "min": 1920
+      }
+    },
+    "content_widths": {
+      "desktop": "1240px",
+      "desktop_large": "1380px",
+      "tablet": "calc(100% - 64px)",
+      "mobile": "calc(100% - 32px)"
+    },
+    "grid": {
+      "desktop": {
+        "columns": 12,
+        "gutter": "24px",
+        "outer_margin": "48px"
+      },
+      "tablet": {
+        "columns": 8,
+        "gutter": "20px",
+        "outer_margin": "32px"
+      },
+      "mobile": {
+        "columns": 4,
+        "gutter": "16px",
+        "outer_margin": "16px"
+      }
+    }
+  },
+  "page_shell": {
+    "body": {
+      "background": "#080807",
+      "min_height": "100vh",
+      "overflow_x": "hidden",
+      "color": "#E8E1D5"
+    },
+    "browser_mockup": {
+      "usage": "Somente em apresentações, mockups e imagens promocionais. A implementação real do site não deve renderizar uma moldura de navegador.",
+      "desktop_dimensions": {
+        "width": "1120px",
+        "height": "auto",
+        "aspect_ratio": "aproximadamente 0.8"
+      },
+      "background": "#0B0B0A",
+      "border": "1px solid rgba(255,255,255,0.10)",
+      "border_radius": "18px",
+      "box_shadow": "0 28px 80px rgba(0,0,0,0.52)"
+    },
+    "site_container": {
+      "position": "relative",
+      "max_width": "1380px",
+      "margin": "0 auto",
+      "padding_desktop": "0 48px",
+      "padding_tablet": "0 32px",
+      "padding_mobile": "0 16px"
+    }
+  },
+  "page": {
+    "id": "projetos",
+    "route": "/projetos",
+    "template": "project_index",
+    "title": "Projetos",
+    "language": "pt-BR"
+  },
+  "source_reference": {
+    "asset_path": "projetos.png",
+    "reference_type": "generated_visual_mockup",
+    "usage": "Referência visual da listagem de projetos.",
+    "notes": [
+      "Desktop + mobile no mesmo mockup.",
+      "Nav: Início, Sobre, Tecnologias, Projetos, Contato.",
+      "Destaque horizontal + info banner + filtros + grid 3x2 de project cards.",
+      "Cada card tem status, tags, Ver projeto e Ler nota, além de ícone external-link."
+    ]
+  },
+  "desktop_layout": {
+    "viewport_target": {
+      "width": 1440,
+      "height": "auto"
+    },
+    "header": {
+      "id": "site-header",
+      "position": "absolute",
+      "top": "0",
+      "left": "0",
+      "right": "0",
+      "z_index": 30,
+      "height": "88px",
+      "layout": {
+        "display": "grid",
+        "grid_template_columns": "160px 1fr 160px",
+        "align_items": "center"
+      },
+      "background": "transparent",
+      "logo": {
+        "type": "geometric_monogram",
+        "position": "left",
+        "size": "38px",
+        "asset": "brand-symbol.svg",
+        "color": "#B18A52",
+        "aria_label": "Página inicial de Guilherme Ferreira"
+      },
+      "navigation": {
+        "position": "center",
+        "items": [
+          {
+            "label": "Início",
+            "href": "/"
+          },
+          {
+            "label": "Sobre",
+            "href": "/manifesto"
+          },
+          {
+            "label": "Tecnologias",
+            "href": "/tecnologias"
+          },
+          {
+            "label": "Projetos",
+            "href": "/projetos",
+            "state": "active"
+          },
+          {
+            "label": "Contato",
+            "href": "/contato"
+          }
+        ],
+        "gap": "38px",
+        "active_indicator": {
+          "type": "bottom_line",
+          "width": "32px",
+          "height": "1px",
+          "color": "#B18A52",
+          "offset_bottom": "-14px"
+        }
+      },
+      "right_slot": {
+        "usage": "Reservado",
+        "initial_state": "empty"
+      }
+    },
+    "hero": {
+      "id": "page-hero",
+      "alignment": "center",
+      "padding_top": "140px",
+      "padding_bottom": "36px",
+      "background_layers": [
+        {
+          "type": "base",
+          "value": "#080807"
+        },
+        {
+          "type": "star_texture",
+          "asset": "noise-stars.png",
+          "opacity": 0.18
+        },
+        {
+          "type": "decorative_geometry",
+          "asset": "hero-sacred-geometry.svg",
+          "opacity": 0.35
+        },
+        {
+          "type": "central_arc",
+          "asset": "hero-large-arc.svg",
+          "opacity": 0.22
+        }
+      ],
+      "decorations": {
+        "top_emblem": {
+          "asset": "brand-symbol-orbit.svg",
+          "width": "88px",
+          "height": "88px"
+        },
+        "left_corner": {
+          "asset": "ornament-corner-left.svg"
+        },
+        "right_corner": {
+          "asset": "ornament-corner-right.svg"
+        }
+      },
+      "content": {
+        "title": {
+          "text": "Projetos",
+          "element": "h1"
+        },
+        "subtitle": {
+          "text": "Sistemas, produtos, protótipos e experiências construídas para resolver problemas reais.",
+          "color": "#B9B0A3",
+          "max_width": "560px"
+        },
+        "divider": {
+          "asset": "divider-ornament.svg",
+          "width": "180px"
+        }
+      }
+    },
+    "featured_project": {
+      "id": "featured-project",
+      "layout": {
+        "display": "grid",
+        "grid_template_columns": "1fr 1.1fr",
+        "gap": "0",
+        "min_height": "300px",
+        "margin_bottom": "20px"
+      },
+      "container_style": {
+        "border": "1px solid rgba(177,138,82,0.32)",
+        "border_radius": "6px",
+        "overflow": "hidden",
+        "background": "#0D0D0C"
+      },
+      "image": {
+        "asset": "project-featured-ai-lab.webp",
+        "alt": "Cérebro em wireframe luminoso flutuando sobre pedestal circular",
+        "object_fit": "cover"
+      },
+      "content": {
+        "padding": "36px 40px",
+        "eyebrow": {
+          "text": "DESTAQUE",
+          "color": "#B18A52",
+          "font_size": "11px",
+          "letter_spacing": "0.22em",
+          "text_transform": "uppercase"
+        },
+        "title": {
+          "text": "Laboratório de IA",
+          "element": "h2",
+          "font_family": "display",
+          "font_size": "36px"
+        },
+        "description": {
+          "text": "Pesquisa aplicada, protótipos e sistemas inteligentes que aprendem, adaptam e geram valor real para pessoas e organizações.",
+          "color": "#B9B0A3",
+          "font_size": "15px",
+          "line_height": 1.6
+        },
+        "tags": {
+          "items": [
+            "IA",
+            "Pesquisa",
+            "Sistemas Inteligentes"
+          ],
+          "style": {
+            "border": "1px solid rgba(177,138,82,0.32)",
+            "border_radius": "pill",
+            "padding": "6px 12px",
+            "font_size": "12px",
+            "color": "#B9B0A3",
+            "gap": "8px",
+            "margin_top": "16px"
+          }
+        },
+        "action": {
+          "label": "Ver projeto dedicado",
+          "href": "/projetos/laboratorio-de-ia",
+          "icon": "arrow-right.svg",
+          "variant": "gold_outline_emphasis",
+          "margin_top": "22px"
+        }
+      }
+    },
+    "info_banner": {
+      "id": "projects-info",
+      "icon": "info-circle.svg",
+      "text": "Cada projeto possui uma página dedicada com contexto, notas, atualizações e link para acesso.",
+      "style": {
+        "border": "1px solid rgba(177,138,82,0.28)",
+        "border_radius": "5px",
+        "padding": "14px 18px",
+        "background": "rgba(255,255,255,0.015)",
+        "color": "#B9B0A3",
+        "font_size": "13px",
+        "display": "flex",
+        "align_items": "center",
+        "gap": "12px",
+        "margin_bottom": "22px"
+      }
+    },
+    "filters_bar": {
+      "id": "project-filters",
+      "layout": "horizontal",
+      "gap": "10px",
+      "margin_bottom": "24px",
+      "items": [
+        {
+          "id": "todos",
+          "label": "Todos",
+          "active": true
+        },
+        {
+          "id": "web",
+          "label": "Web",
+          "icon": "globe.svg"
+        },
+        {
+          "id": "ia",
+          "label": "IA",
+          "icon": "spark.svg"
+        },
+        {
+          "id": "infraestrutura",
+          "label": "Infraestrutura",
+          "icon": "server.svg"
+        },
+        {
+          "id": "pesquisa",
+          "label": "Pesquisa",
+          "icon": "flask.svg"
+        },
+        {
+          "id": "em-desenvolvimento",
+          "label": "Em desenvolvimento",
+          "icon": "progress.svg"
+        }
+      ],
+      "chip_style": {
+        "min_height": "38px",
+        "padding": "0 16px",
+        "border": "1px solid rgba(177,138,82,0.32)",
+        "border_radius": "pill",
+        "font_size": "13px",
+        "color": "#B9B0A3",
+        "active": {
+          "background": "rgba(177,138,82,0.10)",
+          "border_color": "rgba(177,138,82,0.70)",
+          "color": "#E8E1D5"
+        }
+      }
+    },
+    "projects_grid": {
+      "id": "projects-grid",
+      "grid": {
+        "columns": 3,
+        "gap": "18px"
+      },
+      "margin_bottom": "48px",
+      "cards": [
+        {
+          "id": "laboratorio-ia",
+          "image": "project-card-ai-brain.webp",
+          "image_alt": "Cérebro neural wireframe dourado",
+          "external_link_icon": true,
+          "title": "Laboratório de IA",
+          "description": "Pesquisa aplicada, protótipos e sistemas inteligentes que geram impacto real.",
+          "status": {
+            "label": "Ativo",
+            "tone": "success",
+            "dot_color": "#8EA47C"
+          },
+          "tags": [
+            "IA",
+            "Pesquisa"
+          ],
+          "actions": [
+            {
+              "label": "Ver projeto",
+              "href": "/projetos/laboratorio-de-ia",
+              "icon": "arrow-right.svg"
+            },
+            {
+              "label": "Ler nota",
+              "href": "/projetos/laboratorio-de-ia#notas",
+              "icon": "external-link.svg"
+            }
+          ]
+        },
+        {
+          "id": "arquiteturas-escala",
+          "image": "project-card-servers.webp",
+          "image_alt": "Sala de servidores com iluminação azul",
+          "external_link_icon": true,
+          "title": "Arquiteturas para Escala",
+          "description": "Soluções robustas em software, infraestrutura e dados para sustentar negócios em crescimento.",
+          "status": {
+            "label": "Ativo",
+            "tone": "success",
+            "dot_color": "#8EA47C"
+          },
+          "tags": [
+            "Infraestrutura",
+            "Web"
+          ],
+          "actions": [
+            {
+              "label": "Ver projeto",
+              "href": "/projetos/arquiteturas-para-escala"
+            },
+            {
+              "label": "Ler nota",
+              "href": "/projetos/arquiteturas-para-escala#notas"
+            }
+          ]
+        },
+        {
+          "id": "cadernos-artigos",
+          "image": "project-card-notebook-candle.webp",
+          "image_alt": "Caderno aberto com vela e pena",
+          "external_link_icon": true,
+          "title": "Cadernos & Artigos",
+          "description": "Coleção de ensaios, estudos e reflexões sobre tecnologia, ética, sociedade e futuro.",
+          "status": {
+            "label": "Ativo",
+            "tone": "success",
+            "dot_color": "#8EA47C"
+          },
+          "tags": [
+            "Pesquisa",
+            "Escrita"
+          ],
+          "actions": [
+            {
+              "label": "Ver projeto",
+              "href": "/projetos/cadernos-artigos"
+            },
+            {
+              "label": "Ler nota",
+              "href": "/projetos/cadernos-artigos#notas"
+            }
+          ]
+        },
+        {
+          "id": "instituto",
+          "image": "project-card-earth-hands.webp",
+          "image_alt": "Mãos sustentando o planeta Terra",
+          "external_link_icon": true,
+          "title": "Instituto em Construção",
+          "description": "Iniciativa humanitária voltada a formação, inclusão digital e impacto social sustentável.",
+          "status": {
+            "label": "Em desenvolvimento",
+            "tone": "warning",
+            "dot_color": "#C19A5D"
+          },
+          "tags": [
+            "Social",
+            "Educação"
+          ],
+          "actions": [
+            {
+              "label": "Ver projeto",
+              "href": "/instituto"
+            },
+            {
+              "label": "Ler nota",
+              "href": "/instituto#notas"
+            }
+          ]
+        },
+        {
+          "id": "nexus",
+          "image": "project-card-nexus-geometry.webp",
+          "image_alt": "Símbolo geométrico sagrado em wireframe dourado",
+          "external_link_icon": true,
+          "title": "Nexus",
+          "description": "Plataforma SaaS para gestão de projetos, times e ativos digitais com inteligência contextual.",
+          "status": {
+            "label": "Em desenvolvimento",
+            "tone": "warning",
+            "dot_color": "#C19A5D"
+          },
+          "tags": [
+            "Web",
+            "SaaS"
+          ],
+          "actions": [
+            {
+              "label": "Ver projeto",
+              "href": "/projetos/nexus"
+            },
+            {
+              "label": "Ler nota",
+              "href": "/projetos/nexus#notas"
+            }
+          ]
+        },
+        {
+          "id": "insight-ia",
+          "image": "project-card-dashboard.webp",
+          "image_alt": "Dashboard analytics com gráficos e painéis",
+          "external_link_icon": true,
+          "title": "Insight IA",
+          "description": "Analytics inteligente com modelos de IA e dashboards em tempo real para decisões orientadas por dados.",
+          "status": {
+            "label": "Em desenvolvimento",
+            "tone": "warning",
+            "dot_color": "#C19A5D"
+          },
+          "tags": [
+            "IA",
+            "Analytics"
+          ],
+          "actions": [
+            {
+              "label": "Ver projeto",
+              "href": "/projetos/insight-ia"
+            },
+            {
+              "label": "Ler nota",
+              "href": "/projetos/insight-ia#notas"
+            }
+          ]
+        }
+      ],
+      "card_style": {
+        "display": "flex",
+        "flex_direction": "column",
+        "min_height": "400px",
+        "background": "#0D0D0C",
+        "border": "1px solid rgba(177,138,82,0.32)",
+        "border_radius": "6px",
+        "overflow": "hidden",
+        "image_height": "170px",
+        "content_padding": "20px 22px 22px",
+        "external_link_position": {
+          "top": "12px",
+          "right": "12px"
+        },
+        "title_style": {
+          "font_family": "display",
+          "font_size": "22px",
+          "color": "#E8E1D5"
+        },
+        "description_style": {
+          "font_size": "14px",
+          "color": "#B9B0A3",
+          "line_height": 1.55
+        },
+        "status_row": {
+          "margin_top": "14px",
+          "gap": "8px",
+          "font_size": "12px"
+        },
+        "actions_row": {
+          "display": "flex",
+          "justify_content": "space-between",
+          "margin_top": "auto",
+          "padding_top": "16px",
+          "color": "#B18A52",
+          "font_size": "13px"
+        },
+        "hover": {
+          "translate_y": "-5px",
+          "border_color": "rgba(177,138,82,0.65)",
+          "image_scale": 1.035
+        }
+      }
+    },
+    "footer": {
+      "id": "site-footer",
+      "padding_top": "30px",
+      "padding_bottom": "34px",
+      "alignment": "center",
+      "emblem": {
+        "asset": "brand-symbol.svg",
+        "size": "32px",
+        "margin_bottom": "18px"
+      },
+      "copyright": "© 2025 Guilherme Ferreira. Todos os direitos reservados.",
+      "decorations": [
+        "ornament-footer-left.svg",
+        "ornament-footer-right.svg"
+      ]
+    }
+  },
+  "mobile_layout": {
+    "viewport_target": {
+      "width": 390,
+      "minimum_supported_width": 320
+    },
+    "header": {
+      "height": "68px",
+      "position": "absolute",
+      "top": "0",
+      "left": "0",
+      "right": "0",
+      "z_index": 40,
+      "padding": "0 20px",
+      "layout": {
+        "display": "flex",
+        "justify_content": "space-between",
+        "align_items": "center"
+      },
+      "logo": {
+        "asset": "brand-symbol.svg",
+        "size": "30px"
+      },
+      "menu_button": {
+        "type": "icon_button",
+        "icon": "menu.svg",
+        "size": "44px",
+        "aria_label": "Abrir menu"
+      },
+      "desktop_navigation": "hidden"
+    },
+    "mobile_menu": {
+      "type": "full_screen_overlay",
+      "position": "fixed",
+      "inset": 0,
+      "background": "rgba(8,8,7,0.98)",
+      "backdrop_filter": "blur(18px)",
+      "z_index": 100,
+      "animation": "fade_and_slide",
+      "content": {
+        "items": [
+          "Início",
+          "Sobre",
+          "Tecnologias",
+          "Projetos",
+          "Contato"
+        ],
+        "alignment": "center",
+        "gap": "24px"
+      }
+    },
+    "hero": {
+      "padding_top": "96px",
+      "padding_horizontal": "20px",
+      "content_alignment": "center",
+      "top_emblem": {
+        "asset": "brand-symbol-orbit.svg",
+        "size": "64px"
+      },
+      "title": "Projetos",
+      "subtitle": "Sistemas, produtos, protótipos e experiências construídas para resolver problemas reais."
+    },
+    "featured_project": {
+      "display_mode": "stacked_card",
+      "padding": "0 16px",
+      "image_height": "160px",
+      "action_label": "Ver projeto"
+    },
+    "info_banner": {
+      "padding": "12px 16px",
+      "font_size": "12px"
+    },
+    "filters_bar": {
+      "scroll_behavior": "horizontal",
+      "padding": "0 16px",
+      "items": [
+        "Todos",
+        "Web",
+        "IA",
+        "Infraestrutura",
+        "Pesquisa",
+        "Em desenvolvimento"
+      ]
+    },
+    "projects_list": {
+      "display_mode": "stacked_compact_cards",
+      "padding": "16px 16px 40px",
+      "gap": "12px",
+      "item_style": {
+        "border": "1px solid rgba(177,138,82,0.30)",
+        "border_radius": "5px",
+        "padding": "12px",
+        "background": "#0D0D0C"
+      }
+    },
+    "footer": {
+      "padding": "24px 16px 34px",
+      "font_size": "11px"
+    }
+  },
+  "components": {
+    "button": {
+      "base": {
+        "display": "inline-flex",
+        "align_items": "center",
+        "justify_content": "center",
+        "gap": "10px",
+        "min_height": "50px",
+        "padding": "0 24px",
+        "border_radius": "5px",
+        "transition": "all 280ms cubic-bezier(0.22,1,0.36,1)",
+        "cursor": "pointer",
+        "text_decoration": "none"
+      },
+      "variants": {
+        "gold_outline_emphasis": {
+          "background": "rgba(177,138,82,0.07)",
+          "border": "1px solid rgba(177,138,82,0.70)",
+          "color": "#E8E1D5",
+          "hover": {
+            "background": "rgba(177,138,82,0.14)",
+            "border_color": "#D0AA70",
+            "box_shadow": "0 0 24px rgba(177,138,82,0.18)"
+          }
+        },
+        "dark_outline": {
+          "background": "rgba(0,0,0,0.18)",
+          "border": "1px solid rgba(232,225,213,0.20)",
+          "color": "#E8E1D5",
+          "hover": {
+            "border_color": "rgba(177,138,82,0.56)",
+            "color": "#D0AA70"
+          }
+        },
+        "text_link": {
+          "background": "transparent",
+          "border": "none",
+          "padding": 0,
+          "color": "#B18A52",
+          "hover": {
+            "color": "#D0AA70",
+            "gap": "14px"
+          }
+        }
+      },
+      "states": {
+        "focus_visible": {
+          "outline": "2px solid #C49A61",
+          "outline_offset": "3px"
+        },
+        "disabled": {
+          "opacity": 0.4,
+          "pointer_events": "none"
+        }
+      }
+    },
+    "filter_chip": {
+      "semantic_element": "button",
+      "role": "tab"
+    },
+    "project_card": {
+      "semantic_element": "article",
+      "content_order": [
+        "image",
+        "title",
+        "description",
+        "status",
+        "tags",
+        "actions"
+      ]
+    },
+    "featured_project_card": {
+      "semantic_element": "article",
+      "content_order": [
+        "image",
+        "eyebrow",
+        "title",
+        "description",
+        "tags",
+        "action"
+      ]
+    },
+    "status_badge": {
+      "dot": true,
+      "variants": {
+        "success": {
+          "dot": "#8EA47C",
+          "label": "Ativo"
+        },
+        "warning": {
+          "dot": "#C19A5D",
+          "label": "Em desenvolvimento"
+        }
+      }
+    },
+    "info_banner": {
+      "semantic_element": "aside",
+      "icon": "info-circle.svg"
+    }
+  },
+  "content_model": {
+    "page_copy": {
+      "title": "Projetos",
+      "subtitle": "Sistemas, produtos, protótipos e experiências construídas para resolver problemas reais.",
+      "info": "Cada projeto possui uma página dedicada com contexto, notas, atualizações e link para acesso."
+    },
+    "project": {
+      "fields": [
+        "title",
+        "slug",
+        "summary",
+        "description",
+        "cover_image",
+        "category",
+        "technologies",
+        "status",
+        "tags",
+        "external_url",
+        "repository_url",
+        "featured",
+        "published_at",
+        "notes"
+      ]
+    },
+    "filters": [
+      "Todos",
+      "Web",
+      "IA",
+      "Infraestrutura",
+      "Pesquisa",
+      "Em desenvolvimento"
+    ]
+  },
+  "assets": {
+    "required": [
+      {
+        "filename": "brand-symbol.svg",
+        "type": "svg"
+      },
+      {
+        "filename": "brand-symbol-orbit.svg",
+        "type": "svg"
+      },
+      {
+        "filename": "hero-sacred-geometry.svg",
+        "type": "svg"
+      },
+      {
+        "filename": "hero-large-arc.svg",
+        "type": "svg"
+      },
+      {
+        "filename": "noise-stars.png",
+        "type": "png"
+      },
+      {
+        "filename": "ornament-corner-left.svg",
+        "type": "svg"
+      },
+      {
+        "filename": "ornament-corner-right.svg",
+        "type": "svg"
+      },
+      {
+        "filename": "divider-ornament.svg",
+        "type": "svg"
+      },
+      {
+        "filename": "project-featured-ai-lab.webp",
+        "type": "webp",
+        "recommended_dimensions": "1200x720",
+        "description": "Cérebro wireframe luminoso sobre pedestal circular com anéis de luz."
+      },
+      {
+        "filename": "project-card-ai-brain.webp",
+        "type": "webp",
+        "recommended_dimensions": "900x560"
+      },
+      {
+        "filename": "project-card-servers.webp",
+        "type": "webp",
+        "recommended_dimensions": "900x560"
+      },
+      {
+        "filename": "project-card-notebook-candle.webp",
+        "type": "webp",
+        "recommended_dimensions": "900x560"
+      },
+      {
+        "filename": "project-card-earth-hands.webp",
+        "type": "webp",
+        "recommended_dimensions": "900x560"
+      },
+      {
+        "filename": "project-card-nexus-geometry.webp",
+        "type": "webp",
+        "recommended_dimensions": "900x560"
+      },
+      {
+        "filename": "project-card-dashboard.webp",
+        "type": "webp",
+        "recommended_dimensions": "900x560"
+      }
+    ],
+    "icons": [
+      "info-circle.svg",
+      "globe.svg",
+      "spark.svg",
+      "server.svg",
+      "flask.svg",
+      "progress.svg",
+      "arrow-right.svg",
+      "external-link.svg",
+      "menu.svg",
+      "close.svg"
+    ],
+    "asset_guidelines": {
+      "format_priority": [
+        "SVG para ícones e geometrias",
+        "AVIF para imagens fotográficas quando suportado",
+        "WebP como fallback",
+        "PNG apenas para transparências ou texturas específicas"
+      ],
+      "image_treatment": [
+        "Baixa saturação.",
+        "Contraste moderado.",
+        "Sombras profundas.",
+        "Highlights em bronze ou âmbar.",
+        "Evitar tons vibrantes.",
+        "Aplicar overlay escuro para manter legibilidade."
+      ],
+      "icon_style": [
+        "Traço fino.",
+        "Sem preenchimentos pesados.",
+        "Geometria consistente.",
+        "Espessura aproximada de 1.25px a 1.5px.",
+        "Cantos discretamente arredondados."
+      ]
+    }
+  },
+  "interactions": {
+    "header": {
+      "desktop": {
+        "on_scroll": {
+          "after": "64px",
+          "background": "rgba(8,8,7,0.78)",
+          "backdrop_filter": "blur(18px)",
+          "border_bottom": "1px solid rgba(177,138,82,0.12)",
+          "height": "72px"
+        }
+      },
+      "mobile": {
+        "menu_open": {
+          "body_scroll": "locked",
+          "icon_transition": "menu_to_close",
+          "focus_trap": true
+        }
+      }
+    },
+    "cards": {
+      "hover": {
+        "translate_y": "-5px",
+        "image_scale": 1.035,
+        "border_intensity": "increase",
+        "icon_color": "#D0AA70"
+      },
+      "focus": {
+        "outline": "2px solid #C49A61",
+        "outline_offset": "3px"
+      }
+    },
+    "links": {
+      "arrow_motion": "Deslocar 4px horizontalmente no hover.",
+      "underline": "Opcional em links de texto corrido."
+    },
+    "page_transition": {
+      "type": "fade",
+      "duration": "280ms"
+    },
+    "filters": {
+      "chip_toggle": "Filtra grid por categoria/status."
+    }
+  },
+  "accessibility": {
+    "minimum_contrast": "WCAG AA",
+    "heading_structure": [
+      "Um único h1 por página.",
+      "h2 para seções principais.",
+      "h3 para títulos dos cards.",
+      "Evitar saltos de nível."
+    ],
+    "keyboard": [
+      "Todos os links e botões devem ser navegáveis por teclado.",
+      "Menu mobile deve possuir focus trap.",
+      "Escape fecha o menu mobile.",
+      "Indicadores de foco não podem ser removidos."
+    ],
+    "images": [
+      "Todas as imagens relevantes devem possuir alt descritivo.",
+      "Geometrias decorativas devem usar aria-hidden=true.",
+      "Imagens puramente decorativas devem ter alt vazio."
+    ],
+    "motion": [
+      "Respeitar prefers-reduced-motion.",
+      "Não utilizar animações pulsantes rápidas.",
+      "Não depender de movimento para comunicar estado."
+    ],
+    "touch_targets": {
+      "minimum_size": "44x44px"
+    },
+    "content_readability": {
+      "desktop_line_length": "55 a 78 caracteres",
+      "mobile_line_length": "30 a 48 caracteres"
+    }
+  },
+  "seo": {
+    "default_title": "Projetos — Guilherme Ferreira",
+    "description": "Sistemas, produtos, protótipos e experiências construídas para resolver problemas reais.",
+    "canonical": "https://guilhermeferreira.dev/projetos",
+    "open_graph": {
+      "type": "website",
+      "locale": "pt_BR",
+      "image": "/og/projetos.jpg"
+    },
+    "structured_data": [
+      "CollectionPage",
+      "ItemList",
+      "BreadcrumbList"
+    ]
+  },
+  "information_architecture": {
+    "route": {
+      "path": "/projetos",
+      "title": "Projetos",
+      "template": "project_index"
+    },
+    "children": [
+      {
+        "path": "/projetos/[slug]",
+        "title": "Detalhe de projeto",
+        "template": "project_detail"
+      }
+    ]
+  },
+  "implementation_recommendations": {
+    "frontend": {
+      "framework": "Next.js com App Router",
+      "language": "TypeScript",
+      "styling": [
+        "CSS Modules",
+        "Tailwind CSS",
+        "ou styled-components"
+      ],
+      "animation": [
+        "Framer Motion",
+        "CSS transitions para interações simples"
+      ],
+      "icons": "SVGs próprios ou biblioteca Lucide com customização de traço"
+    },
+    "content": {
+      "initial_option": "Arquivos MDX versionados no repositório.",
+      "scalable_option": "CMS headless como Sanity, Strapi ou Payload CMS.",
+      "recommended_for_articles": "MDX ou Sanity.",
+      "recommended_for_projects": "Sanity ou Payload CMS."
+    },
+    "performance": {
+      "targets": {
+        "lighthouse_performance": "90+",
+        "lighthouse_accessibility": "95+",
+        "lcp": "< 2.5s",
+        "cls": "< 0.1",
+        "inp": "< 200ms"
+      },
+      "practices": [
+        "Lazy loading em imagens abaixo da dobra.",
+        "Preload apenas da fonte display principal.",
+        "Subsetting de fontes.",
+        "SVG inline apenas para elementos pequenos.",
+        "Imagens responsivas com srcset.",
+        "Preferir animações em transform e opacity.",
+        "Evitar vídeos pesados no hero inicial."
+      ]
+    }
+  },
+  "acceptance_criteria": {
+    "desktop": [
+      "Hero central com título Projetos.",
+      "Card destaque 2 colunas com tags e CTA Ver projeto dedicado.",
+      "Banner informativo abaixo do destaque.",
+      "Filtros em chips horizontais.",
+      "Grid 3 colunas com 6 projetos e status badges."
+    ],
+    "mobile": [
+      "Destaque empilhado; lista vertical de cards.",
+      "Filtros com scroll horizontal.",
+      "Menu hamburger."
+    ]
+  }
+}

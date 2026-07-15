@@ -57,17 +57,19 @@ export const api = {
 
   getManifesto: () => request<ManifestoDoc>("/api/manifesto"),
   putManifesto: (doc: ManifestoDoc) =>
-    request<ManifestoDoc>("/api/manifesto", {
-      method: "PUT",
-      body: JSON.stringify(doc),
-    }, true),
+    request<ManifestoDoc>(
+      "/api/manifesto",
+      { method: "PUT", body: JSON.stringify(doc) },
+      true,
+    ),
 
   getContact: () => request<ContactDoc>("/api/contact"),
   putContact: (doc: ContactDoc) =>
-    request<ContactDoc>("/api/contact", {
-      method: "PUT",
-      body: JSON.stringify(doc),
-    }, true),
+    request<ContactDoc>(
+      "/api/contact",
+      { method: "PUT", body: JSON.stringify(doc) },
+      true,
+    ),
 
   listArticles: (opts?: { all?: boolean }) =>
     request<ArticlesIndex>(
@@ -92,4 +94,24 @@ export const api = {
       { method: "DELETE" },
       true,
     ),
+
+  uploadImage: async (file: File) => {
+    const buf = await file.arrayBuffer();
+    const bytes = new Uint8Array(buf);
+    let binary = "";
+    for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+    const dataBase64 = btoa(binary);
+    return request<{ url: string; key: string }>(
+      "/api/admin/upload",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          filename: file.name,
+          contentType: file.type || "image/jpeg",
+          dataBase64,
+        }),
+      },
+      true,
+    );
+  },
 };

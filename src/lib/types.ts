@@ -8,7 +8,9 @@ export type LocalizedText = {
 export type LocalizedArticleFields = {
   title: string;
   excerpt: string;
+  lead: string;
   body: string;
+  pullQuote: string;
 };
 
 export type ManifestoDoc = {
@@ -37,6 +39,11 @@ export type ArticleStatus = "published" | "draft";
 export type ArticleIndexItem = {
   slug: string;
   status: ArticleStatus;
+  featured?: boolean;
+  category?: string;
+  categories?: string[];
+  coverImage?: string | null;
+  readingTimeMinutes?: number | null;
   publishedAt: string | null;
   updatedAt: string;
   pt: { title: string; excerpt: string };
@@ -50,6 +57,13 @@ export type ArticlesIndex = {
 export type ArticleDoc = {
   slug: string;
   status: ArticleStatus;
+  featured?: boolean;
+  category?: string;
+  categories?: string[];
+  tags?: string[];
+  author?: string;
+  coverImage?: string | null;
+  readingTimeMinutes?: number | null;
   publishedAt: string | null;
   updatedAt: string;
   pt: LocalizedArticleFields;

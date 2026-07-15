@@ -1,0 +1,1387 @@
+{
+  "spec_version": "1.0.0",
+  "project": {
+    "name": "Guilherme Ferreira — Tecnologia, Pesquisa e Impacto Real",
+    "type": "personal_brand_institutional_ecosystem",
+    "language": "pt-BR",
+    "domain": "guilhermeferreira.dev",
+    "description": "Website pessoal e institucional que apresenta Guilherme Ferreira como construtor de tecnologia, pesquisador, autor e idealizador de iniciativas de impacto humano.",
+    "primary_objectives": [
+      "Apresentar uma visão pessoal que transcende o portfólio tradicional de software.",
+      "Organizar projetos técnicos, pesquisa, artigos e iniciativas sociais em um único ecossistema.",
+      "Comunicar tecnologia, conhecimento e ação prática como instrumentos de transformação humana.",
+      "Preparar a arquitetura visual e informacional para crescimento futuro com novas áreas e conteúdos.",
+      "Criar uma identidade premium, contemplativa, humana e tecnicamente sofisticada."
+    ],
+    "audiences": [
+      "Clientes de tecnologia e software.",
+      "Parceiros técnicos e institucionais.",
+      "Leitores de artigos e manifestos.",
+      "Pesquisadores e profissionais de inteligência artificial.",
+      "Empreendedores e investidores.",
+      "Organizações sociais e possíveis parceiros do futuro instituto.",
+      "Pessoas interessadas em tecnologia, ética, sociedade e futuro."
+    ]
+  },
+  "brand": {
+    "name": "Guilherme Ferreira",
+    "positioning": "Tecnologia, Pesquisa e Impacto Real",
+    "tagline": "Tecnologia com propósito",
+    "supporting_domains": [
+      "Arquitetura",
+      "IA",
+      "Infraestrutura",
+      "Projetos Humanos"
+    ],
+    "brand_personality": [
+      "visionária",
+      "contemplativa",
+      "sofisticada",
+      "humana",
+      "tecnológica",
+      "atemporal",
+      "ética",
+      "institucional",
+      "mística de forma sutil",
+      "séria"
+    ],
+    "tone_of_voice": {
+      "primary": "reflexivo e direto",
+      "secondary": "técnico, humano e aspiracional",
+      "avoid": [
+        "linguagem excessivamente promocional",
+        "promessas impossíveis",
+        "tom messiânico",
+        "linguagem de startup genérica",
+        "jargão sem contexto",
+        "excesso de misticismo literal"
+      ]
+    },
+    "visual_metaphors": [
+      "geometria sagrada abstrata",
+      "horizonte e amanhecer",
+      "conhecimento como luz",
+      "rede neural",
+      "livro e escrita",
+      "mãos sustentando o planeta",
+      "arquitetura e infraestrutura",
+      "círculos, eixos e simetria"
+    ]
+  },
+  "design_system": {
+    "theme": "dark_mystic_editorial",
+    "color_palette": {
+      "background": {
+        "page": "#080807",
+        "surface_primary": "#0C0C0B",
+        "surface_secondary": "#10100F",
+        "surface_elevated": "#141311",
+        "surface_hover": "#191714",
+        "browser_frame": "#0B0B0A",
+        "mobile_frame": "#090909"
+      },
+      "text": {
+        "primary": "#E8E1D5",
+        "secondary": "#B9B0A3",
+        "muted": "#8E877D",
+        "disabled": "#615D57",
+        "inverse": "#090909"
+      },
+      "accent": {
+        "primary": "#B18A52",
+        "secondary": "#8D6D43",
+        "soft": "#6C5435",
+        "highlight": "#D0AA70",
+        "glow": "rgba(177,138,82,0.22)"
+      },
+      "border": {
+        "default": "rgba(177,138,82,0.32)",
+        "subtle": "rgba(232,225,213,0.12)",
+        "strong": "rgba(177,138,82,0.56)",
+        "browser": "rgba(255,255,255,0.10)"
+      },
+      "state": {
+        "focus": "#C49A61",
+        "hover": "#D0AA70",
+        "active": "#E0BD89",
+        "success": "#8EA47C",
+        "warning": "#C19A5D",
+        "error": "#B66A62"
+      },
+      "overlays": {
+        "hero_gradient": "linear-gradient(180deg, rgba(8,8,7,0.18) 0%, rgba(8,8,7,0.72) 68%, #080807 100%)",
+        "card_gradient": "linear-gradient(180deg, rgba(255,255,255,0.025) 0%, rgba(255,255,255,0.005) 100%)",
+        "image_overlay": "linear-gradient(180deg, rgba(8,8,7,0.04) 0%, rgba(8,8,7,0.78) 100%)",
+        "radial_light": "radial-gradient(circle, rgba(177,138,82,0.16) 0%, rgba(8,8,7,0) 65%)"
+      }
+    },
+    "typography": {
+      "font_families": {
+        "display": {
+          "recommended": [
+            "Cormorant Garamond",
+            "Bodoni Moda",
+            "Instrument Serif"
+          ],
+          "fallback": "Georgia, serif",
+          "usage": "Nome, títulos editoriais e títulos dos cards principais."
+        },
+        "body": {
+          "recommended": [
+            "Manrope",
+            "Inter",
+            "DM Sans"
+          ],
+          "fallback": "Arial, sans-serif",
+          "usage": "Textos, navegação, botões e descrições."
+        },
+        "micro": {
+          "recommended": [
+            "Manrope",
+            "IBM Plex Sans"
+          ],
+          "fallback": "Arial, sans-serif",
+          "usage": "Metadados, categorias e labels."
+        }
+      },
+      "desktop_scale": {
+        "hero_title": {
+          "font_family": "display",
+          "font_size": "76px",
+          "line_height": 0.98,
+          "font_weight": 500,
+          "letter_spacing": "-0.025em"
+        },
+        "hero_subtitle": {
+          "font_family": "display",
+          "font_size": "26px",
+          "line_height": 1.2,
+          "font_weight": 500,
+          "letter_spacing": "0.01em"
+        },
+        "hero_domains": {
+          "font_family": "body",
+          "font_size": "16px",
+          "line_height": 1.4,
+          "font_weight": 400,
+          "letter_spacing": "0.04em"
+        },
+        "hero_body": {
+          "font_family": "body",
+          "font_size": "17px",
+          "line_height": 1.65,
+          "font_weight": 400
+        },
+        "section_eyebrow": {
+          "font_family": "body",
+          "font_size": "12px",
+          "line_height": 1.2,
+          "font_weight": 500,
+          "letter_spacing": "0.28em",
+          "text_transform": "uppercase"
+        },
+        "section_title": {
+          "font_family": "display",
+          "font_size": "44px",
+          "line_height": 1.05,
+          "font_weight": 500
+        },
+        "feature_card_title": {
+          "font_family": "display",
+          "font_size": "24px",
+          "line_height": 1.1,
+          "font_weight": 500
+        },
+        "content_card_title": {
+          "font_family": "display",
+          "font_size": "28px",
+          "line_height": 1.05,
+          "font_weight": 500
+        },
+        "body": {
+          "font_family": "body",
+          "font_size": "15px",
+          "line_height": 1.6,
+          "font_weight": 400
+        },
+        "button": {
+          "font_family": "body",
+          "font_size": "13px",
+          "line_height": 1,
+          "font_weight": 600,
+          "letter_spacing": "0.08em",
+          "text_transform": "uppercase"
+        },
+        "navigation": {
+          "font_family": "body",
+          "font_size": "14px",
+          "line_height": 1,
+          "font_weight": 400
+        }
+      },
+      "mobile_scale": {
+        "hero_title": {
+          "font_family": "display",
+          "font_size": "39px",
+          "line_height": 0.98,
+          "font_weight": 500,
+          "letter_spacing": "-0.02em"
+        },
+        "hero_subtitle": {
+          "font_family": "display",
+          "font_size": "18px",
+          "line_height": 1.2,
+          "font_weight": 500
+        },
+        "hero_domains": {
+          "font_family": "body",
+          "font_size": "11px",
+          "line_height": 1.5,
+          "font_weight": 400
+        },
+        "hero_body": {
+          "font_family": "body",
+          "font_size": "13px",
+          "line_height": 1.55,
+          "font_weight": 400
+        },
+        "section_title": {
+          "font_family": "display",
+          "font_size": "30px",
+          "line_height": 1.05,
+          "font_weight": 500
+        },
+        "feature_card_title": {
+          "font_family": "display",
+          "font_size": "18px",
+          "line_height": 1.1,
+          "font_weight": 500
+        },
+        "content_card_title": {
+          "font_family": "display",
+          "font_size": "20px",
+          "line_height": 1.1,
+          "font_weight": 500
+        },
+        "body": {
+          "font_family": "body",
+          "font_size": "12px",
+          "line_height": 1.5,
+          "font_weight": 400
+        },
+        "button": {
+          "font_family": "body",
+          "font_size": "11px",
+          "line_height": 1,
+          "font_weight": 600,
+          "letter_spacing": "0.06em",
+          "text_transform": "uppercase"
+        }
+      }
+    },
+    "spacing": {
+      "base_unit": 4,
+      "scale": {
+        "0": "0px",
+        "1": "4px",
+        "2": "8px",
+        "3": "12px",
+        "4": "16px",
+        "5": "20px",
+        "6": "24px",
+        "8": "32px",
+        "10": "40px",
+        "12": "48px",
+        "16": "64px",
+        "20": "80px",
+        "24": "96px",
+        "32": "128px"
+      },
+      "desktop_section_gap": "96px",
+      "mobile_section_gap": "64px"
+    },
+    "radii": {
+      "none": "0px",
+      "small": "4px",
+      "medium": "8px",
+      "large": "14px",
+      "pill": "999px",
+      "browser": "18px",
+      "mobile_device": "44px"
+    },
+    "shadows": {
+      "browser": "0 28px 80px rgba(0,0,0,0.52)",
+      "mobile": "0 30px 70px rgba(0,0,0,0.64)",
+      "card": "0 12px 36px rgba(0,0,0,0.26)",
+      "glow": "0 0 36px rgba(177,138,82,0.14)",
+      "button_hover": "0 0 24px rgba(177,138,82,0.18)"
+    },
+    "borders": {
+      "thin": "1px",
+      "decorative": "1px",
+      "device": "2px"
+    },
+    "motion": {
+      "duration_fast": "160ms",
+      "duration_default": "280ms",
+      "duration_slow": "650ms",
+      "easing_standard": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "easing_soft": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "reduced_motion_behavior": "Desabilitar parallax, rotações e deslocamentos. Manter apenas fades instantâneos ou transições inferiores a 100ms."
+    }
+  },
+  "responsive": {
+    "breakpoints": {
+      "mobile_small": {
+        "min": 0,
+        "max": 374
+      },
+      "mobile": {
+        "min": 375,
+        "max": 767
+      },
+      "tablet": {
+        "min": 768,
+        "max": 1023
+      },
+      "desktop": {
+        "min": 1024,
+        "max": 1439
+      },
+      "desktop_large": {
+        "min": 1440,
+        "max": 1919
+      },
+      "desktop_xl": {
+        "min": 1920
+      }
+    },
+    "content_widths": {
+      "desktop": "1240px",
+      "desktop_large": "1380px",
+      "tablet": "calc(100% - 64px)",
+      "mobile": "calc(100% - 32px)"
+    },
+    "grid": {
+      "desktop": {
+        "columns": 12,
+        "gutter": "24px",
+        "outer_margin": "48px"
+      },
+      "tablet": {
+        "columns": 8,
+        "gutter": "20px",
+        "outer_margin": "32px"
+      },
+      "mobile": {
+        "columns": 4,
+        "gutter": "16px",
+        "outer_margin": "16px"
+      }
+    }
+  },
+  "page_shell": {
+    "body": {
+      "background": "#080807",
+      "min_height": "100vh",
+      "overflow_x": "hidden",
+      "color": "#E8E1D5"
+    },
+    "browser_mockup": {
+      "usage": "Somente em apresentações, mockups e imagens promocionais. A implementação real do site não deve renderizar uma moldura de navegador.",
+      "desktop_dimensions": {
+        "width": "1120px",
+        "height": "auto",
+        "aspect_ratio": "aproximadamente 0.8"
+      },
+      "background": "#0B0B0A",
+      "border": "1px solid rgba(255,255,255,0.10)",
+      "border_radius": "18px",
+      "box_shadow": "0 28px 80px rgba(0,0,0,0.52)"
+    },
+    "site_container": {
+      "position": "relative",
+      "max_width": "1380px",
+      "margin": "0 auto",
+      "padding_desktop": "0 48px",
+      "padding_tablet": "0 32px",
+      "padding_mobile": "0 16px"
+    }
+  },
+  "page": {
+    "id": "contato",
+    "route": "/contato",
+    "template": "contact",
+    "title": "Contato",
+    "language": "pt-BR"
+  },
+  "source_reference": {
+    "asset_path": "contato.png",
+    "reference_type": "generated_visual_mockup",
+    "usage": "Referência visual da página de contato.",
+    "notes": [
+      "Hero central com título Contato e subtítulo.",
+      "Layout 2 colunas: coluna esquerda com intro, e-mail, canais sociais e card Atendimento; coluna direita com formulário.",
+      "Formulário: Nome, E-mail, Assunto (select + chips de tipo), Mensagem com contador 0/1000, Enviar mensagem e Falar no WhatsApp.",
+      "Card Tempo de resposta abaixo/ao lado do form.",
+      "Quote de fechamento e footer.",
+      "Mobile empilha intro + canais + form."
+    ]
+  },
+  "desktop_layout": {
+    "viewport_target": {
+      "width": 1440,
+      "height": "auto"
+    },
+    "header": {
+      "id": "site-header",
+      "position": "absolute",
+      "top": "0",
+      "left": "0",
+      "right": "0",
+      "z_index": 30,
+      "height": "88px",
+      "layout": {
+        "display": "grid",
+        "grid_template_columns": "160px 1fr 160px",
+        "align_items": "center"
+      },
+      "background": "transparent",
+      "logo": {
+        "type": "geometric_monogram",
+        "position": "left",
+        "size": "38px",
+        "asset": "brand-symbol.svg",
+        "color": "#B18A52",
+        "aria_label": "Página inicial de Guilherme Ferreira"
+      },
+      "navigation": {
+        "position": "center",
+        "items": [
+          {
+            "label": "Início",
+            "href": "/"
+          },
+          {
+            "label": "Sobre",
+            "href": "/manifesto"
+          },
+          {
+            "label": "Tecnologias",
+            "href": "/tecnologias"
+          },
+          {
+            "label": "Projetos",
+            "href": "/projetos"
+          },
+          {
+            "label": "Contato",
+            "href": "/contato",
+            "state": "active"
+          }
+        ],
+        "gap": "38px",
+        "active_indicator": {
+          "type": "bottom_line",
+          "width": "32px",
+          "height": "1px",
+          "color": "#B18A52",
+          "offset_bottom": "-14px"
+        }
+      },
+      "right_slot": {
+        "usage": "Reservado",
+        "initial_state": "empty"
+      }
+    },
+    "hero": {
+      "id": "page-hero",
+      "alignment": "center",
+      "padding_top": "130px",
+      "padding_bottom": "32px",
+      "background_layers": [
+        {
+          "type": "base",
+          "value": "#080807"
+        },
+        {
+          "type": "star_texture",
+          "asset": "noise-stars.png",
+          "opacity": 0.16
+        },
+        {
+          "type": "decorative_geometry",
+          "asset": "hero-sacred-geometry.svg",
+          "opacity": 0.28
+        },
+        {
+          "type": "central_arc",
+          "asset": "hero-large-arc.svg",
+          "opacity": 0.2
+        }
+      ],
+      "decorations": {
+        "top_emblem": {
+          "asset": "brand-symbol.svg",
+          "width": "48px",
+          "height": "48px"
+        },
+        "left_corner": {
+          "asset": "ornament-corner-left.svg"
+        },
+        "right_corner": {
+          "asset": "ornament-corner-right.svg"
+        }
+      },
+      "content": {
+        "title": {
+          "text": "Contato",
+          "element": "h1",
+          "font_family": "display",
+          "font_size": "64px"
+        },
+        "subtitle": {
+          "text": "Vamos conversar sobre projetos, ideias, parcerias e iniciativas com propósito.",
+          "color": "#B9B0A3",
+          "max_width": "520px",
+          "font_size": "17px"
+        },
+        "divider": {
+          "asset": "divider-ornament.svg",
+          "width": "160px",
+          "margin": "20px auto"
+        }
+      }
+    },
+    "contact_layout": {
+      "id": "contact-main",
+      "display": "grid",
+      "grid_template_columns": "0.95fr 1.15fr",
+      "gap": "28px",
+      "align_items": "start",
+      "padding_bottom": "36px",
+      "left_column": {
+        "intro": {
+          "title": "Vamos construir algo significativo juntos.",
+          "title_style": {
+            "font_family": "display",
+            "font_size": "28px",
+            "color": "#E8E1D5",
+            "line_height": 1.2
+          },
+          "description": "Estou sempre aberto a novas ideias, colaborações e desafios que gerem impacto real através da tecnologia, conhecimento e propósito.",
+          "description_style": {
+            "font_size": "15px",
+            "line_height": 1.65,
+            "color": "#B9B0A3",
+            "margin_top": "14px",
+            "max_width": "400px"
+          }
+        },
+        "email_block": {
+          "id": "email-contact",
+          "eyebrow": "E-MAIL",
+          "eyebrow_style": {
+            "font_size": "11px",
+            "letter_spacing": "0.22em",
+            "color": "#B18A52",
+            "margin_top": "32px",
+            "margin_bottom": "12px"
+          },
+          "item": {
+            "icon": "mail.svg",
+            "label": "contato@guilhermeferreira.dev",
+            "href": "mailto:contato@guilhermeferreira.dev",
+            "helper": "Resposta em até 24h úteis",
+            "style": {
+              "display": "flex",
+              "align_items": "flex-start",
+              "gap": "12px",
+              "color": "#E8E1D5",
+              "helper_color": "#8E877D",
+              "font_size": "15px"
+            }
+          }
+        },
+        "channels_block": {
+          "id": "social-channels",
+          "eyebrow": "VAMOS CONVERSAR",
+          "eyebrow_style": {
+            "font_size": "11px",
+            "letter_spacing": "0.22em",
+            "color": "#B18A52",
+            "margin_top": "28px",
+            "margin_bottom": "12px"
+          },
+          "items": [
+            {
+              "id": "whatsapp",
+              "icon": "whatsapp.svg",
+              "label": "WhatsApp",
+              "helper": "Resposta rápida e direta",
+              "href": "https://wa.me/",
+              "external": true
+            },
+            {
+              "id": "linkedin",
+              "icon": "linkedin.svg",
+              "label": "LinkedIn",
+              "helper": "Conecte-se profissionalmente",
+              "href": "https://linkedin.com/in/",
+              "external": true
+            },
+            {
+              "id": "github",
+              "icon": "github.svg",
+              "label": "GitHub",
+              "helper": "Veja meus projetos e códigos",
+              "href": "https://github.com/",
+              "external": true
+            },
+            {
+              "id": "instagram",
+              "icon": "instagram.svg",
+              "label": "Instagram",
+              "helper": "Acompanhe ideias e bastidores",
+              "href": "https://instagram.com/",
+              "external": true
+            }
+          ],
+          "item_style": {
+            "display": "flex",
+            "align_items": "center",
+            "justify_content": "space-between",
+            "padding": "14px 16px",
+            "border": "1px solid rgba(177,138,82,0.28)",
+            "border_radius": "5px",
+            "margin_bottom": "10px",
+            "background": "rgba(255,255,255,0.01)",
+            "label_color": "#E8E1D5",
+            "helper_color": "#8E877D",
+            "helper_font_size": "12px",
+            "chevron": "arrow-right.svg",
+            "hover": {
+              "border_color": "rgba(177,138,82,0.60)",
+              "background": "rgba(177,138,82,0.04)"
+            }
+          }
+        },
+        "service_card": {
+          "id": "service-purpose",
+          "icon": "sunburst.svg",
+          "title": "Atendimento com propósito",
+          "description": "Cada mensagem é lida com atenção e respondida com dedicação.",
+          "style": {
+            "border": "1px solid rgba(177,138,82,0.32)",
+            "border_radius": "6px",
+            "padding": "20px",
+            "margin_top": "18px",
+            "background": "rgba(255,255,255,0.012)",
+            "icon_color": "#B18A52",
+            "title_color": "#E8E1D5",
+            "description_color": "#B9B0A3",
+            "font_size_title": "16px",
+            "font_size_body": "13px"
+          }
+        }
+      },
+      "right_column": {
+        "form_card": {
+          "id": "contact-form",
+          "semantic_element": "form",
+          "method": "POST",
+          "action": "/api/contact",
+          "style": {
+            "border": "1px solid rgba(177,138,82,0.32)",
+            "border_radius": "6px",
+            "padding": "32px 36px",
+            "background": "rgba(255,255,255,0.012)"
+          },
+          "header": {
+            "title": "Envie sua mensagem",
+            "alignment": "center",
+            "font_family": "display",
+            "font_size": "26px",
+            "color": "#E8E1D5",
+            "divider": {
+              "asset": "divider-ornament.svg",
+              "width": "120px",
+              "margin": "12px auto 28px"
+            }
+          },
+          "fields": [
+            {
+              "id": "name",
+              "name": "name",
+              "type": "text",
+              "label": "Nome",
+              "placeholder": "Seu nome completo",
+              "required": true,
+              "autocomplete": "name"
+            },
+            {
+              "id": "email",
+              "name": "email",
+              "type": "email",
+              "label": "E-mail",
+              "placeholder": "seu@email.com",
+              "required": true,
+              "autocomplete": "email"
+            },
+            {
+              "id": "subject",
+              "name": "subject",
+              "type": "select",
+              "label": "Assunto",
+              "placeholder": "Selecione um assunto",
+              "required": true,
+              "options": [
+                "Projeto",
+                "Parceria",
+                "Artigo",
+                "Instituto",
+                "Outro"
+              ]
+            },
+            {
+              "id": "subject_chips",
+              "type": "chip_group",
+              "name": "subject_category",
+              "related_to": "subject",
+              "items": [
+                {
+                  "id": "projeto",
+                  "label": "Projeto",
+                  "icon": "briefcase.svg"
+                },
+                {
+                  "id": "parceria",
+                  "label": "Parceria",
+                  "icon": "handshake.svg"
+                },
+                {
+                  "id": "artigo",
+                  "label": "Artigo",
+                  "icon": "file-text.svg"
+                },
+                {
+                  "id": "instituto",
+                  "label": "Instituto",
+                  "icon": "building.svg"
+                }
+              ],
+              "style": {
+                "display": "flex",
+                "gap": "8px",
+                "flex_wrap": "wrap",
+                "margin_top": "10px",
+                "chip": {
+                  "min_height": "36px",
+                  "padding": "0 14px",
+                  "border": "1px solid rgba(177,138,82,0.32)",
+                  "border_radius": "pill",
+                  "font_size": "12px",
+                  "color": "#B9B0A3",
+                  "active": {
+                    "border_color": "rgba(177,138,82,0.70)",
+                    "color": "#E8E1D5",
+                    "background": "rgba(177,138,82,0.08)"
+                  }
+                }
+              }
+            },
+            {
+              "id": "message",
+              "name": "message",
+              "type": "textarea",
+              "label": "Mensagem",
+              "placeholder": "Como posso ajudar?",
+              "required": true,
+              "rows": 6,
+              "max_length": 1000,
+              "counter": {
+                "visible": true,
+                "format": "{current}/1000",
+                "align": "right",
+                "color": "#8E877D",
+                "font_size": "12px"
+              }
+            }
+          ],
+          "field_style": {
+            "label": {
+              "font_size": "13px",
+              "color": "#B9B0A3",
+              "margin_bottom": "8px",
+              "display": "block"
+            },
+            "input": {
+              "width": "100%",
+              "min_height": "48px",
+              "padding": "0 14px",
+              "border": "1px solid rgba(177,138,82,0.28)",
+              "border_radius": "5px",
+              "background": "rgba(0,0,0,0.25)",
+              "color": "#E8E1D5",
+              "font_size": "14px",
+              "margin_bottom": "18px",
+              "focus": {
+                "border_color": "#C49A61",
+                "outline": "none",
+                "box_shadow": "0 0 0 3px rgba(177,138,82,0.12)"
+              }
+            },
+            "textarea": {
+              "min_height": "140px",
+              "padding": "14px",
+              "resize": "vertical"
+            }
+          },
+          "actions": {
+            "layout": "vertical",
+            "gap": "12px",
+            "margin_top": "8px",
+            "primary": {
+              "type": "submit",
+              "label": "Enviar mensagem",
+              "icon": "send.svg",
+              "variant": "gold_outline_emphasis",
+              "width": "100%",
+              "min_height": "50px"
+            },
+            "secondary": {
+              "type": "link_button",
+              "label": "Falar no WhatsApp",
+              "icon": "whatsapp.svg",
+              "href": "https://wa.me/",
+              "variant": "dark_outline",
+              "width": "100%",
+              "min_height": "50px",
+              "external": true
+            }
+          }
+        },
+        "response_time_card": {
+          "id": "response-time",
+          "icon": "clock.svg",
+          "title": "Tempo de resposta",
+          "description": "Meu compromisso é responder todas as mensagens em até 24h úteis.",
+          "style": {
+            "border": "1px solid rgba(177,138,82,0.28)",
+            "border_radius": "6px",
+            "padding": "20px 24px",
+            "margin_top": "16px",
+            "background": "rgba(255,255,255,0.012)",
+            "display": "flex",
+            "align_items": "flex-start",
+            "gap": "14px",
+            "icon_size": "28px",
+            "icon_color": "#B18A52",
+            "title_color": "#E8E1D5",
+            "description_color": "#B9B0A3",
+            "font_size_title": "15px",
+            "font_size_body": "13px"
+          }
+        }
+      }
+    },
+    "closing_quote": {
+      "id": "contact-quote",
+      "text": "Tecnologia com propósito transforma ideias em impacto real.",
+      "alignment": "center",
+      "font_family": "display",
+      "font_size": "18px",
+      "color": "#B18A52",
+      "margin_top": "28px",
+      "margin_bottom": "12px",
+      "divider_below": {
+        "asset": "divider-ornament.svg",
+        "width": "100px"
+      }
+    },
+    "footer": {
+      "id": "site-footer",
+      "padding_top": "30px",
+      "padding_bottom": "34px",
+      "alignment": "center",
+      "emblem": {
+        "asset": "brand-symbol.svg",
+        "size": "32px",
+        "margin_bottom": "18px"
+      },
+      "copyright": "© 2025 Guilherme Ferreira. Todos os direitos reservados.",
+      "decorations": [
+        "ornament-footer-left.svg",
+        "ornament-footer-right.svg"
+      ]
+    }
+  },
+  "mobile_layout": {
+    "viewport_target": {
+      "width": 390,
+      "minimum_supported_width": 320
+    },
+    "header": {
+      "height": "68px",
+      "position": "absolute",
+      "top": "0",
+      "left": "0",
+      "right": "0",
+      "z_index": 40,
+      "padding": "0 20px",
+      "layout": {
+        "display": "flex",
+        "justify_content": "space-between",
+        "align_items": "center"
+      },
+      "logo": {
+        "asset": "brand-symbol.svg",
+        "size": "30px"
+      },
+      "menu_button": {
+        "type": "icon_button",
+        "icon": "menu.svg",
+        "size": "44px",
+        "aria_label": "Abrir menu"
+      },
+      "desktop_navigation": "hidden"
+    },
+    "mobile_menu": {
+      "type": "full_screen_overlay",
+      "position": "fixed",
+      "inset": 0,
+      "background": "rgba(8,8,7,0.98)",
+      "backdrop_filter": "blur(18px)",
+      "z_index": 100,
+      "animation": "fade_and_slide",
+      "content": {
+        "items": [
+          "Início",
+          "Sobre",
+          "Tecnologias",
+          "Projetos",
+          "Contato"
+        ],
+        "alignment": "center",
+        "gap": "24px"
+      }
+    },
+    "hero": {
+      "padding_top": "96px",
+      "padding_horizontal": "20px",
+      "content_alignment": "center",
+      "emblem": {
+        "asset": "brand-symbol.svg",
+        "size": "40px"
+      },
+      "title": "Contato",
+      "subtitle": "Vamos conversar sobre projetos, ideias, parcerias e iniciativas com propósito."
+    },
+    "content_stack": {
+      "padding": "0 16px 40px",
+      "order": [
+        "intro",
+        "email_block",
+        "channels_block",
+        "service_card",
+        "form_card",
+        "response_time_card",
+        "closing_quote"
+      ],
+      "form_card": {
+        "padding": "24px 18px",
+        "chips_wrap": true,
+        "actions_full_width": true
+      },
+      "channel_items": {
+        "full_width": true
+      }
+    },
+    "footer": {
+      "padding": "24px 16px 34px",
+      "font_size": "11px"
+    }
+  },
+  "components": {
+    "button": {
+      "base": {
+        "display": "inline-flex",
+        "align_items": "center",
+        "justify_content": "center",
+        "gap": "10px",
+        "min_height": "50px",
+        "padding": "0 24px",
+        "border_radius": "5px",
+        "transition": "all 280ms cubic-bezier(0.22,1,0.36,1)",
+        "cursor": "pointer",
+        "text_decoration": "none"
+      },
+      "variants": {
+        "gold_outline_emphasis": {
+          "background": "rgba(177,138,82,0.07)",
+          "border": "1px solid rgba(177,138,82,0.70)",
+          "color": "#E8E1D5",
+          "hover": {
+            "background": "rgba(177,138,82,0.14)",
+            "border_color": "#D0AA70",
+            "box_shadow": "0 0 24px rgba(177,138,82,0.18)"
+          }
+        },
+        "dark_outline": {
+          "background": "rgba(0,0,0,0.18)",
+          "border": "1px solid rgba(232,225,213,0.20)",
+          "color": "#E8E1D5",
+          "hover": {
+            "border_color": "rgba(177,138,82,0.56)",
+            "color": "#D0AA70"
+          }
+        },
+        "text_link": {
+          "background": "transparent",
+          "border": "none",
+          "padding": 0,
+          "color": "#B18A52",
+          "hover": {
+            "color": "#D0AA70",
+            "gap": "14px"
+          }
+        }
+      },
+      "states": {
+        "focus_visible": {
+          "outline": "2px solid #C49A61",
+          "outline_offset": "3px"
+        },
+        "disabled": {
+          "opacity": 0.4,
+          "pointer_events": "none"
+        }
+      }
+    },
+    "text_input": {
+      "semantic_element": "input",
+      "label_required_indicator": "optional_asterisk",
+      "error_style": {
+        "border_color": "#B66A62",
+        "message_color": "#B66A62",
+        "font_size": "12px"
+      }
+    },
+    "textarea": {
+      "semantic_element": "textarea",
+      "show_character_count": true
+    },
+    "select": {
+      "semantic_element": "select",
+      "native_or_custom": "custom_preferred_for_branding"
+    },
+    "subject_chip": {
+      "semantic_element": "button",
+      "role": "radio",
+      "aria_checked": true
+    },
+    "channel_row": {
+      "semantic_element": "a",
+      "content_order": [
+        "icon",
+        "label_helper",
+        "chevron"
+      ]
+    },
+    "info_card": {
+      "semantic_element": "aside",
+      "content_order": [
+        "icon",
+        "title",
+        "description"
+      ]
+    }
+  },
+  "content_model": {
+    "page_copy": {
+      "title": "Contato",
+      "subtitle": "Vamos conversar sobre projetos, ideias, parcerias e iniciativas com propósito.",
+      "intro_title": "Vamos construir algo significativo juntos.",
+      "intro_body": "Estou sempre aberto a novas ideias, colaborações e desafios que gerem impacto real através da tecnologia, conhecimento e propósito.",
+      "email": "contato@guilhermeferreira.dev",
+      "response_sla": "24h úteis",
+      "quote": "Tecnologia com propósito transforma ideias em impacto real."
+    },
+    "form": {
+      "fields": [
+        "name",
+        "email",
+        "subject",
+        "subject_category",
+        "message"
+      ],
+      "subject_categories": [
+        "Projeto",
+        "Parceria",
+        "Artigo",
+        "Instituto"
+      ],
+      "message_max_length": 1000,
+      "success_message": "Mensagem enviada. Responderei em até 24h úteis.",
+      "error_message": "Não foi possível enviar. Tente novamente ou use o WhatsApp."
+    },
+    "channels": [
+      "WhatsApp",
+      "LinkedIn",
+      "GitHub",
+      "Instagram"
+    ]
+  },
+  "assets": {
+    "required": [
+      {
+        "filename": "brand-symbol.svg",
+        "type": "svg"
+      },
+      {
+        "filename": "hero-sacred-geometry.svg",
+        "type": "svg"
+      },
+      {
+        "filename": "hero-large-arc.svg",
+        "type": "svg"
+      },
+      {
+        "filename": "noise-stars.png",
+        "type": "png"
+      },
+      {
+        "filename": "ornament-corner-left.svg",
+        "type": "svg"
+      },
+      {
+        "filename": "ornament-corner-right.svg",
+        "type": "svg"
+      },
+      {
+        "filename": "divider-ornament.svg",
+        "type": "svg"
+      }
+    ],
+    "icons": [
+      "mail.svg",
+      "whatsapp.svg",
+      "linkedin.svg",
+      "github.svg",
+      "instagram.svg",
+      "send.svg",
+      "clock.svg",
+      "sunburst.svg",
+      "briefcase.svg",
+      "handshake.svg",
+      "file-text.svg",
+      "building.svg",
+      "arrow-right.svg",
+      "menu.svg",
+      "close.svg"
+    ],
+    "asset_guidelines": {
+      "format_priority": [
+        "SVG para ícones e geometrias",
+        "AVIF para imagens fotográficas quando suportado",
+        "WebP como fallback",
+        "PNG apenas para transparências ou texturas específicas"
+      ],
+      "image_treatment": [
+        "Baixa saturação.",
+        "Contraste moderado.",
+        "Sombras profundas.",
+        "Highlights em bronze ou âmbar.",
+        "Evitar tons vibrantes.",
+        "Aplicar overlay escuro para manter legibilidade."
+      ],
+      "icon_style": [
+        "Traço fino.",
+        "Sem preenchimentos pesados.",
+        "Geometria consistente.",
+        "Espessura aproximada de 1.25px a 1.5px.",
+        "Cantos discretamente arredondados."
+      ]
+    }
+  },
+  "interactions": {
+    "header": {
+      "desktop": {
+        "on_scroll": {
+          "after": "64px",
+          "background": "rgba(8,8,7,0.78)",
+          "backdrop_filter": "blur(18px)",
+          "border_bottom": "1px solid rgba(177,138,82,0.12)",
+          "height": "72px"
+        }
+      },
+      "mobile": {
+        "menu_open": {
+          "body_scroll": "locked",
+          "icon_transition": "menu_to_close",
+          "focus_trap": true
+        }
+      }
+    },
+    "cards": {
+      "hover": {
+        "translate_y": "-5px",
+        "image_scale": 1.035,
+        "border_intensity": "increase",
+        "icon_color": "#D0AA70"
+      },
+      "focus": {
+        "outline": "2px solid #C49A61",
+        "outline_offset": "3px"
+      }
+    },
+    "links": {
+      "arrow_motion": "Deslocar 4px horizontalmente no hover.",
+      "underline": "Opcional em links de texto corrido."
+    },
+    "page_transition": {
+      "type": "fade",
+      "duration": "280ms"
+    },
+    "form": {
+      "validation": "client_side_on_blur_and_submit",
+      "submit": {
+        "loading_state": "Desabilitar botão e mostrar spinner sutil.",
+        "success": "Toast ou estado inline de sucesso; limpar campos.",
+        "error": "Manter dados preenchidos e mostrar erro."
+      },
+      "subject_chips": "Selecionar chip preenche/sincroniza o select de assunto."
+    }
+  },
+  "accessibility": {
+    "minimum_contrast": "WCAG AA",
+    "heading_structure": [
+      "Um único h1 por página.",
+      "h2 para seções principais.",
+      "h3 para títulos dos cards.",
+      "Evitar saltos de nível."
+    ],
+    "keyboard": [
+      "Todos os links e botões devem ser navegáveis por teclado.",
+      "Menu mobile deve possuir focus trap.",
+      "Escape fecha o menu mobile.",
+      "Indicadores de foco não podem ser removidos."
+    ],
+    "images": [
+      "Todas as imagens relevantes devem possuir alt descritivo.",
+      "Geometrias decorativas devem usar aria-hidden=true.",
+      "Imagens puramente decorativas devem ter alt vazio."
+    ],
+    "motion": [
+      "Respeitar prefers-reduced-motion.",
+      "Não utilizar animações pulsantes rápidas.",
+      "Não depender de movimento para comunicar estado."
+    ],
+    "touch_targets": {
+      "minimum_size": "44x44px"
+    },
+    "content_readability": {
+      "desktop_line_length": "55 a 78 caracteres",
+      "mobile_line_length": "30 a 48 caracteres"
+    },
+    "form_specific": [
+      "Labels associados via htmlFor/id.",
+      "Erros anunciados com aria-live polite.",
+      "Campos inválidos com aria-invalid e aria-describedby.",
+      "Contador de caracteres não deve ser a única forma de comunicar limite."
+    ]
+  },
+  "seo": {
+    "default_title": "Contato — Guilherme Ferreira",
+    "description": "Entre em contato para projetos, parcerias, artigos e iniciativas com propósito.",
+    "canonical": "https://guilhermeferreira.dev/contato",
+    "open_graph": {
+      "type": "website",
+      "locale": "pt_BR",
+      "image": "/og/contato.jpg"
+    },
+    "structured_data": [
+      "ContactPage",
+      "Person",
+      "BreadcrumbList"
+    ]
+  },
+  "information_architecture": {
+    "route": {
+      "path": "/contato",
+      "title": "Contato",
+      "template": "contact"
+    }
+  },
+  "implementation_recommendations": {
+    "frontend": {
+      "framework": "Next.js com App Router",
+      "language": "TypeScript",
+      "styling": [
+        "CSS Modules",
+        "Tailwind CSS",
+        "ou styled-components"
+      ],
+      "animation": [
+        "Framer Motion",
+        "CSS transitions para interações simples"
+      ],
+      "icons": "SVGs próprios ou biblioteca Lucide com customização de traço"
+    },
+    "content": {
+      "initial_option": "Arquivos MDX versionados no repositório.",
+      "scalable_option": "CMS headless como Sanity, Strapi ou Payload CMS.",
+      "recommended_for_articles": "MDX ou Sanity.",
+      "recommended_for_projects": "Sanity ou Payload CMS."
+    },
+    "performance": {
+      "targets": {
+        "lighthouse_performance": "90+",
+        "lighthouse_accessibility": "95+",
+        "lcp": "< 2.5s",
+        "cls": "< 0.1",
+        "inp": "< 200ms"
+      },
+      "practices": [
+        "Lazy loading em imagens abaixo da dobra.",
+        "Preload apenas da fonte display principal.",
+        "Subsetting de fontes.",
+        "SVG inline apenas para elementos pequenos.",
+        "Imagens responsivas com srcset.",
+        "Preferir animações em transform e opacity.",
+        "Evitar vídeos pesados no hero inicial."
+      ]
+    },
+    "backend": {
+      "endpoint": "POST /api/contact",
+      "protections": [
+        "honeypot",
+        "rate_limit",
+        "server_side_validation"
+      ],
+      "notifications": [
+        "email_to_owner",
+        "optional_auto_reply"
+      ]
+    }
+  },
+  "acceptance_criteria": {
+    "desktop": [
+      "Hero central Contato.",
+      "2 colunas: info/canais à esquerda, formulário à direita.",
+      "Form com Nome, E-mail, Assunto, chips, Mensagem com contador.",
+      "Botões Enviar mensagem e Falar no WhatsApp full-width no card.",
+      "Cards Atendimento e Tempo de resposta.",
+      "Quote de fechamento e footer."
+    ],
+    "mobile": [
+      "Conteúdo empilhado na ordem intro → canais → form.",
+      "Inputs e botões full-width.",
+      "Touch targets ≥ 44px."
+    ],
+    "content": [
+      "E-mail e SLA de 24h úteis visíveis.",
+      "Sem promessas irreais de disponibilidade 24/7."
+    ]
+  }
+}

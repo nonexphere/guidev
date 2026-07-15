@@ -1,4 +1,5 @@
 import { marked } from "marked";
+import { enhanceMarkdownHeadings } from "./articles";
 
 marked.setOptions({
   gfm: true,
@@ -16,7 +17,8 @@ function sanitize(html: string): string {
     .replace(/data:text\/html/gi, "");
 }
 
-export function renderMarkdown(md: string): string {
-  const raw = marked.parse(md || "", { async: false }) as string;
+export function renderMarkdown(md: string, opts?: { headingIds?: boolean }): string {
+  const source = opts?.headingIds ? enhanceMarkdownHeadings(md || "") : md || "";
+  const raw = marked.parse(source, { async: false }) as string;
   return sanitize(raw);
 }

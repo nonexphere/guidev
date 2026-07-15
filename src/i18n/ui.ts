@@ -44,10 +44,26 @@ export const ui = {
     },
     articles: {
       title: "Artigos",
+      subtitle:
+        "Ensaios, reflexões e escritos sobre tecnologia, sociedade, IA, arquitetura e futuro.",
       empty: "Nenhum artigo publicado ainda.",
       fallbackNote: "Versão em português (inglês indisponível)",
       back: "Todos os artigos",
       reading: "Artigo",
+      searchPlaceholder: "Buscar artigos...",
+      sortRecent: "Mais recentes",
+      sortOldest: "Mais antigos",
+      sortAZ: "A–Z",
+      featured: "Destaque",
+      readArticle: "Ler artigo",
+      loadMore: "Carregar mais artigos",
+      inThisArticle: "Neste artigo",
+      related: "Artigos relacionados",
+      exploreRelatedTitle: "Explorar projetos e iniciativas relacionadas",
+      exploreRelatedDesc:
+        "Conheça projetos, artigos e iniciativas que traduzem propósito em soluções reais.",
+      exploreRelatedCta: "Ver projetos e iniciativas",
+      author: "Guilherme Ferreira",
     },
     manifesto: {
       loading: "Carregando manifesto…",
@@ -116,10 +132,26 @@ export const ui = {
     },
     articles: {
       title: "Articles",
+      subtitle:
+        "Essays and reflections on technology, society, AI, architecture, and the future.",
       empty: "No published articles yet.",
       fallbackNote: "Portuguese version (English unavailable)",
       back: "All articles",
       reading: "Article",
+      searchPlaceholder: "Search articles...",
+      sortRecent: "Most recent",
+      sortOldest: "Oldest",
+      sortAZ: "A–Z",
+      featured: "Featured",
+      readArticle: "Read article",
+      loadMore: "Load more articles",
+      inThisArticle: "In this article",
+      related: "Related articles",
+      exploreRelatedTitle: "Explore related projects and initiatives",
+      exploreRelatedDesc:
+        "Discover projects, articles, and initiatives that turn purpose into real solutions.",
+      exploreRelatedCta: "View projects and initiatives",
+      author: "Guilherme Ferreira",
     },
     manifesto: {
       loading: "Loading manifesto…",
