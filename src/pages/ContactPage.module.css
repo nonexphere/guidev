@@ -57,16 +57,21 @@
 
 .title {
   font-family: var(--font-display);
-  font-size: clamp(40px, 6vw, 64px);
-  font-weight: 500;
+  font-size: var(--fs-page-hero-title);
+  font-weight: var(--fw-page-hero-title);
+  line-height: var(--lh-page-hero-title);
+  letter-spacing: var(--ls-page-hero-title);
   color: var(--text-primary);
+  font-optical-sizing: auto;
 }
 
 .subtitle {
   margin-top: 12px;
   max-width: 480px;
-  font-size: 16px;
-  line-height: 1.55;
+  font-family: var(--font-body);
+  font-size: var(--fs-page-hero-subtitle);
+  line-height: var(--lh-page-hero-subtitle);
+  font-weight: 400;
   color: var(--text-secondary);
 }
 
@@ -82,16 +87,18 @@
 
 .leftTitle {
   font-family: var(--font-display);
-  font-size: 32px;
-  line-height: 1.15;
-  font-weight: 500;
+  font-size: var(--fs-content-card-title);
+  line-height: var(--lh-content-card-title);
+  font-weight: var(--fw-content-card-title);
   color: var(--text-primary);
   margin-bottom: 14px;
 }
 
 .leftBody {
-  font-size: 15px;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
   line-height: 1.65;
+  font-weight: 400;
   color: var(--text-secondary);
   margin-bottom: 28px;
   max-width: 420px;
@@ -199,9 +206,10 @@
 
 .formTitle {
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: var(--fs-content-card-title);
+  line-height: var(--lh-content-card-title);
   text-align: center;
-  font-weight: 500;
+  font-weight: var(--fw-content-card-title);
   color: var(--text-primary);
   margin-bottom: 8px;
 }
@@ -318,8 +326,9 @@
   margin: 36px auto 12px;
   max-width: 640px;
   font-family: var(--font-display);
-  font-size: 20px;
-  line-height: 1.45;
+  font-size: var(--fs-pull-quote);
+  line-height: var(--lh-pull-quote);
+  font-weight: var(--fw-pull-quote);
   color: var(--accent-highlight);
 }
 

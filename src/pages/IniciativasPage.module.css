@@ -23,23 +23,29 @@
 
 .title {
   font-family: var(--font-display);
-  font-size: clamp(36px, 5vw, 52px);
-  font-weight: 500;
-  line-height: 1.05;
+  font-size: var(--fs-page-hero-title);
+  font-weight: var(--fw-page-hero-title);
+  line-height: var(--lh-page-hero-title);
+  letter-spacing: var(--ls-page-hero-title);
   color: var(--text-primary);
   margin-bottom: 14px;
+  font-optical-sizing: auto;
 }
 
 .subtitle {
-  font-size: 17px;
-  line-height: 1.55;
+  font-family: var(--font-body);
+  font-size: var(--fs-page-hero-subtitle);
+  line-height: var(--lh-page-hero-subtitle);
+  font-weight: 400;
   color: var(--text-secondary);
   margin-bottom: 12px;
 }
 
 .body {
-  font-size: 15px;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
   line-height: 1.65;
+  font-weight: 400;
   color: var(--text-secondary);
   margin-bottom: 24px;
   max-width: 520px;
@@ -70,8 +76,9 @@
 
 .sectionTitle {
   font-family: var(--font-display);
-  font-size: 32px;
-  font-weight: 500;
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-section-title);
+  font-weight: var(--fw-section-title);
   text-align: center;
   margin-bottom: 28px;
   color: var(--text-primary);

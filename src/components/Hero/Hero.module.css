@@ -146,28 +146,30 @@
   font-family: var(--font-display);
   font-size: var(--fs-hero-title);
   line-height: var(--lh-hero-title);
-  font-weight: 500;
+  font-weight: var(--fw-hero-title);
   letter-spacing: var(--ls-hero-title);
   color: var(--text-primary);
   text-wrap: balance;
+  font-optical-sizing: auto;
 }
 
 .subtitle {
   margin-top: 14px;
   font-family: var(--font-display);
   font-size: var(--fs-hero-subtitle);
-  line-height: 1.2;
-  font-weight: 500;
-  letter-spacing: 0.01em;
+  line-height: var(--lh-hero-subtitle);
+  font-weight: var(--fw-hero-subtitle);
+  letter-spacing: var(--ls-hero-subtitle);
   color: var(--accent-primary);
 }
 
 .domains {
   margin-top: 12px;
+  font-family: var(--font-body);
   font-size: var(--fs-hero-domains);
-  line-height: 1.4;
-  font-weight: 400;
-  letter-spacing: 0.04em;
+  line-height: var(--lh-hero-domains);
+  font-weight: var(--fw-hero-domains);
+  letter-spacing: var(--ls-hero-domains);
   color: var(--text-secondary);
 }
 
@@ -185,8 +187,10 @@
 .description {
   margin-top: 22px;
   max-width: 720px;
+  font-family: var(--font-body);
   font-size: var(--fs-hero-body);
-  line-height: 1.65;
+  line-height: var(--lh-hero-body);
+  font-weight: var(--fw-hero-body);
   color: var(--text-secondary);
   text-wrap: pretty;
 }
@@ -220,7 +224,9 @@
 
 .supporting {
   margin-top: 10px;
+  font-family: var(--font-body);
   font-size: var(--fs-supporting);
+  font-weight: 400;
   color: var(--accent-secondary);
   letter-spacing: 0.04em;
 }

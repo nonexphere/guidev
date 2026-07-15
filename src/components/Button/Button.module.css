@@ -11,10 +11,10 @@
   text-decoration: none;
   font-family: var(--font-body);
   font-size: var(--fs-button);
-  font-weight: 600;
+  font-weight: var(--fw-button);
   letter-spacing: var(--ls-button);
   text-transform: uppercase;
-  line-height: 1;
+  line-height: var(--lh-button);
   white-space: nowrap;
 }
 

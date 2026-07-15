@@ -1,0 +1,149 @@
+/* Semantic type roles — match ref design_system + mockup optical weight */
+
+.t-display,
+.t-hero-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero-title);
+  line-height: var(--lh-hero-title);
+  font-weight: var(--fw-hero-title);
+  letter-spacing: var(--ls-hero-title);
+  color: var(--text-primary);
+  font-optical-sizing: auto;
+}
+
+.t-page-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-page-hero-title);
+  line-height: var(--lh-page-hero-title);
+  font-weight: var(--fw-page-hero-title);
+  letter-spacing: var(--ls-page-hero-title);
+  color: var(--text-primary);
+  font-optical-sizing: auto;
+}
+
+.t-hero-subtitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero-subtitle);
+  line-height: var(--lh-hero-subtitle);
+  font-weight: var(--fw-hero-subtitle);
+  letter-spacing: var(--ls-hero-subtitle);
+  color: var(--accent-primary);
+}
+
+.t-page-subtitle {
+  font-family: var(--font-body);
+  font-size: var(--fs-page-hero-subtitle);
+  line-height: var(--lh-page-hero-subtitle);
+  font-weight: var(--fw-page-hero-subtitle);
+  color: var(--text-secondary);
+}
+
+.t-eyebrow {
+  font-family: var(--font-micro);
+  font-size: var(--fs-section-eyebrow);
+  line-height: var(--lh-section-eyebrow);
+  font-weight: var(--fw-section-eyebrow);
+  letter-spacing: var(--ls-section-eyebrow);
+  text-transform: uppercase;
+  color: var(--accent-primary);
+}
+
+.t-eyebrow-soft {
+  font-family: var(--font-micro);
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: var(--ls-micro);
+  text-transform: uppercase;
+  color: var(--accent-primary);
+}
+
+.t-section-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-section-title);
+  font-weight: var(--fw-section-title);
+  color: var(--text-primary);
+}
+
+.t-article-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-article-title);
+  line-height: var(--lh-article-title);
+  font-weight: var(--fw-article-title);
+  letter-spacing: var(--ls-article-title);
+  color: var(--text-primary);
+}
+
+.t-featured-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-featured-title);
+  line-height: var(--lh-featured-title);
+  font-weight: var(--fw-featured-title);
+  color: var(--text-primary);
+}
+
+.t-card-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-card-title);
+  font-weight: var(--fw-card-title);
+  color: var(--text-primary);
+}
+
+.t-body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-body);
+  color: var(--text-secondary);
+}
+
+.t-body-lg {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body-lg);
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.t-meta {
+  font-family: var(--font-body);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.t-button {
+  font-family: var(--font-body);
+  font-size: var(--fs-button);
+  line-height: var(--lh-button);
+  font-weight: var(--fw-button);
+  letter-spacing: var(--ls-button);
+  text-transform: uppercase;
+}
+
+.t-nav {
+  font-family: var(--font-body);
+  font-size: var(--fs-nav);
+  line-height: var(--lh-nav);
+  font-weight: var(--fw-nav);
+  letter-spacing: var(--ls-nav);
+}
+
+.t-pull-quote {
+  font-family: var(--font-display);
+  font-size: var(--fs-pull-quote);
+  line-height: var(--lh-pull-quote);
+  font-weight: var(--fw-pull-quote);
+  color: var(--accent-highlight);
+  font-style: normal;
+}
+
+.t-lead {
+  font-family: var(--font-display);
+  font-size: var(--fs-article-lead);
+  line-height: var(--lh-article-lead);
+  font-weight: var(--fw-article-lead);
+  color: var(--accent-highlight);
+}

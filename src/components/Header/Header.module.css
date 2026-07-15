@@ -61,10 +61,12 @@
 
 .navLink {
   position: relative;
-  font-size: 13px;
-  font-weight: 400;
+  font-family: var(--font-body);
+  font-size: var(--fs-nav);
+  line-height: var(--lh-nav);
+  font-weight: var(--fw-nav);
   color: var(--text-secondary);
-  letter-spacing: 0.02em;
+  letter-spacing: var(--ls-nav);
   padding: 8px 0;
   transition: color var(--duration-fast) var(--ease-standard);
   white-space: nowrap;

@@ -59,17 +59,21 @@
 
 .title {
   font-family: var(--font-display);
-  font-size: clamp(40px, 6vw, 56px);
-  font-weight: 500;
-  line-height: 1.02;
+  font-size: var(--fs-page-hero-title);
+  font-weight: var(--fw-page-hero-title);
+  line-height: var(--lh-page-hero-title);
+  letter-spacing: var(--ls-page-hero-title);
   color: var(--text-primary);
+  font-optical-sizing: auto;
 }
 
 .subtitle {
   margin-top: 14px;
   max-width: 560px;
-  font-size: 16px;
-  line-height: 1.55;
+  font-family: var(--font-body);
+  font-size: var(--fs-page-hero-subtitle);
+  line-height: var(--lh-page-hero-subtitle);
+  font-weight: 400;
   color: var(--text-secondary);
 }
 
@@ -220,17 +224,19 @@
 
 .featuredTitle {
   font-family: var(--font-display);
-  font-size: clamp(28px, 3vw, 36px);
-  line-height: 1.05;
-  font-weight: 500;
+  font-size: var(--fs-featured-title);
+  line-height: var(--lh-featured-title);
+  font-weight: var(--fw-featured-title);
   color: var(--text-primary);
 }
 
 .featuredExcerpt {
   margin-top: 14px;
   max-width: 420px;
-  font-size: 15px;
-  line-height: 1.6;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 400;
   color: var(--text-secondary);
 }
 
@@ -318,16 +324,18 @@
 
 .cardTitle {
   font-family: var(--font-display);
-  font-size: 22px;
-  line-height: 1.15;
-  font-weight: 500;
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-card-title);
+  font-weight: var(--fw-card-title);
   color: var(--text-primary);
   margin-bottom: 10px;
 }
 
 .cardExcerpt {
-  font-size: 14px;
-  line-height: 1.55;
+  font-family: var(--font-body);
+  font-size: var(--fs-card-excerpt);
+  line-height: var(--lh-card-excerpt);
+  font-weight: 400;
   color: var(--text-secondary);
   flex: 1;
 }

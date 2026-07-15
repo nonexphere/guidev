@@ -28,27 +28,111 @@
   --border-strong: rgba(177, 138, 82, 0.56);
   --border-soft: rgba(177, 138, 82, 0.18);
 
-  /* Typography */
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-body: "Manrope", Arial, sans-serif;
+  /* Typography families (spec design_system) */
+  --font-display: "Cormorant Garamond", "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-body: "Manrope", "DM Sans", Inter, system-ui, sans-serif;
+  --font-micro: "Manrope", "IBM Plex Sans", system-ui, sans-serif;
 
-  /* Desktop type */
+  /* Desktop scale — exact from ref/*.json design_system.typography.desktop_scale */
   --fs-hero-title: 76px;
   --lh-hero-title: 0.98;
+  --fw-hero-title: 500;
   --ls-hero-title: -0.025em;
+
+  --fs-page-hero-title: 68px; /* manifesto/artigos page heroes in layout specs */
+  --lh-page-hero-title: 1;
+  --fw-page-hero-title: 500;
+  --ls-page-hero-title: -0.02em;
+
   --fs-hero-subtitle: 26px;
+  --lh-hero-subtitle: 1.2;
+  --fw-hero-subtitle: 500;
+  --ls-hero-subtitle: 0.01em;
+
+  --fs-page-hero-subtitle: 17px;
+  --lh-page-hero-subtitle: 1.55;
+  --fw-page-hero-subtitle: 400;
+
   --fs-hero-domains: 16px;
+  --lh-hero-domains: 1.4;
+  --fw-hero-domains: 400;
+  --ls-hero-domains: 0.04em;
+
   --fs-hero-body: 17px;
+  --lh-hero-body: 1.65;
+  --fw-hero-body: 400;
+
   --fs-section-eyebrow: 12px;
+  --lh-section-eyebrow: 1.2;
+  --fw-section-eyebrow: 500;
   --ls-section-eyebrow: 0.28em;
+
   --fs-section-title: 44px;
+  --lh-section-title: 1.05;
+  --fw-section-title: 500;
+
   --fs-feature-card-title: 24px;
+  --lh-feature-card-title: 1.1;
+  --fw-feature-card-title: 500;
+
   --fs-content-card-title: 28px;
+  --lh-content-card-title: 1.05;
+  --fw-content-card-title: 500;
+
+  --fs-article-title: 56px;
+  --lh-article-title: 1.05;
+  --fw-article-title: 500;
+  --ls-article-title: -0.02em;
+
+  --fs-article-h2: 28px;
+  --lh-article-h2: 1.15;
+  --fw-article-h2: 500;
+
+  --fs-article-lead: 20px;
+  --lh-article-lead: 1.55;
+  --fw-article-lead: 500;
+
+  --fs-article-body: 16px;
+  --lh-article-body: 1.75;
+  --fw-article-body: 400;
+
+  --fs-pull-quote: 20px;
+  --lh-pull-quote: 1.45;
+  --fw-pull-quote: 500;
+
   --fs-body: 15px;
+  --lh-body: 1.6;
+  --fw-body: 400;
+
+  --fs-body-lg: 16px;
+  --lh-body-lg: 1.65;
+
   --fs-button: 13px;
+  --lh-button: 1;
+  --fw-button: 600;
   --ls-button: 0.08em;
+
   --fs-nav: 14px;
+  --lh-nav: 1;
+  --fw-nav: 400;
+  --ls-nav: 0.02em;
+
   --fs-supporting: 12px;
+  --fs-meta: 13px;
+  --lh-meta: 1.4;
+  --fs-micro: 11px;
+  --ls-micro: 0.22em;
+
+  --fs-featured-title: 36px;
+  --lh-featured-title: 1.05;
+  --fw-featured-title: 500;
+
+  --fs-card-title: 22px;
+  --lh-card-title: 1.15;
+  --fw-card-title: 500;
+
+  --fs-card-excerpt: 14px;
+  --lh-card-excerpt: 1.55;
 
   /* Spacing */
   --space-1: 4px;
@@ -122,6 +206,10 @@
 @media (max-width: 1439px) {
   :root {
     --content-max: 1240px;
+    --fs-hero-title: 68px;
+    --fs-page-hero-title: 60px;
+    --fs-article-title: 48px;
+    --fs-featured-title: 32px;
   }
 }
 
@@ -130,9 +218,16 @@
     --content-pad: 32px;
     --section-gap: 80px;
     --fs-hero-title: 56px;
+    --fs-page-hero-title: 48px;
     --fs-hero-subtitle: 22px;
+    --fs-page-hero-subtitle: 16px;
     --fs-section-title: 36px;
     --fs-content-card-title: 24px;
+    --fs-article-title: 40px;
+    --fs-featured-title: 28px;
+    --fs-card-title: 20px;
+    --fs-article-h2: 24px;
+    --fs-article-lead: 18px;
   }
 }
 
@@ -141,16 +236,31 @@
     --content-pad: 16px;
     --section-gap: 64px;
     --header-height: 68px;
+
     --fs-hero-title: 39px;
     --ls-hero-title: -0.02em;
+    --fs-page-hero-title: 39px;
     --fs-hero-subtitle: 18px;
+    --fs-page-hero-subtitle: 15px;
     --fs-hero-domains: 11px;
     --fs-hero-body: 13px;
     --fs-section-title: 30px;
     --fs-feature-card-title: 18px;
     --fs-content-card-title: 20px;
-    --fs-body: 12px;
+    --fs-article-title: 34px;
+    --fs-article-h2: 22px;
+    --fs-article-lead: 18px;
+    --fs-article-body: 15px;
+    --fs-pull-quote: 18px;
+    --fs-featured-title: 26px;
+    --fs-card-title: 18px;
+    --fs-card-excerpt: 13px;
+    --fs-body: 14px;
+    --lh-body: 1.55;
+    --fs-body-lg: 15px;
     --fs-button: 11px;
     --ls-button: 0.06em;
+    --fs-nav: 14px;
+    --fs-meta: 12px;
   }
 }
