@@ -1,8 +1,11 @@
-import { hero } from "../../content/home";
+import { useLocale } from "../../i18n/LocaleContext";
 import { Button } from "../Button/Button";
 import styles from "./Hero.module.css";
 
 export function Hero() {
+  const { t } = useLocale();
+  const h = t.hero;
+
   return (
     <section id="hero" className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.bg} aria-hidden>
@@ -38,11 +41,11 @@ export function Hero() {
         </div>
 
         <h1 id="hero-title" className={styles.title}>
-          {hero.title}
+          {h.title}
         </h1>
-        <p className={styles.subtitle}>{hero.subtitle}</p>
+        <p className={styles.subtitle}>{h.subtitle}</p>
         <p className={styles.domains}>
-          {hero.domains.map((d, i) => (
+          {h.domains.map((d, i) => (
             <span key={d}>
               {i > 0 ? <span className={styles.dot}> • </span> : null}
               {d}
@@ -57,23 +60,23 @@ export function Hero() {
           aria-hidden
         />
 
-        <p className={styles.description}>{hero.description}</p>
+        <p className={styles.description}>{h.description}</p>
 
         <div className={styles.actions}>
           <div className={styles.primaryCol}>
             <Button
-              href={hero.primaryCta.href}
-              label={hero.primaryCta.label}
-              icon={hero.primaryCta.icon}
+              href="/manifesto"
+              label={h.primaryCta}
+              icon="/assets/icons/compass.png"
               variant="gold_outline_emphasis"
               className={styles.primaryBtn}
             />
-            <p className={styles.supporting}>{hero.supporting}</p>
+            <p className={styles.supporting}>{h.supporting}</p>
           </div>
           <Button
-            href={hero.secondaryCta.href}
-            label={hero.secondaryCta.label}
-            icon={hero.secondaryCta.icon}
+            href="/ecossistema"
+            label={h.secondaryCta}
+            icon="/assets/icons/library.png"
             variant="dark_outline"
             className={styles.secondary}
           />

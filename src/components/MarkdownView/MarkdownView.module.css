@@ -1,0 +1,112 @@
+.prose {
+  color: var(--text-secondary);
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 720px;
+}
+
+.prose :global(h1),
+.prose :global(h2),
+.prose :global(h3),
+.prose :global(h4) {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.15;
+  margin: 1.6em 0 0.55em;
+}
+
+.prose :global(h1) {
+  font-size: 2rem;
+}
+
+.prose :global(h2) {
+  font-size: 1.55rem;
+}
+
+.prose :global(h3) {
+  font-size: 1.25rem;
+}
+
+.prose :global(p) {
+  margin: 0 0 1em;
+}
+
+.prose :global(ul),
+.prose :global(ol) {
+  margin: 0 0 1.1em;
+  padding-left: 1.3em;
+}
+
+.prose :global(li) {
+  margin: 0.35em 0;
+}
+
+.prose :global(a) {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose :global(a:hover) {
+  color: var(--accent-highlight);
+}
+
+.prose :global(blockquote) {
+  margin: 1.2em 0;
+  padding: 0.2em 0 0.2em 1em;
+  border-left: 2px solid var(--border-default);
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.prose :global(code) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+.prose :global(pre) {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 1.2em 0;
+}
+
+.prose :global(pre code) {
+  background: none;
+  padding: 0;
+}
+
+.prose :global(hr) {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 2em 0;
+}
+
+.prose :global(strong) {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.prose :global(em) {
+  color: var(--accent-secondary);
+}
+
+@media (max-width: 767px) {
+  .prose {
+    font-size: 15px;
+  }
+
+  .prose :global(h1) {
+    font-size: 1.6rem;
+  }
+
+  .prose :global(h2) {
+    font-size: 1.3rem;
+  }
+}

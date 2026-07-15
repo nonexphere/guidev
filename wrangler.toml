@@ -1,0 +1,8 @@
+name = "guidev"
+compatibility_date = "2026-07-15"
+pages_build_output_dir = "dist"
+
+[[kv_namespaces]]
+binding = "GUIDE_V_CONTENT"
+id = "0f1dda5b2f5a43f78ecdc751876657f8"
+preview_id = "84f0ba1425be4a3baeb1cd1bc20ab7a1"

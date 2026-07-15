@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
-import { footer } from "../../content/home";
+import { useLocale } from "../../i18n/LocaleContext";
 import styles from "./Footer.module.css";
 
 export function Footer() {
+  const { t } = useLocale();
+
   return (
     <footer id="site-footer" className={styles.footer}>
       <div className={`site-container ${styles.inner}`}>
@@ -13,7 +15,7 @@ export function Footer() {
           aria-hidden
         />
         <div className={styles.center}>
-          <Link to="/" aria-label="Início">
+          <Link to="/" aria-label={t.nav.home}>
             <img
               src="/assets/brand/brand-symbol.png"
               alt=""
@@ -22,7 +24,7 @@ export function Footer() {
               className={styles.emblem}
             />
           </Link>
-          <p className={styles.copy}>{footer.copyright}</p>
+          <p className={styles.copy}>{t.footer.copyright}</p>
         </div>
         <img
           className={`${styles.side} ${styles.sideRight}`}

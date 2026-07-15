@@ -1,8 +1,17 @@
 import { Link } from "react-router-dom";
 import { ecosystem } from "../../content/home";
+import { useLocale } from "../../i18n/LocaleContext";
 import styles from "./EcosystemSection.module.css";
 
 export function EcosystemSection() {
+  const { t, lang } = useLocale();
+  const actionById: Record<string, string> = {
+    "ai-lab": t.ecosystem.explore,
+    "scale-architectures": t.ecosystem.explore,
+    "notebooks-articles": t.ecosystem.readNow,
+    institute: t.ecosystem.knowVision,
+  };
+
   return (
     <section
       id="ecosystem"
@@ -11,7 +20,7 @@ export function EcosystemSection() {
     >
       <div className="site-container">
         <header className={styles.header}>
-          <p className={styles.eyebrow}>{ecosystem.eyebrow}</p>
+          <p className={styles.eyebrow}>{t.ecosystem.eyebrow}</p>
           <div className={styles.titleRow}>
             <img
               className={styles.sideOrnament}
@@ -20,7 +29,7 @@ export function EcosystemSection() {
               aria-hidden
             />
             <h2 id="ecosystem-title" className={styles.title}>
-              {ecosystem.title}
+              {t.ecosystem.title}
             </h2>
             <img
               className={styles.sideOrnament}
@@ -47,7 +56,7 @@ export function EcosystemSection() {
                 <h3 className={styles.cardTitle}>{card.title}</h3>
                 <p className={styles.cardDesc}>{card.description}</p>
                 <Link to={card.href} className={styles.action}>
-                  {card.actionLabel}
+                  {actionById[card.id] || t.ecosystem.explore}
                   <img
                     src="/assets/icons/arrow-right.png"
                     alt=""
@@ -61,13 +70,9 @@ export function EcosystemSection() {
           ))}
         </div>
 
-        <div className={styles.mobileList}>
+        <div className={styles.mobileList} lang={lang}>
           {ecosystem.cards.map((card) => (
-            <Link
-              key={card.id}
-              to={card.href}
-              className={styles.mobileItem}
-            >
+            <Link key={card.id} to={card.href} className={styles.mobileItem}>
               <img
                 src={card.imageMobile}
                 alt=""

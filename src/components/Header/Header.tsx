@@ -1,15 +1,26 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { navItems } from "../../content/home";
+import { useLocale } from "../../i18n/LocaleContext";
+import { LanguageToggle } from "../LanguageToggle/LanguageToggle";
 import styles from "./Header.module.css";
 
 export function Header() {
   const { pathname } = useLocation();
+  const { t } = useLocale();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuId = useId();
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+
+  const navItems = [
+    { label: t.nav.home, href: "/" },
+    { label: t.nav.manifesto, href: "/manifesto" },
+    { label: t.nav.projects, href: "/projetos" },
+    { label: t.nav.articles, href: "/artigos" },
+    { label: t.nav.initiatives, href: "/iniciativas" },
+    { label: t.nav.contact, href: "/contato" },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 64);
@@ -36,7 +47,7 @@ export function Header() {
       if (e.key === "Escape") setMenuOpen(false);
       if (e.key === "Tab" && menuRef.current) {
         const focusable = menuRef.current.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled])',
+          "a[href], button:not([disabled])",
         );
         if (!focusable.length) return;
         const first = focusable[0];
@@ -67,7 +78,7 @@ export function Header() {
           <Link
             to="/"
             className={styles.logo}
-            aria-label="Página inicial de Guilherme Ferreira"
+            aria-label="Guilherme Ferreira"
           >
             <img
               src="/assets/brand/brand-symbol.png"
@@ -95,12 +106,14 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className={styles.rightSlot} aria-hidden />
+          <div className={styles.rightSlot}>
+            <LanguageToggle />
+          </div>
 
           <button
             type="button"
             className={styles.menuButton}
-            aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls={menuId}
             onClick={() => setMenuOpen((v) => !v)}
@@ -126,13 +139,13 @@ export function Header() {
         hidden={!menuOpen}
         role="dialog"
         aria-modal="true"
-        aria-label="Menu de navegação"
+        aria-label="Menu"
       >
         <button
           ref={closeBtnRef}
           type="button"
           className={styles.mobileClose}
-          aria-label="Fechar menu"
+          aria-label="Close menu"
           onClick={() => setMenuOpen(false)}
         >
           <img src="/assets/icons/close.png" alt="" width={22} height={22} />
@@ -153,6 +166,9 @@ export function Header() {
               </li>
             ))}
           </ul>
+          <div className={styles.mobileLang}>
+            <LanguageToggle />
+          </div>
         </nav>
       </div>
     </>

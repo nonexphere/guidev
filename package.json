@@ -7,9 +7,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "npm run build && CLOUDFLARE_API_TOKEN=$CLOUDFLARE_PAGES_TOKEN wrangler pages deploy dist --project-name=guidev --branch=main"
   },
   "dependencies": {
+    "marked": "^18.0.6",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-router-dom": "^7.18.1"
