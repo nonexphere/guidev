@@ -16,9 +16,10 @@ export function Header() {
   const navItems = [
     { label: t.nav.home, href: "/" },
     { label: t.nav.manifesto, href: "/manifesto" },
-    { label: t.nav.projects, href: "/projetos" },
     { label: t.nav.articles, href: "/artigos" },
+    { label: t.nav.projects, href: "/projetos" },
     { label: t.nav.initiatives, href: "/iniciativas" },
+    { label: t.nav.library, href: "/biblioteca" },
     { label: t.nav.contact, href: "/contato" },
   ];
 

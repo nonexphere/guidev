@@ -1,91 +1,250 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { contactPageContent } from "../content/contato";
 import { useLocale } from "../i18n/LocaleContext";
 import { api } from "../lib/api";
-import { pickLocaleContent } from "../lib/content";
 import type { ContactDoc } from "../lib/types";
-import styles from "./EditorialPage.module.css";
+import styles from "./ContactPage.module.css";
 
 export function ContactPage() {
-  const { lang, t } = useLocale();
+  const { lang } = useLocale();
+  const c = contactPageContent[lang] || contactPageContent.pt;
   const [doc, setDoc] = useState<ContactDoc | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [subject, setSubject] = useState("");
+  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState<"idle" | "ok" | "err">("idle");
+  const [sending, setSending] = useState(false);
 
   useEffect(() => {
-    let cancelled = false;
-    api
-      .getContact()
-      .then((d) => {
-        if (!cancelled) setDoc(d);
-      })
-      .catch((e: Error) => {
-        if (!cancelled) setError(e.message || t.common.error);
+    api.getContact().then(setDoc).catch(() => setDoc(null));
+  }, []);
+
+  const localeContact = doc
+    ? lang === "en" && doc.en?.email
+      ? doc.en
+      : doc.pt
+    : null;
+  const emailAddr =
+    localeContact?.email || "contato@guilhermeferreira.dev";
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    setSending(true);
+    setStatus("idle");
+    try {
+      const res = await fetch("/api/contact/message", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, subject, message, lang }),
       });
-    return () => {
-      cancelled = true;
-    };
-  }, [t.common.error]);
-
-  if (error) {
-    return (
-      <section className={styles.page}>
-        <div className={`site-container ${styles.inner}`}>
-          <p className={`${styles.status} ${styles.error}`}>{error}</p>
-        </div>
-      </section>
-    );
+      if (!res.ok) throw new Error("fail");
+      setStatus("ok");
+      setName("");
+      setEmail("");
+      setSubject("");
+      setMessage("");
+    } catch {
+      setStatus("err");
+    } finally {
+      setSending(false);
+    }
   }
-
-  if (!doc) {
-    return (
-      <section className={styles.page}>
-        <div className={`site-container ${styles.inner}`}>
-          <p className={styles.status}>{t.contact.loading}</p>
-        </div>
-      </section>
-    );
-  }
-
-  const picked = pickLocaleContent(doc, lang);
-  const c = picked.content;
 
   return (
-    <section className={styles.page}>
-      <div className={`site-container ${styles.inner}`}>
-        <h1 className={styles.title}>{c.title || t.nav.contact}</h1>
-        {picked.usedFallback ? (
-          <span className={styles.fallback}>{t.articles.fallbackNote}</span>
-        ) : null}
+    <div className={styles.page}>
+      <section className={styles.hero}>
+        <div className={styles.heroBg} aria-hidden />
         <img
-          className={styles.divider}
-          src="/assets/ornaments/divider-ornament.png"
+          className={`${styles.corner} ${styles.cornerL}`}
+          src="/assets/ornaments/ornament-corner-left.png"
           alt=""
           aria-hidden
         />
-        <div className={styles.contactBlock}>
-          {c.intro ? <p className={styles.intro}>{c.intro}</p> : null}
-          {c.email ? (
-            <p className={styles.email}>
-              <span className={styles.eyebrow}>{t.contact.email}</span>
-              <br />
-              <a href={`mailto:${c.email}`}>{c.email}</a>
-            </p>
-          ) : null}
-          {c.links?.length ? (
-            <div>
-              <p className={styles.eyebrow}>{t.contact.links}</p>
-              <ul className={styles.links}>
-                {c.links.map((link) => (
-                  <li key={link.href + link.label}>
-                    <a href={link.href} target="_blank" rel="noreferrer">
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+        <img
+          className={`${styles.corner} ${styles.cornerR}`}
+          src="/assets/ornaments/ornament-corner-right.png"
+          alt=""
+          aria-hidden
+        />
+        <div className={`site-container ${styles.heroInner}`}>
+          <img
+            className={styles.emblem}
+            src="/assets/brand/brand-symbol.png"
+            alt=""
+          />
+          <h1 className={styles.title}>{c.title}</h1>
+          <p className={styles.subtitle}>{c.subtitle}</p>
+        </div>
+      </section>
+
+      <div className={`site-container ${styles.layout}`}>
+        <div>
+          <h2 className={styles.leftTitle}>{c.leftTitle}</h2>
+          <p className={styles.leftBody}>{c.leftBody}</p>
+
+          <p className={styles.blockLabel}>{c.emailLabel}</p>
+          <div className={styles.emailCard}>
+            <a href={`mailto:${emailAddr}`}>{emailAddr}</a>
+            <p className={styles.emailNote}>{c.emailNote}</p>
+          </div>
+
+          <p className={styles.blockLabel}>{c.converseLabel}</p>
+          <div className={styles.channels}>
+            {c.channels.map((ch) => (
+              <a
+                key={ch.id}
+                className={styles.channel}
+                href={ch.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <div>
+                  <strong>{ch.label}</strong>
+                  <span>{ch.note}</span>
+                </div>
+                <span className={styles.channelArrow}>→</span>
+              </a>
+            ))}
+          </div>
+
+          <div className={styles.careCard}>
+            <h3 className={styles.careTitle}>{c.careTitle}</h3>
+            <p className={styles.careBody}>{c.careBody}</p>
+          </div>
+        </div>
+
+        <div>
+          <form className={styles.form} onSubmit={onSubmit}>
+            <h2 className={styles.formTitle}>{c.formTitle}</h2>
+            <img
+              className={styles.formDivider}
+              src="/assets/ornaments/divider-ornament.png"
+              alt=""
+              aria-hidden
+            />
+            <div className={styles.field}>
+              <label htmlFor="name">{c.name}</label>
+              <input
+                id="name"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder={c.namePh}
+              />
             </div>
-          ) : null}
+            <div className={styles.field}>
+              <label htmlFor="email">{c.email}</label>
+              <input
+                id="email"
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder={c.emailPh}
+              />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="subject">{c.subject}</label>
+              <select
+                id="subject"
+                required
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
+              >
+                <option value="">{c.subjectPh}</option>
+                {c.subjects.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className={styles.chips}>
+              {c.subjects.slice(0, 4).map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  className={`${styles.chip} ${
+                    subject === s ? styles.chipActive : ""
+                  }`}
+                  onClick={() => setSubject(s)}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="message">{c.message}</label>
+              <textarea
+                id="message"
+                required
+                maxLength={1000}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder={c.messagePh}
+              />
+            </div>
+            <p className={styles.counter}>{message.length}/1000</p>
+            {status === "ok" ? (
+              <p className={styles.msgOk}>{c.sent}</p>
+            ) : null}
+            {status === "err" ? (
+              <p className={styles.msgErr}>{c.error}</p>
+            ) : null}
+            <div className={styles.actions}>
+              <button
+                type="submit"
+                className={styles.chip}
+                style={{
+                  width: "100%",
+                  minHeight: 48,
+                  borderColor: "rgba(177,138,82,0.7)",
+                  background: "rgba(177,138,82,0.1)",
+                  color: "var(--text-primary)",
+                  fontWeight: 600,
+                  letterSpacing: "0.06em",
+                  textTransform: "uppercase",
+                }}
+                disabled={sending}
+              >
+                {sending ? "…" : c.send}
+              </button>
+              <a
+                href={c.channels[0].href}
+                target="_blank"
+                rel="noreferrer"
+                className={styles.chip}
+                style={{
+                  width: "100%",
+                  minHeight: 44,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  textDecoration: "none",
+                }}
+              >
+                {c.whatsappCta}
+              </a>
+            </div>
+          </form>
+
+          <div className={styles.bottomRow}>
+            <div className={styles.responseCard}>
+              <h3 className={styles.careTitle}>{c.responseTitle}</h3>
+              <p className={styles.careBody}>{c.responseBody}</p>
+            </div>
+          </div>
         </div>
       </div>
-    </section>
+
+      <p className={styles.quote}>“{c.closingQuote}”</p>
+      <img
+        className={styles.quoteDivider}
+        src="/assets/ornaments/divider-ornament.png"
+        alt=""
+        aria-hidden
+      />
+    </div>
   );
 }

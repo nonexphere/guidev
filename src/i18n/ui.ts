@@ -7,7 +7,8 @@ export const ui = {
       manifesto: "Manifesto",
       projects: "Projetos",
       articles: "Artigos",
-      initiatives: "Iniciativas",
+      initiatives: "Instituto",
+      library: "Biblioteca",
       contact: "Contato",
     },
     hero: {
@@ -95,7 +96,8 @@ export const ui = {
       manifesto: "Manifesto",
       projects: "Projects",
       articles: "Articles",
-      initiatives: "Initiatives",
+      initiatives: "Institute",
+      library: "Library",
       contact: "Contact",
     },
     hero: {

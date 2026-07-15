@@ -1,0 +1,1861 @@
+{
+  "spec_version": "1.0.0",
+  "project": {
+    "name": "Guilherme Ferreira — Tecnologia, Pesquisa e Impacto Real",
+    "type": "personal_brand_institutional_ecosystem",
+    "language": "pt-BR",
+    "domain": "guilhermeferreira.dev",
+    "description": "Website pessoal e institucional que apresenta Guilherme Ferreira como construtor de tecnologia, pesquisador, autor e idealizador de iniciativas de impacto humano.",
+    "primary_objectives": [
+      "Apresentar uma visão pessoal que transcende o portfólio tradicional de software.",
+      "Organizar projetos técnicos, pesquisa, artigos e iniciativas sociais em um único ecossistema.",
+      "Comunicar tecnologia, conhecimento e ação prática como instrumentos de transformação humana.",
+      "Preparar a arquitetura visual e informacional para crescimento futuro com novas áreas e conteúdos.",
+      "Criar uma identidade premium, contemplativa, humana e tecnicamente sofisticada."
+    ],
+    "audiences": [
+      "Clientes de tecnologia e software.",
+      "Parceiros técnicos e institucionais.",
+      "Leitores de artigos e manifestos.",
+      "Pesquisadores e profissionais de inteligência artificial.",
+      "Empreendedores e investidores.",
+      "Organizações sociais e possíveis parceiros do futuro instituto.",
+      "Pessoas interessadas em tecnologia, ética, sociedade e futuro."
+    ]
+  },
+  "brand": {
+    "name": "Guilherme Ferreira",
+    "positioning": "Tecnologia, Pesquisa e Impacto Real",
+    "tagline": "Tecnologia com propósito",
+    "supporting_domains": [
+      "Arquitetura",
+      "IA",
+      "Infraestrutura",
+      "Projetos Humanos"
+    ],
+    "brand_personality": [
+      "visionária",
+      "contemplativa",
+      "sofisticada",
+      "humana",
+      "tecnológica",
+      "atemporal",
+      "ética",
+      "institucional",
+      "mística de forma sutil",
+      "séria"
+    ],
+    "tone_of_voice": {
+      "primary": "reflexivo e direto",
+      "secondary": "técnico, humano e aspiracional",
+      "avoid": [
+        "linguagem excessivamente promocional",
+        "promessas impossíveis",
+        "tom messiânico",
+        "linguagem de startup genérica",
+        "jargão sem contexto",
+        "excesso de misticismo literal"
+      ]
+    },
+    "visual_metaphors": [
+      "geometria sagrada abstrata",
+      "horizonte e amanhecer",
+      "conhecimento como luz",
+      "rede neural",
+      "livro e escrita",
+      "mãos sustentando o planeta",
+      "arquitetura e infraestrutura",
+      "círculos, eixos e simetria"
+    ]
+  },
+  "design_system": {
+    "theme": "dark_mystic_editorial",
+    "color_palette": {
+      "background": {
+        "page": "#080807",
+        "surface_primary": "#0C0C0B",
+        "surface_secondary": "#10100F",
+        "surface_elevated": "#141311",
+        "surface_hover": "#191714",
+        "browser_frame": "#0B0B0A",
+        "mobile_frame": "#090909"
+      },
+      "text": {
+        "primary": "#E8E1D5",
+        "secondary": "#B9B0A3",
+        "muted": "#8E877D",
+        "disabled": "#615D57",
+        "inverse": "#090909"
+      },
+      "accent": {
+        "primary": "#B18A52",
+        "secondary": "#8D6D43",
+        "soft": "#6C5435",
+        "highlight": "#D0AA70",
+        "glow": "rgba(177,138,82,0.22)"
+      },
+      "border": {
+        "default": "rgba(177,138,82,0.32)",
+        "subtle": "rgba(232,225,213,0.12)",
+        "strong": "rgba(177,138,82,0.56)",
+        "browser": "rgba(255,255,255,0.10)"
+      },
+      "state": {
+        "focus": "#C49A61",
+        "hover": "#D0AA70",
+        "active": "#E0BD89",
+        "success": "#8EA47C",
+        "warning": "#C19A5D",
+        "error": "#B66A62"
+      },
+      "overlays": {
+        "hero_gradient": "linear-gradient(180deg, rgba(8,8,7,0.18) 0%, rgba(8,8,7,0.72) 68%, #080807 100%)",
+        "card_gradient": "linear-gradient(180deg, rgba(255,255,255,0.025) 0%, rgba(255,255,255,0.005) 100%)",
+        "image_overlay": "linear-gradient(180deg, rgba(8,8,7,0.04) 0%, rgba(8,8,7,0.78) 100%)",
+        "radial_light": "radial-gradient(circle, rgba(177,138,82,0.16) 0%, rgba(8,8,7,0) 65%)"
+      }
+    },
+    "typography": {
+      "font_families": {
+        "display": {
+          "recommended": [
+            "Cormorant Garamond",
+            "Bodoni Moda",
+            "Instrument Serif"
+          ],
+          "fallback": "Georgia, serif",
+          "usage": "Nome, títulos editoriais e títulos dos cards principais."
+        },
+        "body": {
+          "recommended": [
+            "Manrope",
+            "Inter",
+            "DM Sans"
+          ],
+          "fallback": "Arial, sans-serif",
+          "usage": "Textos, navegação, botões e descrições."
+        },
+        "micro": {
+          "recommended": [
+            "Manrope",
+            "IBM Plex Sans"
+          ],
+          "fallback": "Arial, sans-serif",
+          "usage": "Metadados, categorias e labels."
+        }
+      },
+      "desktop_scale": {
+        "hero_title": {
+          "font_family": "display",
+          "font_size": "76px",
+          "line_height": 0.98,
+          "font_weight": 500,
+          "letter_spacing": "-0.025em"
+        },
+        "hero_subtitle": {
+          "font_family": "display",
+          "font_size": "26px",
+          "line_height": 1.2,
+          "font_weight": 500,
+          "letter_spacing": "0.01em"
+        },
+        "hero_domains": {
+          "font_family": "body",
+          "font_size": "16px",
+          "line_height": 1.4,
+          "font_weight": 400,
+          "letter_spacing": "0.04em"
+        },
+        "hero_body": {
+          "font_family": "body",
+          "font_size": "17px",
+          "line_height": 1.65,
+          "font_weight": 400
+        },
+        "section_eyebrow": {
+          "font_family": "body",
+          "font_size": "12px",
+          "line_height": 1.2,
+          "font_weight": 500,
+          "letter_spacing": "0.28em",
+          "text_transform": "uppercase"
+        },
+        "section_title": {
+          "font_family": "display",
+          "font_size": "44px",
+          "line_height": 1.05,
+          "font_weight": 500
+        },
+        "feature_card_title": {
+          "font_family": "display",
+          "font_size": "24px",
+          "line_height": 1.1,
+          "font_weight": 500
+        },
+        "content_card_title": {
+          "font_family": "display",
+          "font_size": "28px",
+          "line_height": 1.05,
+          "font_weight": 500
+        },
+        "body": {
+          "font_family": "body",
+          "font_size": "15px",
+          "line_height": 1.6,
+          "font_weight": 400
+        },
+        "button": {
+          "font_family": "body",
+          "font_size": "13px",
+          "line_height": 1,
+          "font_weight": 600,
+          "letter_spacing": "0.08em",
+          "text_transform": "uppercase"
+        },
+        "navigation": {
+          "font_family": "body",
+          "font_size": "14px",
+          "line_height": 1,
+          "font_weight": 400
+        }
+      },
+      "mobile_scale": {
+        "hero_title": {
+          "font_family": "display",
+          "font_size": "39px",
+          "line_height": 0.98,
+          "font_weight": 500,
+          "letter_spacing": "-0.02em"
+        },
+        "hero_subtitle": {
+          "font_family": "display",
+          "font_size": "18px",
+          "line_height": 1.2,
+          "font_weight": 500
+        },
+        "hero_domains": {
+          "font_family": "body",
+          "font_size": "11px",
+          "line_height": 1.5,
+          "font_weight": 400
+        },
+        "hero_body": {
+          "font_family": "body",
+          "font_size": "13px",
+          "line_height": 1.55,
+          "font_weight": 400
+        },
+        "section_title": {
+          "font_family": "display",
+          "font_size": "30px",
+          "line_height": 1.05,
+          "font_weight": 500
+        },
+        "feature_card_title": {
+          "font_family": "display",
+          "font_size": "18px",
+          "line_height": 1.1,
+          "font_weight": 500
+        },
+        "content_card_title": {
+          "font_family": "display",
+          "font_size": "20px",
+          "line_height": 1.1,
+          "font_weight": 500
+        },
+        "body": {
+          "font_family": "body",
+          "font_size": "12px",
+          "line_height": 1.5,
+          "font_weight": 400
+        },
+        "button": {
+          "font_family": "body",
+          "font_size": "11px",
+          "line_height": 1,
+          "font_weight": 600,
+          "letter_spacing": "0.06em",
+          "text_transform": "uppercase"
+        }
+      }
+    },
+    "spacing": {
+      "base_unit": 4,
+      "scale": {
+        "0": "0px",
+        "1": "4px",
+        "2": "8px",
+        "3": "12px",
+        "4": "16px",
+        "5": "20px",
+        "6": "24px",
+        "8": "32px",
+        "10": "40px",
+        "12": "48px",
+        "16": "64px",
+        "20": "80px",
+        "24": "96px",
+        "32": "128px"
+      },
+      "desktop_section_gap": "96px",
+      "mobile_section_gap": "64px"
+    },
+    "radii": {
+      "none": "0px",
+      "small": "4px",
+      "medium": "8px",
+      "large": "14px",
+      "pill": "999px",
+      "browser": "18px",
+      "mobile_device": "44px"
+    },
+    "shadows": {
+      "browser": "0 28px 80px rgba(0,0,0,0.52)",
+      "mobile": "0 30px 70px rgba(0,0,0,0.64)",
+      "card": "0 12px 36px rgba(0,0,0,0.26)",
+      "glow": "0 0 36px rgba(177,138,82,0.14)",
+      "button_hover": "0 0 24px rgba(177,138,82,0.18)"
+    },
+    "borders": {
+      "thin": "1px",
+      "decorative": "1px",
+      "device": "2px"
+    },
+    "motion": {
+      "duration_fast": "160ms",
+      "duration_default": "280ms",
+      "duration_slow": "650ms",
+      "easing_standard": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "easing_soft": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "reduced_motion_behavior": "Desabilitar parallax, rotações e deslocamentos. Manter apenas fades instantâneos ou transições inferiores a 100ms."
+    }
+  },
+  "responsive": {
+    "breakpoints": {
+      "mobile_small": {
+        "min": 0,
+        "max": 374
+      },
+      "mobile": {
+        "min": 375,
+        "max": 767
+      },
+      "tablet": {
+        "min": 768,
+        "max": 1023
+      },
+      "desktop": {
+        "min": 1024,
+        "max": 1439
+      },
+      "desktop_large": {
+        "min": 1440,
+        "max": 1919
+      },
+      "desktop_xl": {
+        "min": 1920
+      }
+    },
+    "content_widths": {
+      "desktop": "1240px",
+      "desktop_large": "1380px",
+      "tablet": "calc(100% - 64px)",
+      "mobile": "calc(100% - 32px)"
+    },
+    "grid": {
+      "desktop": {
+        "columns": 12,
+        "gutter": "24px",
+        "outer_margin": "48px"
+      },
+      "tablet": {
+        "columns": 8,
+        "gutter": "20px",
+        "outer_margin": "32px"
+      },
+      "mobile": {
+        "columns": 4,
+        "gutter": "16px",
+        "outer_margin": "16px"
+      }
+    }
+  },
+  "page_shell": {
+    "body": {
+      "background": "#080807",
+      "min_height": "100vh",
+      "overflow_x": "hidden",
+      "color": "#E8E1D5"
+    },
+    "browser_mockup": {
+      "usage": "Somente em apresentações, mockups e imagens promocionais. A implementação real do site não deve renderizar uma moldura de navegador.",
+      "desktop_dimensions": {
+        "width": "1120px",
+        "height": "auto",
+        "aspect_ratio": "aproximadamente 0.8"
+      },
+      "background": "#0B0B0A",
+      "border": "1px solid rgba(255,255,255,0.10)",
+      "border_radius": "18px",
+      "box_shadow": "0 28px 80px rgba(0,0,0,0.52)"
+    },
+    "site_container": {
+      "position": "relative",
+      "max_width": "1380px",
+      "margin": "0 auto",
+      "padding_desktop": "0 48px",
+      "padding_tablet": "0 32px",
+      "padding_mobile": "0 16px"
+    }
+  },
+  "page": {
+    "id": "manifesto",
+    "route": "/manifesto",
+    "template": "long_form_editorial",
+    "title": "Manifesto",
+    "language": "pt-BR",
+    "url_example": "https://guilhermeferreira.dev/manifesto"
+  },
+  "source_reference": {
+    "asset_path": "manifesto.png",
+    "reference_type": "generated_visual_mockup",
+    "usage": "Referência visual principal para implementação da página Manifesto.",
+    "notes": [
+      "O mockup contém versões desktop e mobile na mesma composição.",
+      "URL da barra do browser no mockup: guilhermeferreira.dev/manifesto.",
+      "Nav do mockup: Início, Manifesto (ativo), Artigos, Projetos, Instituto, Biblioteca, Contato.",
+      "Layout desktop em 2 colunas no corpo: sidebar sticky (TOC + quote lateral) e coluna principal com 6 princípios numerados.",
+      "Seção PRINCIPÍOS com 5 valores em grid.",
+      "CTA final VAMOS CONSTRUIR JUNTOS com 3 links.",
+      "Footer expandido com marca, links legais, social e copyright.",
+      "Mobile: hero + pull-quote + TOC accordion + princípios em carrossel/grid 3 + CTAs empilhados + card de autor + social."
+    ]
+  },
+  "desktop_layout": {
+    "viewport_target": {
+      "width": 1440,
+      "height": "auto",
+      "reference_artboard_ratio": "4:5"
+    },
+    "header": {
+      "id": "site-header",
+      "position": "absolute",
+      "top": "0",
+      "left": "0",
+      "right": "0",
+      "z_index": 30,
+      "height": "88px",
+      "layout": {
+        "display": "grid",
+        "grid_template_columns": "160px 1fr 160px",
+        "align_items": "center"
+      },
+      "background": "transparent",
+      "logo": {
+        "type": "geometric_monogram",
+        "position": "left",
+        "size": "38px",
+        "asset": "brand-symbol.svg",
+        "color": "#B18A52",
+        "aria_label": "Página inicial de Guilherme Ferreira"
+      },
+      "navigation": {
+        "position": "center",
+        "items": [
+          {
+            "label": "Início",
+            "href": "/"
+          },
+          {
+            "label": "Manifesto",
+            "href": "/manifesto",
+            "state": "active"
+          },
+          {
+            "label": "Artigos",
+            "href": "/artigos"
+          },
+          {
+            "label": "Projetos",
+            "href": "/projetos"
+          },
+          {
+            "label": "Instituto",
+            "href": "/instituto"
+          },
+          {
+            "label": "Biblioteca",
+            "href": "/biblioteca"
+          },
+          {
+            "label": "Contato",
+            "href": "/contato"
+          }
+        ],
+        "gap": "32px",
+        "active_indicator": {
+          "type": "bottom_line",
+          "width": "32px",
+          "height": "1px",
+          "color": "#B18A52",
+          "offset_bottom": "-14px"
+        }
+      },
+      "right_slot": {
+        "usage": "No mockup aparece um pequeno ornamento geométrico à direita do header.",
+        "initial_state": "ornament_optional",
+        "optional_asset": "header-ornament-diamond.svg"
+      }
+    },
+    "hero": {
+      "id": "manifesto-hero",
+      "alignment": "center",
+      "padding_top": "132px",
+      "padding_bottom": "28px",
+      "position": "relative",
+      "content_max_width": "720px",
+      "background_layers": [
+        {
+          "type": "base",
+          "value": "#080807"
+        },
+        {
+          "type": "star_texture",
+          "asset": "noise-stars.png",
+          "opacity": 0.18,
+          "blend_mode": "screen"
+        },
+        {
+          "type": "decorative_geometry",
+          "asset": "hero-sacred-geometry.svg",
+          "opacity": 0.35
+        },
+        {
+          "type": "central_arc",
+          "asset": "hero-large-arc.svg",
+          "opacity": 0.22
+        }
+      ],
+      "decorations": {
+        "top_emblem": {
+          "asset": "brand-symbol-orbit.svg",
+          "width": "96px",
+          "height": "96px",
+          "margin_bottom": "18px"
+        },
+        "left_corner": {
+          "asset": "ornament-corner-left.svg",
+          "position": {
+            "left": "0",
+            "top": "70px"
+          }
+        },
+        "right_corner": {
+          "asset": "ornament-corner-right.svg",
+          "position": {
+            "right": "0",
+            "top": "70px"
+          }
+        }
+      },
+      "content": {
+        "title": {
+          "text": "Manifesto",
+          "element": "h1",
+          "font_family": "display",
+          "font_size": "68px",
+          "line_height": 1.0,
+          "font_weight": 500,
+          "color": "#E8E1D5"
+        },
+        "subtitle": {
+          "text": "Construímos tecnologia, conhecimento e instituições para gerar impacto real e duradouro no mundo.",
+          "element": "p",
+          "color": "#B9B0A3",
+          "font_size": "17px",
+          "line_height": 1.55,
+          "max_width": "520px",
+          "margin_top": "14px"
+        },
+        "divider": {
+          "asset": "divider-ornament.svg",
+          "width": "180px",
+          "margin": "22px auto 0"
+        }
+      }
+    },
+    "pull_quote_hero": {
+      "id": "manifesto-pull-quote",
+      "alignment": "center",
+      "max_width": "680px",
+      "margin": "28px auto 40px",
+      "semantic_element": "blockquote",
+      "text": "A tecnologia é neutra. O propósito não. Escolhemos construir para a vida, para a verdade e para o bem comum.",
+      "style": {
+        "border": "1px solid rgba(177,138,82,0.40)",
+        "border_radius": "4px",
+        "padding": "28px 40px",
+        "background": "rgba(255,255,255,0.01)",
+        "font_family": "display",
+        "font_size": "20px",
+        "line_height": 1.45,
+        "color": "#D0AA70",
+        "text_align": "center",
+        "corner_ornaments": true,
+        "quote_marks": {
+          "visible": true,
+          "color": "rgba(177,138,82,0.55)",
+          "size": "28px"
+        }
+      }
+    },
+    "body_layout": {
+      "id": "manifesto-body",
+      "max_width": "1180px",
+      "margin": "0 auto",
+      "display": "grid",
+      "grid_template_columns": "260px 1fr",
+      "gap": "48px",
+      "align_items": "start",
+      "padding_bottom": "48px",
+      "sidebar": {
+        "id": "manifesto-sidebar",
+        "position": "sticky",
+        "top": "100px",
+        "gap": "24px",
+        "toc": {
+          "id": "table-of-contents",
+          "semantic_element": "nav",
+          "aria_label": "Nesta página",
+          "eyebrow": {
+            "text": "NESTA PÁGINA",
+            "icon": "diamond",
+            "font_size": "11px",
+            "letter_spacing": "0.22em",
+            "color": "#B18A52",
+            "margin_bottom": "16px"
+          },
+          "container_style": {
+            "border": "1px solid rgba(177,138,82,0.28)",
+            "border_radius": "6px",
+            "padding": "22px 20px",
+            "background": "rgba(255,255,255,0.012)"
+          },
+          "items": [
+            {
+              "id": "tecnologia-com-proposito",
+              "number": "01",
+              "label": "Tecnologia com propósito",
+              "href": "#tecnologia-com-proposito",
+              "active": true
+            },
+            {
+              "id": "construir-para-o-mundo-real",
+              "number": "02",
+              "label": "Construir para o mundo real",
+              "href": "#construir-para-o-mundo-real"
+            },
+            {
+              "id": "conhecimento-aberto",
+              "number": "03",
+              "label": "Conhecimento aberto",
+              "href": "#conhecimento-aberto"
+            },
+            {
+              "id": "sistemas-que-ampliam-a-vida",
+              "number": "04",
+              "label": "Sistemas que ampliam a vida",
+              "href": "#sistemas-que-ampliam-a-vida"
+            },
+            {
+              "id": "instituto-e-impacto-humano",
+              "number": "05",
+              "label": "Instituto e impacto humano",
+              "href": "#instituto-e-impacto-humano"
+            },
+            {
+              "id": "paz-dignidade-e-futuro",
+              "number": "06",
+              "label": "Paz, dignidade e futuro",
+              "href": "#paz-dignidade-e-futuro"
+            }
+          ],
+          "item_style": {
+            "display": "flex",
+            "gap": "10px",
+            "padding": "10px 0",
+            "font_size": "13px",
+            "color": "#B9B0A3",
+            "number_color": "#8E877D",
+            "active": {
+              "color": "#E8E1D5",
+              "number_color": "#B18A52",
+              "border_left": "1px solid #B18A52",
+              "padding_left": "10px"
+            },
+            "hover": {
+              "color": "#D0AA70"
+            }
+          }
+        },
+        "side_quote": {
+          "id": "sidebar-quote",
+          "semantic_element": "blockquote",
+          "text": "Não buscamos crescer por vaidade, mas por serviço. Não buscamos poder, mas impacto. Não seguimos o caminho fácil — construímos o que precisa existir.",
+          "style": {
+            "border": "1px solid rgba(177,138,82,0.28)",
+            "border_radius": "6px",
+            "padding": "22px 20px",
+            "margin_top": "20px",
+            "background": "rgba(255,255,255,0.01)",
+            "font_family": "display",
+            "font_size": "15px",
+            "line_height": 1.55,
+            "color": "#D0AA70",
+            "font_style": "italic"
+          }
+        }
+      },
+      "main": {
+        "id": "manifesto-principles-list",
+        "gap": "0",
+        "principles": [
+          {
+            "id": "tecnologia-com-proposito",
+            "number": "01",
+            "icon": "icon-target.svg",
+            "title": "Tecnologia com propósito",
+            "body": "Criamos soluções que resolvem problemas reais e entregam valor duradouro. Tecnologia é meio, propósito é destino."
+          },
+          {
+            "id": "construir-para-o-mundo-real",
+            "number": "02",
+            "icon": "icon-projects-cube.svg",
+            "title": "Construir para o mundo real",
+            "body": "Valorizamos o que funciona fora das telas. Nossas ideias ganham vida em produtos, serviços e sistemas que transformam contextos."
+          },
+          {
+            "id": "conhecimento-aberto",
+            "number": "03",
+            "icon": "icon-book-open.svg",
+            "title": "Conhecimento aberto",
+            "body": "Acreditamos que compartilhar é multiplicar. Produzimos e disponibilizamos conhecimento com generosidade e rigor."
+          },
+          {
+            "id": "sistemas-que-ampliam-a-vida",
+            "number": "04",
+            "icon": "icon-network-nodes.svg",
+            "title": "Sistemas que ampliam a vida",
+            "body": "Projetamos sistemas escaláveis, éticos e sustentáveis que ampliam capacidades humanas e respeitam os limites do planeta."
+          },
+          {
+            "id": "instituto-e-impacto-humano",
+            "number": "05",
+            "icon": "icon-institute-columns.svg",
+            "title": "Instituto e impacto humano",
+            "body": "Investimos em educação, ciência e empreendimentos de impacto. Fortalecemos pessoas e instituições que constroem o futuro."
+          },
+          {
+            "id": "paz-dignidade-e-futuro",
+            "number": "06",
+            "icon": "icon-dove.svg",
+            "title": "Paz, dignidade e futuro",
+            "body": "Colocamos a paz, a dignidade e a liberdade no centro das decisões. Construímos um futuro possível — e desejável — para todos."
+          }
+        ],
+        "item_style": {
+          "display": "grid",
+          "grid_template_columns": "56px 1fr",
+          "gap": "20px",
+          "padding": "28px 0",
+          "border_bottom": "1px solid rgba(177,138,82,0.18)",
+          "icon_circle": {
+            "size": "52px",
+            "border": "1px solid rgba(177,138,82,0.45)",
+            "border_radius": "50%",
+            "display": "flex",
+            "align_items": "center",
+            "justify_content": "center",
+            "color": "#B18A52",
+            "background": "rgba(255,255,255,0.01)"
+          },
+          "number_style": {
+            "font_size": "13px",
+            "color": "#B18A52",
+            "letter_spacing": "0.08em",
+            "margin_bottom": "6px",
+            "font_weight": 500
+          },
+          "title_style": {
+            "font_family": "display",
+            "font_size": "26px",
+            "line_height": 1.15,
+            "color": "#E8E1D5",
+            "font_weight": 500
+          },
+          "body_style": {
+            "font_size": "15px",
+            "line_height": 1.65,
+            "color": "#B9B0A3",
+            "margin_top": "10px",
+            "max_width": "620px"
+          },
+          "hover": {
+            "icon_border_color": "rgba(177,138,82,0.75)",
+            "title_color": "#D0AA70"
+          }
+        }
+      }
+    },
+    "values_section": {
+      "id": "principios-valores",
+      "padding_top": "24px",
+      "padding_bottom": "48px",
+      "header": {
+        "alignment": "center",
+        "eyebrow": "PRINCÍPIOS",
+        "element": "h2",
+        "decorative_dividers": true,
+        "eyebrow_style": {
+          "font_size": "12px",
+          "letter_spacing": "0.28em",
+          "color": "#B18A52",
+          "text_transform": "uppercase"
+        },
+        "margin_bottom": "28px"
+      },
+      "grid": {
+        "columns": 5,
+        "gap": "14px"
+      },
+      "cards": [
+        {
+          "id": "verdade",
+          "icon": "icon-star-compass.svg",
+          "title": "Verdade",
+          "description": "Buscamos a verdade com honestidade intelectual e transparência."
+        },
+        {
+          "id": "excelencia",
+          "icon": "icon-laurel.svg",
+          "title": "Excelência",
+          "description": "Elevamos o padrão em cada detalhe. Qualidade é respeito ao futuro."
+        },
+        {
+          "id": "integridade",
+          "icon": "icon-shield.svg",
+          "title": "Integridade",
+          "description": "Agimos com coerência entre o que pensamos, dizemos e fazemos."
+        },
+        {
+          "id": "disciplina",
+          "icon": "icon-hourglass.svg",
+          "title": "Disciplina",
+          "description": "Criamos com foco, constância e profundidade. Disciplina é liberdade."
+        },
+        {
+          "id": "humildade",
+          "icon": "icon-sprout.svg",
+          "title": "Humildade",
+          "description": "O aprendizado é contínuo. Escutamos, evoluímos e servimos ao todo."
+        }
+      ],
+      "card_style": {
+        "min_height": "200px",
+        "padding": "26px 18px",
+        "border": "1px solid rgba(177,138,82,0.32)",
+        "border_radius": "6px",
+        "background": "linear-gradient(180deg, rgba(255,255,255,0.018), rgba(255,255,255,0.004))",
+        "text_align": "center",
+        "icon_size": "36px",
+        "icon_color": "#B18A52",
+        "title_style": {
+          "font_family": "display",
+          "font_size": "20px",
+          "margin_top": "16px",
+          "color": "#E8E1D5"
+        },
+        "description_style": {
+          "font_size": "13px",
+          "line_height": 1.5,
+          "color": "#B9B0A3",
+          "margin_top": "12px"
+        },
+        "hover": {
+          "translate_y": "-4px",
+          "border_color": "rgba(177,138,82,0.65)",
+          "background": "rgba(177,138,82,0.035)"
+        }
+      }
+    },
+    "closing_cta": {
+      "id": "vamos-construir-juntos",
+      "layout": {
+        "display": "flex",
+        "justify_content": "space-between",
+        "align_items": "center",
+        "gap": "32px"
+      },
+      "container_style": {
+        "border": "1px solid rgba(177,138,82,0.32)",
+        "border_radius": "6px",
+        "padding": "28px 32px",
+        "background": "rgba(255,255,255,0.012)",
+        "margin_bottom": "40px"
+      },
+      "left": {
+        "eyebrow": {
+          "text": "VAMOS CONSTRUIR JUNTOS",
+          "font_size": "12px",
+          "letter_spacing": "0.18em",
+          "color": "#B18A52",
+          "text_transform": "uppercase"
+        },
+        "description": {
+          "text": "Explore mais conteúdos, projetos e iniciativas que colocam este manifesto em prática todos os dias.",
+          "font_size": "15px",
+          "color": "#B9B0A3",
+          "margin_top": "10px",
+          "max_width": "420px"
+        }
+      },
+      "actions": {
+        "layout": "horizontal",
+        "gap": "12px",
+        "items": [
+          {
+            "label": "Explorar artigos",
+            "href": "/artigos",
+            "icon": "icon-book-open.svg",
+            "variant": "gold_outline_emphasis"
+          },
+          {
+            "label": "Conhecer projetos",
+            "href": "/projetos",
+            "icon": "icon-projects-cube.svg",
+            "variant": "dark_outline"
+          },
+          {
+            "label": "Ver instituto",
+            "href": "/instituto",
+            "icon": "icon-institute-columns.svg",
+            "variant": "dark_outline"
+          }
+        ]
+      }
+    },
+    "footer": {
+      "id": "site-footer-expanded",
+      "padding_top": "28px",
+      "padding_bottom": "32px",
+      "layout": {
+        "display": "grid",
+        "grid_template_columns": "1fr auto 1fr",
+        "align_items": "center",
+        "gap": "24px"
+      },
+      "brand_block": {
+        "position": "left",
+        "logo": {
+          "asset": "brand-symbol.svg",
+          "size": "28px"
+        },
+        "name": "Guilherme Ferreira",
+        "role": "Engenheiro de Software",
+        "name_style": {
+          "font_size": "14px",
+          "color": "#E8E1D5"
+        },
+        "role_style": {
+          "font_size": "12px",
+          "color": "#8E877D"
+        }
+      },
+      "legal_links": {
+        "position": "center",
+        "items": [
+          {
+            "label": "Privacidade",
+            "href": "/privacidade"
+          },
+          {
+            "label": "Termos",
+            "href": "/termos"
+          },
+          {
+            "label": "Imprensa",
+            "href": "/imprensa"
+          }
+        ],
+        "gap": "24px",
+        "font_size": "13px",
+        "color": "#8E877D"
+      },
+      "social": {
+        "position": "right",
+        "items": [
+          {
+            "icon": "github.svg",
+            "href": "https://github.com/",
+            "aria_label": "GitHub"
+          },
+          {
+            "icon": "linkedin.svg",
+            "href": "https://linkedin.com/in/",
+            "aria_label": "LinkedIn"
+          },
+          {
+            "icon": "x.svg",
+            "href": "https://x.com/",
+            "aria_label": "X"
+          },
+          {
+            "icon": "mail.svg",
+            "href": "mailto:contato@guilhermeferreira.dev",
+            "aria_label": "E-mail"
+          }
+        ],
+        "gap": "14px",
+        "icon_size": "18px",
+        "color": "#B9B0A3",
+        "hover_color": "#D0AA70"
+      },
+      "copyright": {
+        "text": "© 2025 Guilherme Ferreira. Todos os direitos reservados.",
+        "alignment": "center",
+        "grid_column": "1 / -1",
+        "margin_top": "18px",
+        "font_size": "12px",
+        "color": "#8E877D"
+      },
+      "decorations": [
+        "ornament-footer-left.svg",
+        "ornament-footer-right.svg"
+      ]
+    }
+  },
+  "mobile_layout": {
+    "viewport_target": {
+      "width": 390,
+      "minimum_supported_width": 320
+    },
+    "header": {
+      "height": "68px",
+      "position": "absolute",
+      "top": "0",
+      "left": "0",
+      "right": "0",
+      "z_index": 40,
+      "padding": "0 20px",
+      "layout": {
+        "display": "flex",
+        "justify_content": "space-between",
+        "align_items": "center"
+      },
+      "logo": {
+        "asset": "brand-symbol.svg",
+        "size": "30px"
+      },
+      "menu_button": {
+        "type": "icon_button",
+        "icon": "menu.svg",
+        "size": "44px",
+        "aria_label": "Abrir menu"
+      },
+      "desktop_navigation": "hidden"
+    },
+    "mobile_menu": {
+      "type": "full_screen_overlay",
+      "position": "fixed",
+      "inset": 0,
+      "background": "rgba(8,8,7,0.98)",
+      "backdrop_filter": "blur(18px)",
+      "z_index": 100,
+      "animation": "fade_and_slide",
+      "content": {
+        "items": [
+          "Início",
+          "Manifesto",
+          "Artigos",
+          "Projetos",
+          "Instituto",
+          "Biblioteca",
+          "Contato"
+        ],
+        "alignment": "center",
+        "gap": "24px"
+      }
+    },
+    "hero": {
+      "padding_top": "96px",
+      "padding_bottom": "20px",
+      "padding_horizontal": "20px",
+      "content_alignment": "center",
+      "top_emblem": {
+        "asset": "brand-symbol-orbit.svg",
+        "size": "64px",
+        "margin_bottom": "12px"
+      },
+      "title": "Manifesto",
+      "subtitle": "Construímos tecnologia, conhecimento e instituições para gerar impacto real e duradouro no mundo."
+    },
+    "pull_quote_hero": {
+      "margin": "0 16px 24px",
+      "padding": "20px 18px",
+      "font_size": "15px",
+      "text": "A tecnologia é neutra. O propósito não. Escolhemos construir para a vida, para a verdade e para o bem comum."
+    },
+    "toc": {
+      "display_mode": "accordion_list",
+      "padding": "0 16px 20px",
+      "eyebrow": "hidden_or_implied",
+      "items": [
+        {
+          "number": "01",
+          "label": "Tecnologia com propósito",
+          "expandable": true
+        },
+        {
+          "number": "02",
+          "label": "Construir para o mundo real",
+          "expandable": true
+        },
+        {
+          "number": "03",
+          "label": "Conhecimento aberto",
+          "expandable": true
+        },
+        {
+          "number": "04",
+          "label": "Sistemas que ampliam a vida",
+          "expandable": true
+        },
+        {
+          "number": "05",
+          "label": "Instituto e impacto humano",
+          "expandable": true
+        },
+        {
+          "number": "06",
+          "label": "Paz, dignidade e futuro",
+          "expandable": true
+        }
+      ],
+      "item_style": {
+        "border": "1px solid rgba(177,138,82,0.30)",
+        "border_radius": "5px",
+        "padding": "14px 16px",
+        "margin_bottom": "10px",
+        "display": "flex",
+        "justify_content": "space-between",
+        "align_items": "center",
+        "background": "rgba(255,255,255,0.012)",
+        "chevron": "chevron-down.svg",
+        "number_color": "#B18A52",
+        "label_color": "#E8E1D5",
+        "font_size": "14px"
+      },
+      "expanded_body": {
+        "padding": "0 16px 14px",
+        "font_size": "13px",
+        "color": "#B9B0A3",
+        "line_height": 1.55
+      },
+      "note": "No mobile, cada princípio 01–06 funciona como accordion: o título na lista e o corpo expande ao tocar. A sidebar quote do desktop não aparece como bloco fixo."
+    },
+    "values_section": {
+      "padding": "8px 16px 24px",
+      "header": {
+        "title": "PRINCÍPIOS",
+        "alignment": "center",
+        "decorative_dividers": true
+      },
+      "display_mode": "grid_3_or_carousel",
+      "visible_cards_in_mockup": [
+        "Verdade",
+        "Excelência",
+        "Integridade"
+      ],
+      "pagination_dots": true,
+      "note": "No mockup mobile, 3 cards de princípios aparecem com dots de paginação — implementar como carrossel horizontal ou grid 2/3 colunas com scroll.",
+      "cards": [
+        {
+          "title": "Verdade",
+          "icon": "icon-star-compass.svg"
+        },
+        {
+          "title": "Excelência",
+          "icon": "icon-laurel.svg"
+        },
+        {
+          "title": "Integridade",
+          "icon": "icon-shield.svg"
+        },
+        {
+          "title": "Disciplina",
+          "icon": "icon-hourglass.svg"
+        },
+        {
+          "title": "Humildade",
+          "icon": "icon-sprout.svg"
+        }
+      ],
+      "card_style": {
+        "min_height": "120px",
+        "padding": "18px 12px",
+        "text_align": "center",
+        "border": "1px solid rgba(177,138,82,0.32)",
+        "border_radius": "5px"
+      }
+    },
+    "closing_cta": {
+      "stack": true,
+      "padding": "0 16px 24px",
+      "hide_description_block": true,
+      "actions": {
+        "layout": "vertical",
+        "full_width": true,
+        "gap": "10px",
+        "items": [
+          {
+            "label": "Explorar artigos",
+            "href": "/artigos",
+            "icon": "icon-book-open.svg",
+            "trailing_icon": "arrow-right.svg"
+          },
+          {
+            "label": "Conhecer projetos",
+            "href": "/projetos",
+            "icon": "icon-projects-cube.svg",
+            "trailing_icon": "arrow-right.svg"
+          },
+          {
+            "label": "Ver instituto",
+            "href": "/instituto",
+            "icon": "icon-institute-columns.svg",
+            "trailing_icon": "arrow-right.svg"
+          }
+        ],
+        "item_style": {
+          "min_height": "48px",
+          "border": "1px solid rgba(177,138,82,0.32)",
+          "border_radius": "5px",
+          "padding": "0 16px",
+          "display": "flex",
+          "justify_content": "space-between",
+          "align_items": "center",
+          "color": "#E8E1D5",
+          "font_size": "13px",
+          "text_transform": "uppercase",
+          "letter_spacing": "0.06em"
+        }
+      }
+    },
+    "author_card": {
+      "id": "mobile-author",
+      "visible_on": "mobile",
+      "padding": "0 16px 20px",
+      "content": {
+        "name": "Guilherme Ferreira",
+        "role": "Engenheiro de Software",
+        "alignment": "center"
+      },
+      "social": {
+        "items": [
+          {
+            "icon": "github.svg",
+            "href": "https://github.com/"
+          },
+          {
+            "icon": "linkedin.svg",
+            "href": "https://linkedin.com/in/"
+          },
+          {
+            "icon": "x.svg",
+            "href": "https://x.com/"
+          },
+          {
+            "icon": "mail.svg",
+            "href": "mailto:contato@guilhermeferreira.dev"
+          }
+        ],
+        "gap": "16px",
+        "justify": "center",
+        "margin_top": "14px"
+      }
+    },
+    "footer": {
+      "padding": "16px 16px 34px",
+      "font_size": "11px",
+      "copyright": "© 2025 Guilherme Ferreira. Todos os direitos reservados.",
+      "alignment": "center"
+    }
+  },
+  "components": {
+    "button": {
+      "base": {
+        "display": "inline-flex",
+        "align_items": "center",
+        "justify_content": "center",
+        "gap": "10px",
+        "min_height": "50px",
+        "padding": "0 24px",
+        "border_radius": "5px",
+        "transition": "all 280ms cubic-bezier(0.22,1,0.36,1)",
+        "cursor": "pointer",
+        "text_decoration": "none"
+      },
+      "variants": {
+        "gold_outline_emphasis": {
+          "background": "rgba(177,138,82,0.07)",
+          "border": "1px solid rgba(177,138,82,0.70)",
+          "color": "#E8E1D5",
+          "hover": {
+            "background": "rgba(177,138,82,0.14)",
+            "border_color": "#D0AA70",
+            "box_shadow": "0 0 24px rgba(177,138,82,0.18)"
+          }
+        },
+        "dark_outline": {
+          "background": "rgba(0,0,0,0.18)",
+          "border": "1px solid rgba(232,225,213,0.20)",
+          "color": "#E8E1D5",
+          "hover": {
+            "border_color": "rgba(177,138,82,0.56)",
+            "color": "#D0AA70"
+          }
+        },
+        "text_link": {
+          "background": "transparent",
+          "border": "none",
+          "padding": 0,
+          "color": "#B18A52",
+          "hover": {
+            "color": "#D0AA70",
+            "gap": "14px"
+          }
+        }
+      },
+      "states": {
+        "focus_visible": {
+          "outline": "2px solid #C49A61",
+          "outline_offset": "3px"
+        },
+        "disabled": {
+          "opacity": 0.4,
+          "pointer_events": "none"
+        }
+      }
+    },
+    "ornamental_divider": {
+      "display": "flex",
+      "align_items": "center",
+      "justify_content": "center",
+      "gap": "12px",
+      "line": {
+        "width": "92px",
+        "height": "1px",
+        "background": "rgba(177,138,82,0.32)"
+      },
+      "center_icon": {
+        "asset": "divider-diamond.svg",
+        "size": "14px"
+      }
+    },
+    "pull_quote": {
+      "semantic_element": "blockquote",
+      "decorative_frame": true,
+      "quote_marks": true
+    },
+    "table_of_contents": {
+      "semantic_element": "nav",
+      "aria_label": "Nesta página",
+      "scrollspy": true,
+      "numbered_items": true
+    },
+    "manifesto_principle_item": {
+      "semantic_element": "article",
+      "content_order": [
+        "icon",
+        "number",
+        "title",
+        "body"
+      ],
+      "anchor_id_from": "id"
+    },
+    "manifesto_principle_accordion_mobile": {
+      "semantic_element": "details",
+      "summary_order": [
+        "number",
+        "title",
+        "chevron"
+      ],
+      "body_in_details": true
+    },
+    "value_card": {
+      "semantic_element": "article",
+      "content_order": [
+        "icon",
+        "title",
+        "description"
+      ]
+    },
+    "closing_cta_banner": {
+      "semantic_element": "section",
+      "content_order": [
+        "eyebrow",
+        "description",
+        "actions"
+      ]
+    },
+    "footer_expanded": {
+      "semantic_element": "footer",
+      "content_order": [
+        "brand",
+        "legal",
+        "social",
+        "copyright"
+      ]
+    }
+  },
+  "content_model": {
+    "page_copy": {
+      "title": "Manifesto",
+      "subtitle": "Construímos tecnologia, conhecimento e instituições para gerar impacto real e duradouro no mundo.",
+      "hero_quote": "A tecnologia é neutra. O propósito não. Escolhemos construir para a vida, para a verdade e para o bem comum.",
+      "sidebar_quote": "Não buscamos crescer por vaidade, mas por serviço. Não buscamos poder, mas impacto. Não seguimos o caminho fácil — construímos o que precisa existir.",
+      "cta_eyebrow": "Vamos construir juntos",
+      "cta_description": "Explore mais conteúdos, projetos e iniciativas que colocam este manifesto em prática todos os dias."
+    },
+    "principles": [
+      {
+        "number": "01",
+        "slug": "tecnologia-com-proposito",
+        "title": "Tecnologia com propósito",
+        "body": "Criamos soluções que resolvem problemas reais e entregam valor duradouro. Tecnologia é meio, propósito é destino.",
+        "icon": "icon-target.svg"
+      },
+      {
+        "number": "02",
+        "slug": "construir-para-o-mundo-real",
+        "title": "Construir para o mundo real",
+        "body": "Valorizamos o que funciona fora das telas. Nossas ideias ganham vida em produtos, serviços e sistemas que transformam contextos.",
+        "icon": "icon-projects-cube.svg"
+      },
+      {
+        "number": "03",
+        "slug": "conhecimento-aberto",
+        "title": "Conhecimento aberto",
+        "body": "Acreditamos que compartilhar é multiplicar. Produzimos e disponibilizamos conhecimento com generosidade e rigor.",
+        "icon": "icon-book-open.svg"
+      },
+      {
+        "number": "04",
+        "slug": "sistemas-que-ampliam-a-vida",
+        "title": "Sistemas que ampliam a vida",
+        "body": "Projetamos sistemas escaláveis, éticos e sustentáveis que ampliam capacidades humanas e respeitam os limites do planeta.",
+        "icon": "icon-network-nodes.svg"
+      },
+      {
+        "number": "05",
+        "slug": "instituto-e-impacto-humano",
+        "title": "Instituto e impacto humano",
+        "body": "Investimos em educação, ciência e empreendimentos de impacto. Fortalecemos pessoas e instituições que constroem o futuro.",
+        "icon": "icon-institute-columns.svg"
+      },
+      {
+        "number": "06",
+        "slug": "paz-dignidade-e-futuro",
+        "title": "Paz, dignidade e futuro",
+        "body": "Colocamos a paz, a dignidade e a liberdade no centro das decisões. Construímos um futuro possível — e desejável — para todos.",
+        "icon": "icon-dove.svg"
+      }
+    ],
+    "values": [
+      {
+        "slug": "verdade",
+        "title": "Verdade",
+        "description": "Buscamos a verdade com honestidade intelectual e transparência.",
+        "icon": "icon-star-compass.svg"
+      },
+      {
+        "slug": "excelencia",
+        "title": "Excelência",
+        "description": "Elevamos o padrão em cada detalhe. Qualidade é respeito ao futuro.",
+        "icon": "icon-laurel.svg"
+      },
+      {
+        "slug": "integridade",
+        "title": "Integridade",
+        "description": "Agimos com coerência entre o que pensamos, dizemos e fazemos.",
+        "icon": "icon-shield.svg"
+      },
+      {
+        "slug": "disciplina",
+        "title": "Disciplina",
+        "description": "Criamos com foco, constância e profundidade. Disciplina é liberdade.",
+        "icon": "icon-hourglass.svg"
+      },
+      {
+        "slug": "humildade",
+        "title": "Humildade",
+        "description": "O aprendizado é contínuo. Escutamos, evoluímos e servimos ao todo.",
+        "icon": "icon-sprout.svg"
+      }
+    ],
+    "tone_constraints": [
+      "Tom reflexivo, institucional e aspiracional — nunca messiânico.",
+      "Usar primeira pessoa do plural (construímos, escolhemos) como no mockup.",
+      "Evitar promessas de impacto não comprovadas; o instituto permanece visão em formação."
+    ]
+  },
+  "assets": {
+    "required": [
+      {
+        "filename": "brand-symbol.svg",
+        "type": "svg",
+        "description": "Monograma geométrico principal.",
+        "usage": [
+          "header",
+          "footer",
+          "mobile header"
+        ]
+      },
+      {
+        "filename": "brand-symbol-orbit.svg",
+        "type": "svg",
+        "description": "Símbolo com círculos orbitais para o hero.",
+        "usage": [
+          "hero desktop",
+          "hero mobile"
+        ]
+      },
+      {
+        "filename": "hero-sacred-geometry.svg",
+        "type": "svg",
+        "description": "Geometria radial sutil no fundo do hero."
+      },
+      {
+        "filename": "hero-large-arc.svg",
+        "type": "svg",
+        "description": "Grande arco circular decorativo central."
+      },
+      {
+        "filename": "noise-stars.png",
+        "type": "png",
+        "description": "Textura de ruído e pontos luminosos."
+      },
+      {
+        "filename": "ornament-corner-left.svg",
+        "type": "svg",
+        "description": "Ornamento de canto esquerdo."
+      },
+      {
+        "filename": "ornament-corner-right.svg",
+        "type": "svg",
+        "description": "Ornamento de canto direito."
+      },
+      {
+        "filename": "divider-ornament.svg",
+        "type": "svg",
+        "description": "Separador ornamental com diamante central."
+      },
+      {
+        "filename": "divider-diamond.svg",
+        "type": "svg",
+        "description": "Diamante pequeno para eyebrow NESTA PÁGINA e PRINCIPÍOS."
+      },
+      {
+        "filename": "header-ornament-diamond.svg",
+        "type": "svg",
+        "description": "Ornamento opcional à direita do header no mockup."
+      }
+    ],
+    "icons": [
+      "icon-target.svg",
+      "icon-projects-cube.svg",
+      "icon-book-open.svg",
+      "icon-network-nodes.svg",
+      "icon-institute-columns.svg",
+      "icon-dove.svg",
+      "icon-star-compass.svg",
+      "icon-laurel.svg",
+      "icon-shield.svg",
+      "icon-hourglass.svg",
+      "icon-sprout.svg",
+      "menu.svg",
+      "close.svg",
+      "chevron-down.svg",
+      "arrow-right.svg",
+      "github.svg",
+      "linkedin.svg",
+      "x.svg",
+      "mail.svg"
+    ],
+    "icon_map_by_principle": {
+      "01": "icon-target.svg",
+      "02": "icon-projects-cube.svg",
+      "03": "icon-book-open.svg",
+      "04": "icon-network-nodes.svg",
+      "05": "icon-institute-columns.svg",
+      "06": "icon-dove.svg"
+    },
+    "icon_map_by_value": {
+      "verdade": "icon-star-compass.svg",
+      "excelencia": "icon-laurel.svg",
+      "integridade": "icon-shield.svg",
+      "disciplina": "icon-hourglass.svg",
+      "humildade": "icon-sprout.svg"
+    },
+    "asset_guidelines": {
+      "format_priority": [
+        "SVG para ícones e geometrias",
+        "AVIF para imagens fotográficas quando suportado",
+        "WebP como fallback",
+        "PNG apenas para transparências ou texturas específicas"
+      ],
+      "image_treatment": [
+        "Baixa saturação.",
+        "Contraste moderado.",
+        "Sombras profundas.",
+        "Highlights em bronze ou âmbar.",
+        "Evitar tons vibrantes.",
+        "Aplicar overlay escuro para manter legibilidade."
+      ],
+      "icon_style": [
+        "Traço fino.",
+        "Sem preenchimentos pesados.",
+        "Geometria consistente.",
+        "Espessura aproximada de 1.25px a 1.5px.",
+        "Cantos discretamente arredondados."
+      ]
+    }
+  },
+  "interactions": {
+    "header": {
+      "desktop": {
+        "on_scroll": {
+          "after": "64px",
+          "background": "rgba(8,8,7,0.78)",
+          "backdrop_filter": "blur(18px)",
+          "border_bottom": "1px solid rgba(177,138,82,0.12)",
+          "height": "72px"
+        }
+      },
+      "mobile": {
+        "menu_open": {
+          "body_scroll": "locked",
+          "icon_transition": "menu_to_close",
+          "focus_trap": true
+        }
+      }
+    },
+    "cards": {
+      "hover": {
+        "translate_y": "-5px",
+        "image_scale": 1.035,
+        "border_intensity": "increase",
+        "icon_color": "#D0AA70"
+      },
+      "focus": {
+        "outline": "2px solid #C49A61",
+        "outline_offset": "3px"
+      }
+    },
+    "links": {
+      "arrow_motion": "Deslocar 4px horizontalmente no hover.",
+      "underline": "Opcional em links de texto corrido."
+    },
+    "page_transition": {
+      "type": "fade",
+      "duration": "280ms"
+    },
+    "toc": {
+      "scrollspy": "Destaca o princípio correspondente à seção visível no viewport.",
+      "click": "Smooth scroll até o âncora com offset do header sticky (~88–100px).",
+      "mobile_accordion": {
+        "toggle": "Expandir/colapsar corpo do princípio.",
+        "allow_multiple_open": false,
+        "optional_behavior": "single_open"
+      }
+    },
+    "values_carousel_mobile": {
+      "pagination_dots": true,
+      "snap": "mandatory",
+      "swipe": true
+    },
+    "principle_items": {
+      "hover_desktop": "Leve ênfase no ícone e título; sem movimento excessivo."
+    }
+  },
+  "accessibility": {
+    "minimum_contrast": "WCAG AA",
+    "heading_structure": [
+      "Um único h1 por página.",
+      "h2 para seções principais.",
+      "h3 para títulos dos cards.",
+      "Evitar saltos de nível."
+    ],
+    "keyboard": [
+      "Todos os links e botões devem ser navegáveis por teclado.",
+      "Menu mobile deve possuir focus trap.",
+      "Escape fecha o menu mobile.",
+      "Indicadores de foco não podem ser removidos."
+    ],
+    "images": [
+      "Todas as imagens relevantes devem possuir alt descritivo.",
+      "Geometrias decorativas devem usar aria-hidden=true.",
+      "Imagens puramente decorativas devem ter alt vazio."
+    ],
+    "motion": [
+      "Respeitar prefers-reduced-motion.",
+      "Não utilizar animações pulsantes rápidas.",
+      "Não depender de movimento para comunicar estado."
+    ],
+    "touch_targets": {
+      "minimum_size": "44x44px"
+    },
+    "content_readability": {
+      "desktop_line_length": "55 a 78 caracteres",
+      "mobile_line_length": "30 a 48 caracteres"
+    },
+    "page_specific": [
+      "Um único h1: Manifesto.",
+      "h2 para PRINCIPÍOS e, se necessário, para o bloco CTA.",
+      "Cada princípio 01–06 como h2 ou h3 consistentes sob o h1.",
+      "TOC com aria-label 'Nesta página' e links âncora válidos.",
+      "Blockquotes semânticos para pull-quote e sidebar quote.",
+      "Accordion mobile com botões/summary acessíveis por teclado.",
+      "Ícones decorativos com aria-hidden=true."
+    ]
+  },
+  "seo": {
+    "default_title": "Manifesto — Guilherme Ferreira",
+    "title_template": "%s — Guilherme Ferreira",
+    "description": "Construímos tecnologia, conhecimento e instituições para gerar impacto real e duradouro. Princípios: propósito, mundo real, conhecimento aberto, sistemas, instituto e paz.",
+    "canonical": "https://guilhermeferreira.dev/manifesto",
+    "open_graph": {
+      "type": "website",
+      "locale": "pt_BR",
+      "image": "/og/manifesto.jpg",
+      "image_dimensions": "1200x630"
+    },
+    "structured_data": [
+      "WebPage",
+      "AboutPage",
+      "BreadcrumbList",
+      "Person"
+    ]
+  },
+  "information_architecture": {
+    "route": {
+      "path": "/manifesto",
+      "title": "Manifesto",
+      "template": "long_form_editorial"
+    },
+    "breadcrumbs": [
+      {
+        "label": "Início",
+        "href": "/"
+      },
+      {
+        "label": "Manifesto",
+        "href": "/manifesto"
+      }
+    ],
+    "anchors": [
+      "#tecnologia-com-proposito",
+      "#construir-para-o-mundo-real",
+      "#conhecimento-aberto",
+      "#sistemas-que-ampliam-a-vida",
+      "#instituto-e-impacto-humano",
+      "#paz-dignidade-e-futuro",
+      "#principios-valores",
+      "#vamos-construir-juntos"
+    ],
+    "outbound_ctas": [
+      {
+        "label": "Explorar artigos",
+        "href": "/artigos"
+      },
+      {
+        "label": "Conhecer projetos",
+        "href": "/projetos"
+      },
+      {
+        "label": "Ver instituto",
+        "href": "/instituto"
+      }
+    ]
+  },
+  "implementation_recommendations": {
+    "frontend": {
+      "framework": "Next.js com App Router",
+      "language": "TypeScript",
+      "styling": [
+        "CSS Modules",
+        "Tailwind CSS",
+        "ou styled-components"
+      ],
+      "animation": [
+        "Framer Motion",
+        "CSS transitions para interações simples"
+      ],
+      "icons": "SVGs próprios ou biblioteca Lucide com customização de traço"
+    },
+    "content": {
+      "initial_option": "Arquivos MDX versionados no repositório.",
+      "scalable_option": "CMS headless como Sanity, Strapi ou Payload CMS.",
+      "recommended_for_articles": "MDX ou Sanity.",
+      "recommended_for_projects": "Sanity ou Payload CMS."
+    },
+    "performance": {
+      "targets": {
+        "lighthouse_performance": "90+",
+        "lighthouse_accessibility": "95+",
+        "lcp": "< 2.5s",
+        "cls": "< 0.1",
+        "inp": "< 200ms"
+      },
+      "practices": [
+        "Lazy loading em imagens abaixo da dobra.",
+        "Preload apenas da fonte display principal.",
+        "Subsetting de fontes.",
+        "SVG inline apenas para elementos pequenos.",
+        "Imagens responsivas com srcset.",
+        "Preferir animações em transform e opacity.",
+        "Evitar vídeos pesados no hero inicial."
+      ]
+    },
+    "page_specific": [
+      "Implementar como página MDX ou conteúdo estático versionado — o manifesto muda raramente.",
+      "Scrollspy com IntersectionObserver nos 6 princípios.",
+      "Mobile: preferir <details>/<summary> ou accordion acessível em vez de só TOC sem corpo.",
+      "Footer expandido desta página pode ser o footer global se o design system unificar."
+    ]
+  },
+  "acceptance_criteria": {
+    "desktop": [
+      "Hero central com emblem, título Manifesto e subtítulo legível.",
+      "Pull-quote emoldurado abaixo do hero.",
+      "Sidebar sticky com NESTA PÁGINA (6 itens numerados) e quote lateral.",
+      "Coluna principal com 6 princípios: ícone circular, número, título e corpo.",
+      "Seção PRINCIPÍOS com 5 value cards em uma linha.",
+      "CTA VAMOS CONSTRUIR JUNTOS com 3 botões (Artigos, Projetos, Instituto).",
+      "Footer com marca, links legais, social e copyright."
+    ],
+    "mobile": [
+      "Hero compacto + pull-quote.",
+      "6 princípios como lista accordion expansível.",
+      "PRINCÍPIOS com 3 cards visíveis + dots (ou equivalente scrollável).",
+      "3 CTAs full-width empilhados.",
+      "Card de autor + ícones sociais.",
+      "Menu hamburger; nav desktop oculta."
+    ],
+    "content": [
+      "Copy fiel ao mockup nos 6 princípios e 5 valores.",
+      "Tom em primeira pessoa do plural.",
+      "Sem overclaim sobre o instituto já estabelecido."
+    ]
+  }
+}

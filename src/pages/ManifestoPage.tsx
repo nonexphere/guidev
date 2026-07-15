@@ -1,70 +1,153 @@
 import { useEffect, useState } from "react";
-import { MarkdownView } from "../components/MarkdownView/MarkdownView";
+import { Button } from "../components/Button/Button";
+import { manifestoContent } from "../content/manifesto";
 import { useLocale } from "../i18n/LocaleContext";
-import { api } from "../lib/api";
-import { pickLocaleContent } from "../lib/content";
-import type { ManifestoDoc } from "../lib/types";
-import styles from "./EditorialPage.module.css";
+import styles from "./ManifestoPage.module.css";
 
 export function ManifestoPage() {
-  const { lang, t } = useLocale();
-  const [doc, setDoc] = useState<ManifestoDoc | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const { lang } = useLocale();
+  const c = manifestoContent[lang] || manifestoContent.pt;
+  const [active, setActive] = useState(c.sections[0]?.id || "");
 
   useEffect(() => {
-    let cancelled = false;
-    setError(null);
-    api
-      .getManifesto()
-      .then((d) => {
-        if (!cancelled) setDoc(d);
-      })
-      .catch((e: Error) => {
-        if (!cancelled) setError(e.message || t.common.error);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [t.common.error]);
-
-  if (error) {
-    return (
-      <section className={styles.page}>
-        <div className={`site-container ${styles.inner}`}>
-          <p className={`${styles.status} ${styles.error}`}>{error}</p>
-        </div>
-      </section>
+    const els = c.sections
+      .map((s) => document.getElementById(s.id))
+      .filter(Boolean) as HTMLElement[];
+    if (!els.length) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const v = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (v?.target?.id) setActive(v.target.id);
+      },
+      { rootMargin: "-20% 0px -55% 0px", threshold: [0, 0.3, 0.6] },
     );
-  }
-
-  if (!doc) {
-    return (
-      <section className={styles.page}>
-        <div className={`site-container ${styles.inner}`}>
-          <p className={styles.status}>{t.manifesto.loading}</p>
-        </div>
-      </section>
-    );
-  }
-
-  const picked = pickLocaleContent(doc, lang);
+    els.forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
+  }, [c.sections]);
 
   return (
-    <section className={styles.page}>
-      <div className={`site-container ${styles.inner}`}>
-        <p className={styles.eyebrow}>Guilherme Ferreira</p>
-        <h1 className={styles.title}>{picked.content.title}</h1>
-        {picked.usedFallback ? (
-          <span className={styles.fallback}>{t.articles.fallbackNote}</span>
-        ) : null}
+    <div className={styles.page}>
+      <section className={styles.hero}>
+        <div className={styles.heroBg} aria-hidden />
         <img
-          className={styles.divider}
-          src="/assets/ornaments/divider-ornament.png"
+          className={`${styles.corner} ${styles.cornerL}`}
+          src="/assets/ornaments/ornament-corner-left.png"
           alt=""
           aria-hidden
         />
-        <MarkdownView markdown={picked.content.body} />
+        <img
+          className={`${styles.corner} ${styles.cornerR}`}
+          src="/assets/ornaments/ornament-corner-right.png"
+          alt=""
+          aria-hidden
+        />
+        <div className={`site-container ${styles.heroInner}`}>
+          <img
+            className={styles.emblem}
+            src="/assets/brand/brand-symbol-orbit.png"
+            alt=""
+          />
+          <h1 className={styles.title}>{c.title}</h1>
+          <p className={styles.subtitle}>{c.subtitle}</p>
+          <img
+            className={styles.divider}
+            src="/assets/ornaments/divider-ornament.png"
+            alt=""
+            aria-hidden
+          />
+        </div>
+      </section>
+
+      <blockquote className={`site-container ${styles.pullHero}`}>
+        {c.pullQuoteHero}
+      </blockquote>
+
+      <div className={`site-container ${styles.body}`}>
+        <aside className={styles.sidebar}>
+          <nav className={styles.toc} aria-label={c.tocLabel}>
+            <p className={styles.tocEyebrow}>{c.tocLabel}</p>
+            <ul className={styles.tocList}>
+              {c.sections.map((s) => (
+                <li key={s.id}>
+                  <a
+                    href={`#${s.id}`}
+                    className={active === s.id ? styles.tocActive : undefined}
+                  >
+                    <span className={styles.tocNum}>{s.number}</span>
+                    {s.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <blockquote className={styles.sideQuote}>{c.sideQuote}</blockquote>
+        </aside>
+
+        <div className={styles.main}>
+          <details className={styles.tocMobile}>
+            <summary>{c.tocLabel}</summary>
+            <ul className={styles.tocList}>
+              {c.sections.map((s) => (
+                <li key={s.id}>
+                  <a href={`#${s.id}`}>
+                    <span className={styles.tocNum}>{s.number}</span>
+                    {s.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+
+          {c.sections.map((s) => (
+            <section key={s.id} id={s.id} className={styles.sectionItem}>
+              <div className={styles.iconCircle} aria-hidden>
+                {s.icon}
+              </div>
+              <div>
+                <p className={styles.sectionNum}>{s.number}</p>
+                <h2 className={styles.sectionTitle}>{s.title}</h2>
+                <p className={styles.sectionBody}>{s.body}</p>
+              </div>
+            </section>
+          ))}
+        </div>
       </div>
-    </section>
+
+      <section className={`site-container ${styles.values}`}>
+        <div className={styles.valuesHeader}>
+          <p>{c.principlesLabel}</p>
+        </div>
+        <div className={styles.valuesGrid}>
+          {c.principles.map((p) => (
+            <article key={p.id} className={styles.valueCard}>
+              <div className={styles.valueIcon} aria-hidden>
+                {p.icon}
+              </div>
+              <h3 className={styles.valueTitle}>{p.title}</h3>
+              <p className={styles.valueDesc}>{p.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <div className={`site-container ${styles.cta}`}>
+        <div>
+          <p className={styles.ctaEyebrow}>{c.cta.eyebrow}</p>
+          <p className={styles.ctaDesc}>{c.cta.description}</p>
+        </div>
+        <div className={styles.ctaActions}>
+          {c.cta.actions.map((a, i) => (
+            <Button
+              key={a.href}
+              href={a.href}
+              label={a.label}
+              variant={i === 0 ? "gold_outline_emphasis" : "dark_outline"}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }
