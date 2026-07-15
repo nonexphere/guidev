@@ -40,42 +40,42 @@ export const manifestoContent: { pt: ManifestoLocale; en: ManifestoLocale } = {
       {
         id: "tecnologia-com-proposito",
         number: "01",
-        icon: "◎",
+        icon: "/assets/icons/icon-target.png",
         title: "Tecnologia com propósito",
         body: "Criamos soluções que resolvem problemas reais e entregam valor duradouro. Tecnologia é meio, propósito é destino.",
       },
       {
         id: "construir-para-o-mundo-real",
         number: "02",
-        icon: "▣",
+        icon: "/assets/icons/projects-cube.png",
         title: "Construir para o mundo real",
         body: "Valorizamos o que funciona fora das telas. Nossas ideias ganham vida em produtos, serviços e sistemas que transformam contextos.",
       },
       {
         id: "conhecimento-aberto",
         number: "03",
-        icon: "☰",
+        icon: "/assets/icons/library.png",
         title: "Conhecimento aberto",
         body: "Acreditamos que compartilhar é multiplicar. Produzimos e disponibilizamos conhecimento com generosidade e rigor.",
       },
       {
         id: "sistemas-que-ampliam-a-vida",
         number: "04",
-        icon: "◈",
+        icon: "/assets/icons/icon-network-nodes.png",
         title: "Sistemas que ampliam a vida",
         body: "Projetamos sistemas escaláveis, éticos e sustentáveis que ampliam capacidades humanas e respeitam os limites do planeta.",
       },
       {
         id: "instituto-e-impacto-humano",
         number: "05",
-        icon: "⌂",
+        icon: "/assets/icons/icon-institute-columns.png",
         title: "Instituto e impacto humano",
         body: "Investimos em educação, ciência e empreendimentos de impacto. Fortalecemos pessoas e instituições que constroem o futuro.",
       },
       {
         id: "paz-dignidade-e-futuro",
         number: "06",
-        icon: "♡",
+        icon: "/assets/icons/icon-dove.png",
         title: "Paz, dignidade e futuro",
         body: "Colocamos a paz, a dignidade e a liberdade no centro das decisões. Construímos um futuro possível — e desejável — para todos.",
       },
@@ -83,35 +83,35 @@ export const manifestoContent: { pt: ManifestoLocale; en: ManifestoLocale } = {
     principles: [
       {
         id: "verdade",
-        icon: "✦",
+        icon: "/assets/icons/icon-star-compass.png",
         title: "Verdade",
         description:
           "Buscamos a verdade com honestidade intelectual e transparência.",
       },
       {
         id: "excelencia",
-        icon: "❋",
+        icon: "/assets/icons/icon-laurel.png",
         title: "Excelência",
         description:
           "Elevamos o padrão em cada detalhe. Qualidade é respeito ao futuro.",
       },
       {
         id: "integridade",
-        icon: "⛨",
+        icon: "/assets/icons/shield.png",
         title: "Integridade",
         description:
           "Agimos com coerência entre o que pensamos, dizemos e fazemos.",
       },
       {
         id: "disciplina",
-        icon: "⌛",
+        icon: "/assets/icons/icon-hourglass.png",
         title: "Disciplina",
         description:
           "Criamos com foco, constância e profundidade. Disciplina é liberdade.",
       },
       {
         id: "humildade",
-        icon: "🌱",
+        icon: "/assets/icons/icon-sprout.png",
         title: "Humildade",
         description:
           "O aprendizado é contínuo. Escutamos, evoluímos e servimos ao todo.",
@@ -142,42 +142,42 @@ export const manifestoContent: { pt: ManifestoLocale; en: ManifestoLocale } = {
       {
         id: "tecnologia-com-proposito",
         number: "01",
-        icon: "◎",
+        icon: "/assets/icons/icon-target.png",
         title: "Technology with purpose",
         body: "We create solutions that solve real problems and deliver lasting value. Technology is a means; purpose is the destination.",
       },
       {
         id: "construir-para-o-mundo-real",
         number: "02",
-        icon: "▣",
+        icon: "/assets/icons/projects-cube.png",
         title: "Build for the real world",
         body: "We value what works beyond screens. Ideas become products, services, and systems that transform contexts.",
       },
       {
         id: "conhecimento-aberto",
         number: "03",
-        icon: "☰",
+        icon: "/assets/icons/library.png",
         title: "Open knowledge",
         body: "Sharing multiplies. We produce and share knowledge with generosity and rigor.",
       },
       {
         id: "sistemas-que-ampliam-a-vida",
         number: "04",
-        icon: "◈",
+        icon: "/assets/icons/icon-network-nodes.png",
         title: "Systems that expand life",
         body: "We design scalable, ethical, sustainable systems that expand human capacity and respect planetary limits.",
       },
       {
         id: "instituto-e-impacto-humano",
         number: "05",
-        icon: "⌂",
+        icon: "/assets/icons/icon-institute-columns.png",
         title: "Institute and human impact",
         body: "We invest in education, science, and impact ventures. We strengthen people and institutions that build the future.",
       },
       {
         id: "paz-dignidade-e-futuro",
         number: "06",
-        icon: "♡",
+        icon: "/assets/icons/icon-dove.png",
         title: "Peace, dignity, and future",
         body: "We place peace, dignity, and freedom at the center of decisions. We build a possible — and desirable — future for all.",
       },
@@ -185,35 +185,35 @@ export const manifestoContent: { pt: ManifestoLocale; en: ManifestoLocale } = {
     principles: [
       {
         id: "verdade",
-        icon: "✦",
+        icon: "/assets/icons/icon-star-compass.png",
         title: "Truth",
         description:
           "We seek truth with intellectual honesty and transparency.",
       },
       {
         id: "excelencia",
-        icon: "❋",
+        icon: "/assets/icons/icon-laurel.png",
         title: "Excellence",
         description:
           "We raise the standard in every detail. Quality is respect for the future.",
       },
       {
         id: "integridade",
-        icon: "⛨",
+        icon: "/assets/icons/shield.png",
         title: "Integrity",
         description:
           "We act with coherence between what we think, say, and do.",
       },
       {
         id: "disciplina",
-        icon: "⌛",
+        icon: "/assets/icons/icon-hourglass.png",
         title: "Discipline",
         description:
           "We create with focus, constancy, and depth. Discipline is freedom.",
       },
       {
         id: "humildade",
-        icon: "🌱",
+        icon: "/assets/icons/icon-sprout.png",
         title: "Humility",
         description:
           "Learning is continuous. We listen, evolve, and serve the whole.",

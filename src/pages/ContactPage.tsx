@@ -91,7 +91,14 @@ export function ContactPage() {
 
           <p className={styles.blockLabel}>{c.converseLabel}</p>
           <div className={styles.channels}>
-            {c.channels.map((ch) => (
+            {c.channels.map((ch) => {
+              const iconMap: Record<string, string> = {
+                whatsapp: "/assets/social/social-whatsapp.png",
+                linkedin: "/assets/social/social-linkedin.png",
+                github: "/assets/icons/projects-cube.png",
+                instagram: "/assets/social/social-instagram.png",
+              };
+              return (
               <a
                 key={ch.id}
                 className={styles.channel}
@@ -99,16 +106,32 @@ export function ContactPage() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <div>
-                  <strong>{ch.label}</strong>
-                  <span>{ch.note}</span>
+                <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+                  <img
+                    src={iconMap[ch.id] || "/assets/social/social-email.png"}
+                    alt=""
+                    width={36}
+                    height={36}
+                    style={{ objectFit: "contain", borderRadius: "50%" }}
+                  />
+                  <div>
+                    <strong>{ch.label}</strong>
+                    <span>{ch.note}</span>
+                  </div>
                 </div>
                 <span className={styles.channelArrow}>→</span>
               </a>
-            ))}
+            );})}
           </div>
 
           <div className={styles.careCard}>
+            <img
+              src="/assets/icons/icon-clock-response.png"
+              alt=""
+              width={28}
+              height={28}
+              style={{ marginBottom: 8, objectFit: "contain" }}
+            />
             <h3 className={styles.careTitle}>{c.careTitle}</h3>
             <p className={styles.careBody}>{c.careBody}</p>
           </div>

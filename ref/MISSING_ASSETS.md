@@ -1,44 +1,44 @@
-# Assets faltantes (para gerar e fornecer)
+# Assets faltantes
 
-Lista do que **não** está disponível de forma ideal nos packs atuais (`data1`, `data_artigos`, `data_shared`) e foi substituído por reuso/fallback do design system.
+Atualizado após processar **`ref/data2`** (2026-07-15).
 
-| ID | Página | filename sugerido | descrição | prioridade | fallback atual |
-|---|---|---|---|---|---|
-| M1 | Manifesto | `icon-target.svg` | Alvo/compass para seção 01 | P2 | glyph ◎ |
-| M2 | Manifesto | `icon-network-nodes.svg` | Rede de nós seção 04 | P2 | glyph ◈ |
-| M3 | Manifesto | `icon-institute-columns.svg` | Colunas/instituto seção 05 | P2 | glyph ⌂ |
-| M4 | Manifesto | `icon-dove.svg` | Pomba seção 06 | P2 | glyph ♡ |
-| M5 | Manifesto | `icon-star-compass.svg` | Estrela princípios Verdade | P2 | glyph ✦ |
-| M6 | Manifesto | `icon-laurel.svg` | Louros Excelência | P2 | glyph ❋ |
-| M7 | Manifesto | `icon-hourglass.svg` | Ampulheta Disciplina | P2 | glyph ⌛ |
-| M8 | Manifesto | `icon-sprout.svg` | Broto Humildade | P2 | glyph 🌱 |
-| M9 | Manifesto | `header-ornament-diamond.svg` | Ornamento header mockup | P3 | — |
-| C1 | Contato | `social-whatsapp.svg` | Ícone WhatsApp gold line | P2 | texto |
-| C2 | Contato | `social-linkedin.svg` | LinkedIn gold line | P2 | texto |
-| C3 | Contato | `social-instagram.svg` | Instagram gold line | P2 | texto |
-| C4 | Contato | `icon-send.svg` | Enviar mensagem | P3 | texto botão |
-| C5 | Contato | `icon-clock-response.svg` | Tempo de resposta card | P3 | — |
-| P1 | Projetos | `project-featured-ai-lab.webp` | Cérebro wireframe pedestal (featured) | **P1** | `card-ai-lab.webp` |
-| P2 | Projetos | `project-hero-ai-brain.webp` | Hero detalhe projeto IA | **P1** | `card-ai-lab.webp` |
-| P3 | Projetos | `project-card-servers.webp` | Card servidores | P1 | `card-scale-architecture.webp` |
-| P4 | Projetos | `note-quill-geometry.webp` | Pena + geometria sidebar | P2 | — |
-| I1 | Iniciativas | `institute-hero-earth-hands.webp` | Wide hero mãos + Terra + silhuetas | **P1** | `card-institute-world.webp` |
-| I2 | Iniciativas | `front-education.webp` | Card frente educação | P3 | — |
-| B1 | Biblioteca | `library-featured-books-cube.webp` | Livros + cubo geométrico dourado | **P1** | covers artigos |
-| A1 | Artigos | `article-card-city-night.webp` original | Vista aérea cidade noturna real | P2 | crop institute/hero |
-| A2 | Artigos | `article-card-sacred-geometry.webp` original | Geometria sagrada dedicada | P2 | crop ai-lab |
-| S1 | Shared | `social-x.svg`, `social-email.svg` | Footer social do manifesto mockup | P2 | — |
+## Preenchidos a partir de `data2`
 
-## Instruções para geração
+| ID | Asset | Caminho gerado |
+|---|---|---|
+| M1 | icon-target | `public/assets/icons/icon-target.png` |
+| M2 | icon-network-nodes | `public/assets/icons/icon-network-nodes.png` |
+| M3 | icon-institute-columns | `public/assets/icons/icon-institute-columns.png` |
+| M4 | icon-dove | `public/assets/icons/icon-dove.png` |
+| M5 | icon-star-compass | `public/assets/icons/icon-star-compass.png` |
+| M6 | icon-laurel | `public/assets/icons/icon-laurel.png` |
+| M7 | icon-hourglass | `public/assets/icons/icon-hourglass.png` |
+| M8 | icon-sprout | `public/assets/icons/icon-sprout.png` |
+| M9 | header-ornament-diamond | `public/assets/ornaments/header-ornament-diamond.png` |
+| C1–C3, S1 | social whatsapp/linkedin/instagram/x/email | `public/assets/social/*.png` |
+| C4 | icon-send | `public/assets/icons/icon-send.png` |
+| C5 | icon-clock-response | `public/assets/icons/icon-clock-response.png` |
+| P1 | project-featured-ai-lab | `public/assets/projects/project-featured-ai-lab.webp` |
+| P2 | project-hero-ai-brain | `public/assets/projects/project-hero-ai-brain.webp` |
+| P3 | project-card-servers | `public/assets/projects/project-card-servers.webp` |
+| P4 | note-quill-geometry | `public/assets/projects/note-quill-geometry.webp` |
+| I1 | institute-hero-earth-hands | `public/assets/initiatives/institute-hero-earth-hands.webp` |
+| I2 | front-education | `public/assets/initiatives/front-education.webp` |
+| B1 | library-featured-books-cube | `public/assets/library/library-featured-books-cube.webp` |
+| A1 | article-card-city-night | `public/assets/articles/covers/article-card-city-night.webp` |
+| A2 | article-card-sacred-geometry | `public/assets/articles/covers/article-card-sacred-geometry.webp` |
 
-- Fundo transparente ou chroma magenta `#FF00FF` para line-art/ícones.
-- Fotos conceituais: dark mystic editorial, highlights bronze/âmbar `#B18A52` / `#D0AA70`, baixa saturação.
-- Formatos preferidos: **SVG** ícones/ornamentos; **WebP** 1600×900 covers, 900×600 cards.
-- Manter traço fino ~1.25–1.5px nos ícones.
+## Ainda opcional / polish
 
-## Já cobertos por assets existentes
+| ID | Nota |
+|---|---|
+| SVG line-only | Ícones vieram com disco preto + traço gold em PNG; se quiser SVG puro (sem fill), gerar versão outline-only. |
+| GitHub social | Não veio no pack social (só WA/LI/IG/X/email); ainda usa ícone genérico no contato. |
+| Front icons 1–8 | Extras em `public/assets/initiatives/front-icon-*.png` (chips de iniciativas). |
+| Recrop social | Alguns recortes pequenos (`*-sm`) saíram desalinhados; usar as versões grandes. |
 
-- Brand symbol / orbit, corners, dividers, stars texture
-- Hero horizon, AI brain, servers, notebooks, earth hands
-- Article covers processados em `public/assets/articles/covers/`
-- Icon packs de `data_artigos` (parcialmente recortados em `public/assets/icons/`)
+## Script
+
+Processamento: one-shot Python embutido na sessão (chroma magenta + panel detect + export WebP/PNG).
+
+Para reprocessar no futuro, repetir a lógica ou salvar em `scripts/process-data2-assets.py`.

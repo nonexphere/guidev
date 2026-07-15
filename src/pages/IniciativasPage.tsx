@@ -32,7 +32,7 @@ export function IniciativasPage() {
           </div>
           <div className={styles.heroImage}>
             <img
-              src="/assets/images/card-institute-world.webp"
+              src="/assets/initiatives/institute-hero-earth-hands.webp"
               alt=""
             />
           </div>

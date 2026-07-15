@@ -25,7 +25,7 @@ export const projects: Project[] = [
     category: "IA",
     categories: ["IA", "Pesquisa"],
     featured: true,
-    coverImage: "/assets/images/card-ai-lab.webp",
+    coverImage: "/assets/projects/project-featured-ai-lab.webp",
     tech: ["Python", "TypeScript", "LLMs", "RAG"],
     links: [{ label: "Artigos", href: "/artigos" }],
     pt: {
@@ -64,7 +64,7 @@ Em pesquisa ativa e iterações contínuas.
     category: "Arquitetura",
     categories: ["Arquitetura", "Infraestrutura"],
     featured: false,
-    coverImage: "/assets/images/card-scale-architecture.webp",
+    coverImage: "/assets/projects/project-card-servers.webp",
     tech: ["Cloud", "Kubernetes", "Postgres", "Observability"],
     links: [],
     pt: {
@@ -88,7 +88,7 @@ Em pesquisa ativa e iterações contínuas.
     category: "Conhecimento",
     categories: ["Conhecimento", "Produto"],
     featured: false,
-    coverImage: "/assets/images/card-notebooks-articles.webp",
+    coverImage: "/assets/projects/note-quill-geometry.webp",
     tech: ["MDX", "Search", "Editorial"],
     links: [{ label: "Biblioteca", href: "/biblioteca" }],
     pt: {
@@ -111,7 +111,7 @@ Em pesquisa ativa e iterações contínuas.
     category: "Impacto",
     categories: ["Impacto", "Instituto"],
     featured: false,
-    coverImage: "/assets/images/card-institute-world.webp",
+    coverImage: "/assets/initiatives/institute-hero-earth-hands-card.webp",
     tech: ["Educação", "Tecnologia social"],
     links: [{ label: "Iniciativas", href: "/iniciativas" }],
     pt: {

@@ -16,7 +16,7 @@ export const KEYS = {
   seedVersion: "seed:version",
 } as const;
 
-const SEED_VERSION = "articles-v2";
+const SEED_VERSION = "articles-v3-data2";
 
 export function defaultManifesto(): ManifestoDoc {
   const now = new Date().toISOString();
@@ -211,7 +211,7 @@ Building with purpose is a daily choice about the impact we want to create.
       featured: false,
       category: "IA",
       categories: ["IA", "Ética"],
-      coverImage: "/assets/articles/covers/article-card-sacred-geometry.webp",
+      coverImage: "/assets/articles/covers/article-card-sacred-geometry.webp", // data2
       readingTimeMinutes: 10,
       publishedAt: a("2025-04-28T12:00:00.000Z"),
       pt: fields(
@@ -317,7 +317,7 @@ Building with purpose is a daily choice about the impact we want to create.
       featured: false,
       category: "Sociedade",
       categories: ["Sociedade", "Futuro"],
-      coverImage: "/assets/articles/covers/article-card-city-night.webp",
+      coverImage: "/assets/articles/covers/article-card-city-night.webp", // data2
       readingTimeMinutes: 8,
       publishedAt: a("2025-03-31T12:00:00.000Z"),
       pt: fields(

@@ -26,7 +26,7 @@ export const libraryStaticItems: LibraryItem[] = [
     id: "instituto",
     type: "recurso",
     href: "/iniciativas",
-    coverImage: "/assets/images/card-institute-world.webp",
+    coverImage: "/assets/initiatives/institute-hero-earth-hands-card.webp",
     pt: {
       title: "Instituto em Construção",
       excerpt: "Visão e frentes da iniciativa de impacto humano.",

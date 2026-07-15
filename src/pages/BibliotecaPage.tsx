@@ -142,7 +142,7 @@ export function BibliotecaPage() {
                   <img
                     src={
                       r.coverImage ||
-                      "/assets/articles/covers/article-featured-horizon.webp"
+                      "/assets/library/library-featured-books-cube.webp"
                     }
                     alt=""
                     loading="lazy"

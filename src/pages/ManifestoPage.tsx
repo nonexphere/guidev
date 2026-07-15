@@ -103,7 +103,11 @@ export function ManifestoPage() {
           {c.sections.map((s) => (
             <section key={s.id} id={s.id} className={styles.sectionItem}>
               <div className={styles.iconCircle} aria-hidden>
-                {s.icon}
+                {s.icon.startsWith("/") ? (
+                  <img src={s.icon} alt="" width={28} height={28} />
+                ) : (
+                  s.icon
+                )}
               </div>
               <div>
                 <p className={styles.sectionNum}>{s.number}</p>
@@ -123,7 +127,11 @@ export function ManifestoPage() {
           {c.principles.map((p) => (
             <article key={p.id} className={styles.valueCard}>
               <div className={styles.valueIcon} aria-hidden>
-                {p.icon}
+                {p.icon.startsWith("/") ? (
+                  <img src={p.icon} alt="" width={36} height={36} />
+                ) : (
+                  p.icon
+                )}
               </div>
               <h3 className={styles.valueTitle}>{p.title}</h3>
               <p className={styles.valueDesc}>{p.description}</p>
