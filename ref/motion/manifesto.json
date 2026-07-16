@@ -1,0 +1,166 @@
+{
+  "spec_version": "1.0.0",
+  "document_type": "page_motion_spec",
+  "id": "motion-manifesto",
+  "page": "manifesto",
+  "route": "/manifesto",
+  "title": "Motion Design — Página Manifesto",
+  "subtitle": "Direção de movimento · Tema Dark",
+  "description": "Apresentação do motion da página Manifesto. Experiência sofisticada, com entradas sequenciais, elementos desenhados e navegação contextual.",
+  "inherits_global": "motion/system.json",
+  "source_reference": {
+    "asset_path": "motion/ChatGPT Image 16 de jul. de 2026, 00_20_03 (2).png",
+    "reference_type": "motion_design_board"
+  },
+  "timing_board": {
+    "suggested_per_step": "800–1200ms",
+    "easing": "ease-out-cubic",
+    "glow": "dourado sutil para reforçar o caráter premium"
+  },
+  "behaviors": [
+    {
+      "id": "line_draw",
+      "number": 1,
+      "label": "Line draw",
+      "description": "Elementos sendo desenhados. Linhas ornamentais, molduras e divisores com efeito draw-on (stroke-dashoffset).",
+      "targets": [
+        "quote frame borders",
+        "corner ornaments",
+        "section dividers",
+        "pull-quote gold strokes"
+      ],
+      "technique": "SVG stroke-dasharray / stroke-dashoffset 100% → 0%",
+      "duration": "900–1200ms",
+      "easing": "ease-out-cubic",
+      "before_after": {
+        "antes": "traços incompletos / opacidade baixa",
+        "depois": "moldura completa desenhada"
+      },
+      "reduced_motion": "appear full opacity sem draw"
+    },
+    {
+      "id": "sequential_entrance",
+      "number": 2,
+      "label": "Sequential entrance",
+      "description": "Itens entram um a um com linha crescente e fade in. As seis diretrizes entram uma a uma com linha horizontal crescendo e fade-in.",
+      "targets": [
+        "principles 01–06 list items"
+      ],
+      "sequence": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06"
+      ],
+      "per_item": {
+        "delay_step": "120–160ms",
+        "duration": "800–1000ms",
+        "from": {
+          "opacity": 0,
+          "x": "-8px"
+        },
+        "to": {
+          "opacity": 1,
+          "x": "0px"
+        },
+        "connector_line": "width 0% → 100%"
+      },
+      "easing": "ease-out-cubic",
+      "trigger": "on_enter_viewport_or_page_load",
+      "reduced_motion": "show all immediately"
+    },
+    {
+      "id": "icone_ativo",
+      "number": 3,
+      "label": "Ícone ativo",
+      "description": "Ícones acendem em sequência com glow. Ícones de cada princípio acendem com glow suave em sequência.",
+      "sequence": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "properties": {
+        "filter_glow": "0 0 16px rgba(177,138,82,0.35)",
+        "color_to": "#D0AA70",
+        "stagger": "150ms",
+        "duration": "400ms"
+      },
+      "also_on_scrollspy": "ícone do princípio ativo mantém glow enquanto seção está em view"
+    },
+    {
+      "id": "section_tracking",
+      "number": 4,
+      "label": "Section tracking",
+      "description": "Menu 'Nesta página' acompanha o scroll. O menu lateral acompanha o scroll e destaca a seção ativa.",
+      "technique": "IntersectionObserver + active class",
+      "active_styles": {
+        "color": "#E8E1D5",
+        "number_color": "#B18A52",
+        "indicator": "left border or fill highlight",
+        "transition": "200ms ease-out"
+      },
+      "before_after": {
+        "antes": "primeiro item ativo por padrão",
+        "depois_scroll": "item correspondente à seção visível"
+      },
+      "smooth_scroll_on_click": true,
+      "scroll_offset": "header_height + 16px"
+    },
+    {
+      "id": "accordion_reveal",
+      "number": 5,
+      "label": "Accordion reveal (mobile)",
+      "description": "Abertura suave com expansão progressiva. No mobile, cada item abre com expansão suave e conteúdo em fade + slide.",
+      "states": [
+        "FECHADO",
+        "ABRINDO",
+        "ABERTO"
+      ],
+      "open": {
+        "height": "auto (grid-template-rows 0fr → 1fr)",
+        "content_opacity": {
+          "from": 0,
+          "to": 1
+        },
+        "content_y": {
+          "from": "8px",
+          "to": "0px"
+        },
+        "chevron_rotate": "0deg → 180deg",
+        "duration": "360ms",
+        "easing": "ease-out-cubic"
+      },
+      "close": {
+        "duration": "280ms",
+        "easing": "ease-out-cubic"
+      },
+      "allow_multiple_open": false,
+      "reduced_motion": "instant expand without fade/slide"
+    }
+  ],
+  "desktop_vs_mobile": {
+    "desktop": [
+      "line_draw",
+      "sequential_entrance",
+      "icone_ativo",
+      "section_tracking"
+    ],
+    "mobile": [
+      "line_draw",
+      "sequential_entrance",
+      "icone_ativo",
+      "accordion_reveal"
+    ]
+  },
+  "acceptance_criteria": [
+    "Quote frame desenha com line-draw 800–1200ms.",
+    "Princípios 01–06 entram em sequência com delay.",
+    "TOC sticky destaca seção ativa no scroll.",
+    "Mobile accordion anima height + fade + slide.",
+    "Easing ease-out-cubic nos reveals da página."
+  ]
+}

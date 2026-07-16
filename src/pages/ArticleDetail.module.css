@@ -84,7 +84,7 @@
   border: 1px solid rgba(177, 138, 82, 0.28);
   border-radius: 6px;
   padding: 22px 20px;
-  background: rgba(255, 255, 255, 0.012);
+  background: var(--surface-glass);
 }
 
 .tocEyebrow {
@@ -288,7 +288,7 @@
   border: 1px solid var(--border-default);
   border-radius: 6px;
   padding: 28px 32px;
-  background: rgba(255, 255, 255, 0.012);
+  background: var(--surface-glass);
   margin-bottom: 48px;
 }
 
@@ -346,7 +346,7 @@
   margin: 0 0 24px;
   border: 1px solid rgba(177, 138, 82, 0.28);
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.012);
+  background: var(--surface-glass);
 }
 
 .tocMobile summary {

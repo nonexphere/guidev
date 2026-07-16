@@ -33,10 +33,10 @@
 .bgStars {
   position: absolute;
   inset: 0;
-  background: url("/assets/textures/noise-stars.png") center top / cover
+  background: var(--texture-noise) center top / cover
     no-repeat;
-  opacity: 0.18;
-  mix-blend-mode: screen;
+  opacity: var(--texture-noise-opacity);
+  mix-blend-mode: var(--mix-blend-texture);
 }
 
 .bgRadial {

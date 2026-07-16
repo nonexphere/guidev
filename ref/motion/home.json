@@ -1,0 +1,240 @@
+{
+  "spec_version": "1.0.0",
+  "document_type": "page_motion_spec",
+  "id": "motion-home",
+  "page": "home",
+  "route": "/",
+  "title": "Sistema de Motion — Home",
+  "subtitle": "Home · Tema Dark",
+  "tagline": "Animações sutis e significativas que fortalecem a narrativa, orientam o olhar e transmitem tecnologia, propósito e impacto real.",
+  "inherits_global": "motion/system.json",
+  "source_reference": {
+    "asset_path": "motion/ChatGPT Image 16 de jul. de 2026, 00_20_03 (1).png",
+    "reference_type": "motion_design_board",
+    "usage": "Especificação de motion da Home (desktop + mobile)."
+  },
+  "motion_map": {
+    "desktop": [
+      {
+        "id": "layered_rotation",
+        "number": 1,
+        "label": "Rotação em camadas",
+        "target": "hero brand-symbol-orbit / sacred geometry",
+        "description": "Símbolo geométrico com rotação em camadas e núcleo pulsante. Anéis externos giram em sentidos opostos; núcleo pulsa com brilho suave.",
+        "properties": {
+          "outer_rings": {
+            "animation": "rotate",
+            "direction": "clockwise",
+            "duration": "25000ms",
+            "iteration": "infinite",
+            "easing": "linear"
+          },
+          "inner_rings": {
+            "animation": "rotate",
+            "direction": "counter-clockwise",
+            "duration": "32000ms",
+            "iteration": "infinite",
+            "easing": "linear"
+          },
+          "core_pulse": {
+            "animation": "opacity_and_scale",
+            "opacity": {
+              "from": 0.75,
+              "to": 1
+            },
+            "scale": {
+              "from": 0.98,
+              "to": 1.02
+            },
+            "duration": "4000ms",
+            "iteration": "infinite",
+            "direction": "alternate",
+            "easing": "ease-in-out"
+          }
+        },
+        "loop": true,
+        "reduced_motion": "static frame, no rotation/pulse"
+      },
+      {
+        "id": "parallax",
+        "number": 2,
+        "label": "Parallax",
+        "target": "hero background layers (sky/stars, far mountains, mid mountains, horizon light)",
+        "description": "Camadas da paisagem se movem em velocidades diferentes para profundidade sutil e imersão.",
+        "layers": [
+          {
+            "name": "céu e estrelas",
+            "speed": "lento",
+            "max_offset_y": "8px"
+          },
+          {
+            "name": "montanhas distantes",
+            "speed": "baixa",
+            "max_offset_y": "14px"
+          },
+          {
+            "name": "camadas próximas",
+            "speed": "média",
+            "max_offset_y": "22px"
+          }
+        ],
+        "trigger": "scroll_and_optional_pointer",
+        "max_total_parallax": "20–24px",
+        "disable_on_mobile": "optional_reduce",
+        "reduced_motion": "disable"
+      },
+      {
+        "id": "stagger_reveal",
+        "number": 3,
+        "label": "Stagger reveal",
+        "target": "hero content stack",
+        "description": "Entrada cinematográfica dos elementos do hero em sequência escalonada.",
+        "timeline": [
+          {
+            "element": "Símbolo geométrico",
+            "delay": "0ms",
+            "duration": "650ms",
+            "from": {
+              "opacity": 0,
+              "y": "18px"
+            },
+            "to": {
+              "opacity": 1,
+              "y": "0px"
+            }
+          },
+          {
+            "element": "Título principal",
+            "delay": "250ms",
+            "duration": "650ms",
+            "from": {
+              "opacity": 0,
+              "y": "18px"
+            },
+            "to": {
+              "opacity": 1,
+              "y": "0px"
+            }
+          },
+          {
+            "element": "Subtítulo",
+            "delay": "500ms",
+            "duration": "650ms",
+            "from": {
+              "opacity": 0,
+              "y": "14px"
+            },
+            "to": {
+              "opacity": 1,
+              "y": "0px"
+            }
+          },
+          {
+            "element": "Texto descritivo",
+            "delay": "750ms",
+            "duration": "650ms",
+            "from": {
+              "opacity": 0,
+              "y": "14px"
+            },
+            "to": {
+              "opacity": 1,
+              "y": "0px"
+            }
+          },
+          {
+            "element": "Botões CTA",
+            "delay": "1000ms",
+            "duration": "650ms",
+            "from": {
+              "opacity": 0,
+              "y": "12px"
+            },
+            "to": {
+              "opacity": 1,
+              "y": "0px"
+            }
+          }
+        ],
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "play": "on_first_paint_once",
+        "reduced_motion": "show all at opacity 1 sem offset"
+      },
+      {
+        "id": "pulse",
+        "number": 4,
+        "label": "Pulse",
+        "target": "hero horizon light / sun glow",
+        "description": "Ponto de luz no horizonte pulsa suavemente, irradiando um glow sutil. Intensidade do brilho varia; expansão de halo em loop. Ciclo ~4s (respiração leve).",
+        "properties": {
+          "brightness": {
+            "from": 0.85,
+            "to": 1.1
+          },
+          "halo_scale": {
+            "from": 1,
+            "to": 1.08
+          },
+          "duration": "4000ms",
+          "iteration": "infinite",
+          "direction": "alternate",
+          "easing": "ease-in-out"
+        },
+        "reduced_motion": "static glow"
+      },
+      {
+        "id": "hover_lift",
+        "number": 5,
+        "label": "Hover lift",
+        "target": "primary and secondary CTAs; pillar cards; ecosystem cards",
+        "description": "Hover sutil com elevação, brilho e expansão da borda.",
+        "button": {
+          "translateY": "-4px",
+          "border_glow": "dourado",
+          "duration": "200ms",
+          "box_shadow": "0 0 24px rgba(177,138,82,0.18)"
+        },
+        "card": {
+          "translateY": "-5px",
+          "duration": "280ms",
+          "border_color": "rgba(177,138,82,0.65)"
+        },
+        "reduced_motion": "color/border change only"
+      }
+    ],
+    "mobile": [
+      {
+        "id": "rotation_pulse",
+        "maps_to": "layered_rotation",
+        "note": "Rotação/pulse do emblem; ciclo contínuo mais leve se necessário."
+      },
+      {
+        "id": "parallax",
+        "maps_to": "parallax",
+        "note": "Reduzir ou desligar em mobile por performance."
+      },
+      {
+        "id": "stagger_reveal",
+        "maps_to": "stagger_reveal",
+        "note": "Mesma sequência com delays proporcionais."
+      },
+      {
+        "id": "pulse",
+        "maps_to": "pulse"
+      },
+      {
+        "id": "hover_lift",
+        "maps_to": "hover_lift",
+        "note": "Em touch, usar :active scale 0.98 e estado pressed."
+      }
+    ]
+  },
+  "footer_note": "Movimentos sutis, intencionais e consistentes que reforçam a identidade visual, guiam a atenção e comunicam tecnologia com propósito e humanidade.",
+  "acceptance_criteria": [
+    "Hero carrega com stagger 0/250/500/750/1000ms.",
+    "Emblem orbit rotaciona em camadas opostas em loop.",
+    "Horizon light pulsa em ~4s.",
+    "CTAs elevam 4px no hover com glow de borda.",
+    "Parallax ≤24px e desliga com prefers-reduced-motion."
+  ]
+}

@@ -27,26 +27,45 @@
 }
 
 .gold_outline_emphasis {
-  background: rgba(177, 138, 82, 0.07);
-  border: 1px solid rgba(177, 138, 82, 0.7);
+  background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 70%, transparent);
   color: var(--text-primary);
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
 }
 
 .gold_outline_emphasis:hover {
-  background: rgba(177, 138, 82, 0.14);
+  background: color-mix(in srgb, var(--accent-primary) 18%, transparent);
   border-color: var(--accent-highlight);
   box-shadow: var(--shadow-button-hover);
+  transform: translateY(var(--motion-hover-lift-button));
+}
+
+.gold_outline_emphasis:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .dark_outline {
-  background: rgba(0, 0, 0, 0.18);
-  border: 1px solid rgba(232, 225, 213, 0.2);
+  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+  border: 1px solid var(--border-subtle);
   color: var(--text-primary);
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
 }
 
 .dark_outline:hover {
   border-color: var(--border-strong);
   color: var(--accent-highlight);
+  transform: translateY(var(--motion-hover-lift-button));
+}
+
+.dark_outline:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .text_link {

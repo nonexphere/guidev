@@ -1,0 +1,332 @@
+{
+  "spec_version": "1.0.0",
+  "document_type": "theme_design_system",
+  "id": "light-design-system",
+  "title": "Design System — Tema Light",
+  "description": "Tokens e regras do tema light (cream editorial) par do dark_mystic_editorial.",
+  "design_system": {
+    "theme": "light_mystic_editorial",
+    "pair_theme": "dark_mystic_editorial",
+    "color_palette": {
+      "background": {
+        "page": "#F6F1E8",
+        "page_warm": "#F3EDE3",
+        "surface_primary": "#FFFCFA",
+        "surface_secondary": "#FAF6F0",
+        "surface_elevated": "#FFFFFF",
+        "surface_hover": "#F3EBE0",
+        "surface_muted": "#EFE8DC",
+        "browser_frame": "#F0EBE3",
+        "mobile_frame": "#EDE7DD",
+        "hero_wash": "linear-gradient(180deg, rgba(246,241,232,0.2) 0%, #F6F1E8 100%)"
+      },
+      "text": {
+        "primary": "#1C1915",
+        "secondary": "#5C564E",
+        "muted": "#8A8378",
+        "disabled": "#B0A89C",
+        "inverse": "#FFFCFA",
+        "on_accent": "#1C1915"
+      },
+      "accent": {
+        "primary": "#A67C42",
+        "secondary": "#8D6D43",
+        "soft": "#C4A46A",
+        "highlight": "#B8924F",
+        "glow": "rgba(166,124,66,0.16)"
+      },
+      "border": {
+        "default": "rgba(166,124,66,0.28)",
+        "subtle": "rgba(28,25,21,0.08)",
+        "strong": "rgba(166,124,66,0.48)",
+        "browser": "rgba(28,25,21,0.08)"
+      },
+      "state": {
+        "focus": "#B8924F",
+        "hover": "#A67C42",
+        "active": "#8D6D43",
+        "success": "#6F8F62",
+        "warning": "#C19A5D",
+        "error": "#B66A62"
+      },
+      "overlays": {
+        "hero_gradient": "linear-gradient(180deg, rgba(246,241,232,0.15) 0%, rgba(246,241,232,0.55) 60%, #F6F1E8 100%)",
+        "card_gradient": "linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,252,250,0.95) 100%)",
+        "image_overlay": "linear-gradient(180deg, rgba(246,241,232,0.02) 0%, rgba(28,25,21,0.08) 100%)",
+        "radial_light": "radial-gradient(circle, rgba(212,180,120,0.22) 0%, rgba(246,241,232,0) 65%)"
+      },
+      "shadows": {
+        "card": "0 10px 28px rgba(80,60,30,0.08)",
+        "card_hover": "0 14px 36px rgba(80,60,30,0.12)",
+        "browser": "0 24px 64px rgba(60,45,25,0.12)",
+        "glow": "0 0 28px rgba(166,124,66,0.14)"
+      }
+    },
+    "typography": {
+      "font_families": {
+        "display": {
+          "recommended": [
+            "Cormorant Garamond",
+            "Bodoni Moda",
+            "Instrument Serif"
+          ],
+          "fallback": "Georgia, serif",
+          "usage": "Nome, títulos editoriais e títulos dos cards principais."
+        },
+        "body": {
+          "recommended": [
+            "Manrope",
+            "Inter",
+            "DM Sans"
+          ],
+          "fallback": "Arial, sans-serif",
+          "usage": "Textos, navegação, botões e descrições."
+        },
+        "micro": {
+          "recommended": [
+            "Manrope",
+            "IBM Plex Sans"
+          ],
+          "fallback": "Arial, sans-serif",
+          "usage": "Metadados, categorias e labels."
+        }
+      },
+      "desktop_scale": {
+        "hero_title": {
+          "font_family": "display",
+          "font_size": "76px",
+          "line_height": 0.98,
+          "font_weight": 500,
+          "letter_spacing": "-0.025em"
+        },
+        "hero_subtitle": {
+          "font_family": "display",
+          "font_size": "26px",
+          "line_height": 1.2,
+          "font_weight": 500,
+          "letter_spacing": "0.01em"
+        },
+        "hero_domains": {
+          "font_family": "body",
+          "font_size": "16px",
+          "line_height": 1.4,
+          "font_weight": 400,
+          "letter_spacing": "0.04em"
+        },
+        "hero_body": {
+          "font_family": "body",
+          "font_size": "17px",
+          "line_height": 1.65,
+          "font_weight": 400
+        },
+        "section_eyebrow": {
+          "font_family": "body",
+          "font_size": "12px",
+          "line_height": 1.2,
+          "font_weight": 500,
+          "letter_spacing": "0.28em",
+          "text_transform": "uppercase"
+        },
+        "section_title": {
+          "font_family": "display",
+          "font_size": "44px",
+          "line_height": 1.05,
+          "font_weight": 500
+        },
+        "feature_card_title": {
+          "font_family": "display",
+          "font_size": "24px",
+          "line_height": 1.1,
+          "font_weight": 500
+        },
+        "content_card_title": {
+          "font_family": "display",
+          "font_size": "28px",
+          "line_height": 1.05,
+          "font_weight": 500
+        },
+        "body": {
+          "font_family": "body",
+          "font_size": "15px",
+          "line_height": 1.6,
+          "font_weight": 400
+        },
+        "button": {
+          "font_family": "body",
+          "font_size": "13px",
+          "line_height": 1,
+          "font_weight": 600,
+          "letter_spacing": "0.08em",
+          "text_transform": "uppercase"
+        },
+        "navigation": {
+          "font_family": "body",
+          "font_size": "14px",
+          "line_height": 1,
+          "font_weight": 400
+        }
+      },
+      "mobile_scale": {
+        "hero_title": {
+          "font_family": "display",
+          "font_size": "39px",
+          "line_height": 0.98,
+          "font_weight": 500,
+          "letter_spacing": "-0.02em"
+        },
+        "hero_subtitle": {
+          "font_family": "display",
+          "font_size": "18px",
+          "line_height": 1.2,
+          "font_weight": 500
+        },
+        "hero_domains": {
+          "font_family": "body",
+          "font_size": "11px",
+          "line_height": 1.5,
+          "font_weight": 400
+        },
+        "hero_body": {
+          "font_family": "body",
+          "font_size": "13px",
+          "line_height": 1.55,
+          "font_weight": 400
+        },
+        "section_title": {
+          "font_family": "display",
+          "font_size": "30px",
+          "line_height": 1.05,
+          "font_weight": 500
+        },
+        "feature_card_title": {
+          "font_family": "display",
+          "font_size": "18px",
+          "line_height": 1.1,
+          "font_weight": 500
+        },
+        "content_card_title": {
+          "font_family": "display",
+          "font_size": "20px",
+          "line_height": 1.1,
+          "font_weight": 500
+        },
+        "body": {
+          "font_family": "body",
+          "font_size": "12px",
+          "line_height": 1.5,
+          "font_weight": 400
+        },
+        "button": {
+          "font_family": "body",
+          "font_size": "11px",
+          "line_height": 1,
+          "font_weight": 600,
+          "letter_spacing": "0.06em",
+          "text_transform": "uppercase"
+        }
+      }
+    },
+    "spacing": {
+      "base_unit": 4,
+      "scale": {
+        "0": "0px",
+        "1": "4px",
+        "2": "8px",
+        "3": "12px",
+        "4": "16px",
+        "5": "20px",
+        "6": "24px",
+        "8": "32px",
+        "10": "40px",
+        "12": "48px",
+        "16": "64px",
+        "20": "80px",
+        "24": "96px",
+        "32": "128px"
+      },
+      "desktop_section_gap": "96px",
+      "mobile_section_gap": "64px"
+    },
+    "radii": {
+      "none": "0px",
+      "small": "4px",
+      "medium": "8px",
+      "large": "14px",
+      "pill": "999px",
+      "browser": "18px",
+      "mobile_device": "44px"
+    },
+    "borders": {
+      "thin": "1px",
+      "decorative": "1px",
+      "device": "2px"
+    },
+    "motion": {
+      "duration_fast": "160ms",
+      "duration_default": "280ms",
+      "duration_slow": "650ms",
+      "easing_standard": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "easing_soft": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "reduced_motion_behavior": "Desabilitar parallax, rotações e deslocamentos. Manter apenas fades instantâneos ou transições inferiores a 100ms."
+    },
+    "asset_treatment_light": [
+      "Imagens hero e cards em versão light: alta luminosidade, névoa clara, highlights âmbar suaves.",
+      "Geometrias SVG em stroke dourado sobre fundo claro (não inverter para preto puro).",
+      "Ornamentos com opacidade 0.45–0.7 para não pesar no fundo bege.",
+      "Fotos mantêm tratamento editorial; evitar saturação alta."
+    ]
+  },
+  "theme_toggle": {
+    "control": "header or floating; moon/sun",
+    "motion": "see motion/system.json theme_reveal + toggle_rotate",
+    "persistence": "localStorage theme"
+  },
+  "mapping_dark_to_light_tokens": {
+    "background.page": {
+      "dark": "#080807",
+      "light": "#F6F1E8"
+    },
+    "background.surface_primary": {
+      "dark": "#0C0C0B",
+      "light": "#FFFCFA"
+    },
+    "text.primary": {
+      "dark": "#E8E1D5",
+      "light": "#1C1915"
+    },
+    "text.secondary": {
+      "dark": "#B9B0A3",
+      "light": "#5C564E"
+    },
+    "accent.primary": {
+      "dark": "#B18A52",
+      "light": "#A67C42"
+    },
+    "border.default": {
+      "dark": "rgba(177,138,82,0.32)",
+      "light": "rgba(166,124,66,0.28)"
+    }
+  },
+  "pages_index": [
+    "home",
+    "artigo",
+    "artigos",
+    "biblioteca",
+    "contato",
+    "iniciativas",
+    "projeto",
+    "projetos",
+    "manifesto"
+  ],
+  "source_images": [
+    "light/ChatGPT Image 16 de jul. de 2026, 02_11_25 (1).png",
+    "light/ChatGPT Image 16 de jul. de 2026, 02_11_25 (2).png",
+    "light/ChatGPT Image 16 de jul. de 2026, 02_11_25 (3).png",
+    "light/ChatGPT Image 16 de jul. de 2026, 02_11_25 (4).png",
+    "light/ChatGPT Image 16 de jul. de 2026, 02_11_25 (5).png",
+    "light/ChatGPT Image 16 de jul. de 2026, 02_11_25 (6).png",
+    "light/ChatGPT Image 16 de jul. de 2026, 02_11_25 (7).png",
+    "light/ChatGPT Image 16 de jul. de 2026, 02_11_25 (8).png",
+    "light/ChatGPT Image 16 de jul. de 2026, 02_11_25 (9).png"
+  ]
+}

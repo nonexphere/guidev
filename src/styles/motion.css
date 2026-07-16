@@ -1,0 +1,186 @@
+/* Global motion utilities — ref/motion/system.json */
+
+/* Page enter (route main) */
+.page-enter {
+  animation: page-enter var(--duration-page) var(--ease-standard) both;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(var(--motion-page-enter-scale));
+    filter: blur(var(--motion-scroll-reveal-blur));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Scroll / entrance reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--motion-scroll-reveal-y));
+  filter: blur(var(--motion-scroll-reveal-blur));
+  transition:
+    opacity var(--duration-reveal) var(--ease-standard),
+    transform var(--duration-reveal) var(--ease-standard),
+    filter var(--duration-reveal) var(--ease-standard);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.reveal-hero {
+  --motion-scroll-reveal-y: var(--motion-stagger-y-hero);
+}
+
+/* Hover lifts — pointer fine only */
+@media (hover: hover) and (pointer: fine) {
+  .lift-hover {
+    transition:
+      transform var(--duration-default) var(--ease-standard),
+      border-color var(--duration-default) var(--ease-standard),
+      box-shadow var(--duration-default) var(--ease-standard);
+  }
+
+  .lift-hover:hover {
+    transform: translateY(var(--motion-hover-lift-card));
+  }
+
+  .lift-button:hover {
+    transform: translateY(var(--motion-hover-lift-button));
+  }
+
+  .lift-button:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+/* Theme circular reveal overlay */
+.theme-reveal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-theme-reveal);
+  pointer-events: none;
+  background: var(--bg-page);
+  clip-path: circle(0% at var(--reveal-x, 50%) var(--reveal-y, 50%));
+  opacity: 0;
+}
+
+.theme-reveal-layer.is-active {
+  opacity: 1;
+  animation: theme-circle-expand var(--duration-theme-reveal) var(--ease-soft)
+    forwards;
+}
+
+@keyframes theme-circle-expand {
+  from {
+    clip-path: circle(0% at var(--reveal-x, 50%) var(--reveal-y, 50%));
+  }
+  to {
+    clip-path: circle(150% at var(--reveal-x, 50%) var(--reveal-y, 50%));
+  }
+}
+
+/* Theme toggle icon rotation */
+.theme-toggle-icon {
+  transition: transform 400ms var(--ease-out-cubic);
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.theme-toggle-icon.is-flipped {
+  transform: rotate(180deg);
+}
+
+/* Nav active underline spring-ish (CSS approximation of spring) */
+.nav-underline {
+  position: absolute;
+  bottom: -6px;
+  height: 1px;
+  background: var(--accent-primary);
+  border-radius: 1px;
+  transition:
+    left var(--duration-filter-spring) var(--ease-standard),
+    width var(--duration-filter-spring) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+  pointer-events: none;
+}
+
+/* Continuous brand orbit optional */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spin-slow var(--duration-rotation) var(--ease-linear) infinite;
+}
+
+/* Reduced motion — keep short fades only */
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: page-enter-reduced var(--duration-reduced-fade) linear both;
+  }
+
+  @keyframes page-enter-reduced {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: opacity var(--duration-reduced-fade) linear;
+  }
+
+  .theme-reveal-layer.is-active {
+    animation: none;
+    opacity: 0;
+  }
+
+  .theme-toggle-icon {
+    transition: opacity var(--duration-reduced-fade) linear;
+  }
+
+  .theme-toggle-icon.is-flipped {
+    transform: none;
+  }
+
+  .nav-underline {
+    transition: none;
+  }
+
+  .spin-slow {
+    animation: none;
+  }
+
+  .lift-hover:hover,
+  .lift-button:hover,
+  .lift-button:active {
+    transform: none;
+  }
+}
+
+html.rm-reduced .reveal {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}

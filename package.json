@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "test": "tsx --test src/theme/theme.test.ts",
     "preview": "vite preview",
     "deploy": "npm run build && CLOUDFLARE_API_TOKEN=$CLOUDFLARE_PAGES_TOKEN wrangler pages deploy dist --project-name=guidev --branch=main"
   },
@@ -22,6 +23,7 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.3",
     "oxlint": "^1.71.0",
+    "tsx": "^4.23.1",
     "typescript": "~6.0.2",
     "vite": "^8.1.1"
   }

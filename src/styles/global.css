@@ -1,5 +1,6 @@
 @import "./tokens.css";
 @import "./typography.css";
+@import "./motion.css";
 
 *,
 *::before,
@@ -39,6 +40,9 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   font-feature-settings: "kern" 1, "liga" 1;
+  transition:
+    background-color var(--duration-theme-reveal) var(--ease-soft),
+    color var(--duration-fast) var(--ease-standard);
 }
 
 body.menu-open {

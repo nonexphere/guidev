@@ -1,0 +1,155 @@
+{
+  "spec_version": "1.0.0",
+  "document_type": "page_motion_spec",
+  "id": "motion-biblioteca",
+  "page": "biblioteca",
+  "route": "/biblioteca",
+  "title": "Motion Design — Biblioteca",
+  "description": "Explorando interações, transições e organização com fluidez e propósito.",
+  "theme_tags": [
+    "DARK",
+    "DOURADO",
+    "EDITORIAL",
+    "GEOMÉTRICO"
+  ],
+  "inherits_global": "motion/system.json",
+  "source_reference": {
+    "asset_path": "motion/ChatGPT Image 16 de jul. de 2026, 00_20_03 (5).png",
+    "reference_type": "motion_design_board"
+  },
+  "behaviors": [
+    {
+      "id": "filters_tabs",
+      "number": 1,
+      "label": "Filtros e tabs",
+      "description": "Underline fluido e mudança de estado elegante.",
+      "states": [
+        "Estado inicial",
+        "Hover / Foco",
+        "Selecionado"
+      ],
+      "motion": {
+        "underline": "spring layout",
+        "duration": "400–520ms",
+        "color_active": "#B18A52",
+        "background_selected": "rgba(177,138,82,0.08)"
+      },
+      "micro_sequence": [
+        "Todos",
+        "Hover Artigos",
+        "Artigos Selecionado",
+        "Livros Selecionado",
+        "Hover Notas",
+        "Notas Selecionado"
+      ]
+    },
+    {
+      "id": "layout_reorder",
+      "number": 2,
+      "label": "Reordenação / filtragem dos cards",
+      "description": "Animação de layout suave entre mudanças de filtro.",
+      "technique": "FLIP / layout animations (Framer layout prop)",
+      "duration": "480ms",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "exiting_items": {
+        "opacity": 0,
+        "scale": 0.96,
+        "duration": "220ms"
+      },
+      "entering_items": {
+        "opacity": 0,
+        "scale": 0.96,
+        "to": {
+          "opacity": 1,
+          "scale": 1
+        },
+        "stagger": "50ms"
+      },
+      "moving_items": "position interpolate"
+    },
+    {
+      "id": "featured_crossfade",
+      "number": 3,
+      "label": "Card destaque",
+      "description": "Crossfade entre imagem e informação.",
+      "states": [
+        "Imagem em foco",
+        "Informação em foco"
+      ],
+      "on_hover_desktop": {
+        "image_opacity": {
+          "from": 1,
+          "to": 0.85
+        },
+        "content_emphasis": "title brighten",
+        "duration": "320ms"
+      },
+      "optional": "swap/crossfade media variants 400ms"
+    },
+    {
+      "id": "favorite_pulse",
+      "number": 4,
+      "label": "Favorito",
+      "description": "Ícone com pulse sutil ao favoritar.",
+      "states": [
+        {
+          "id": "inicial",
+          "icon": "heart_outline"
+        },
+        {
+          "id": "hover",
+          "icon": "heart_outline",
+          "scale": 1.08,
+          "glow": true
+        },
+        {
+          "id": "favoritado",
+          "icon": "heart_filled",
+          "pulse": {
+            "scale": [
+              1,
+              1.2,
+              1
+            ],
+            "duration": "420ms"
+          }
+        }
+      ],
+      "easing": "spring_soft"
+    },
+    {
+      "id": "search_focus_glow",
+      "number": 5,
+      "label": "Busca",
+      "description": "Foco do campo com glow linear.",
+      "focus": {
+        "border_color": "#C49A61",
+        "box_shadow": "0 0 0 3px rgba(177,138,82,0.14), 0 0 24px rgba(177,138,82,0.10)",
+        "duration": "200ms"
+      },
+      "typing": "sem animação agressiva; caret nativo"
+    },
+    {
+      "id": "mobile_list_reorg",
+      "number": 6,
+      "label": "Listagem mobile — reorganização suave",
+      "description": "Mudança de filtro com transição fluida de posição e opacidade.",
+      "sequence": [
+        "Todos",
+        "Filtrando · Livros",
+        "Reorganizando",
+        "Filtrado: Livros"
+      ],
+      "duration": "450ms",
+      "opacity_during_filter": 0.5
+    }
+  ],
+  "closing_line": "Cada interação comunica clareza, propósito e atenção aos detalhes.",
+  "acceptance_criteria": [
+    "Tabs com underline spring e estados inicial/hover/selecionado.",
+    "Filtro reordena cards com FLIP layout animation.",
+    "Favorito pulsa ao ativar.",
+    "Search focus com glow linear.",
+    "Mobile reorganiza lista com opacidade e posição suaves."
+  ]
+}

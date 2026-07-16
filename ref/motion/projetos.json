@@ -1,0 +1,161 @@
+{
+  "spec_version": "1.0.0",
+  "document_type": "page_motion_spec",
+  "id": "motion-projetos",
+  "page": "projetos",
+  "route": "/projetos",
+  "title": "Motion Design — Projetos",
+  "headline": "Animações que revelam, elevam e convidam.",
+  "description": "Microinterações sutis que orientam o olhar, valorizam o conteúdo e transmitem tecnologia com propósito.",
+  "inherits_global": "motion/system.json",
+  "source_reference": {
+    "asset_path": "motion/ChatGPT Image 16 de jul. de 2026, 00_20_03 (3).png",
+    "reference_type": "motion_design_board"
+  },
+  "icon_strip": [
+    "Scroll reveal",
+    "Hover lift",
+    "Glow border",
+    "Radial cursor light",
+    "Filter spring",
+    "Stagger in"
+  ],
+  "behaviors": [
+    {
+      "id": "scroll_reveal",
+      "number": 1,
+      "label": "Scroll reveal",
+      "description": "Cards surgem no scroll com fade, blur e subida suave. Do invisível ao foco: fade + blur + subida suave enquanto rolam para dentro da tela.",
+      "from": {
+        "opacity": 0,
+        "y": "24px",
+        "filter": "blur(8px)"
+      },
+      "to": {
+        "opacity": 1,
+        "y": "0px",
+        "filter": "blur(0px)"
+      },
+      "duration": "650ms",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "threshold": 0.15,
+      "once": true,
+      "stagger_children": "80ms"
+    },
+    {
+      "id": "hover_lift",
+      "number": 2,
+      "label": "Hover lift",
+      "description": "Elevação sutil com sombra e transição suave.",
+      "translateY": "-5px",
+      "box_shadow": "0 12px 36px rgba(0,0,0,0.26)",
+      "duration": "280ms",
+      "combined_with": [
+        "micro_rotation",
+        "radial_cursor_light",
+        "glow_border"
+      ]
+    },
+    {
+      "id": "micro_rotation",
+      "number": 3,
+      "label": "Micro rotação",
+      "description": "Micro rotação do thumbnail / leve rotação da imagem para sensação de profundidade.",
+      "image_rotate": "1–1.5deg",
+      "image_scale": 1.035,
+      "duration": "320ms",
+      "on": "card_hover"
+    },
+    {
+      "id": "radial_cursor_light",
+      "number": 4,
+      "label": "Radial cursor light",
+      "description": "Luz radial que segue o cursor no card em foco.",
+      "technique": "radial-gradient at CSS variables --mx --my updated on pointermove",
+      "gradient": "radial-gradient(circle 180px at var(--mx) var(--my), rgba(177,138,82,0.16), transparent 65%)",
+      "pointer": "fine only",
+      "disable_on_touch": true
+    },
+    {
+      "id": "glow_border",
+      "number": "2+3+4 combo",
+      "label": "Glow border",
+      "description": "Borda iluminada no hover combinada com lift e micro rotação.",
+      "border_color_to": "rgba(177,138,82,0.70)",
+      "optional_box_shadow": "0 0 0 1px rgba(177,138,82,0.35)"
+    },
+    {
+      "id": "filter_spring",
+      "number": 5,
+      "label": "Filter spring",
+      "description": "Underline fluido que acompanha a troca de filtro com elasticidade. Underline que se estica e volta com suavidade para indicar mudança de contexto com leveza.",
+      "target": "filter chips (Todos, Web, IA, …)",
+      "motion": {
+        "type": "layout_spring",
+        "stiffness": 280,
+        "damping": 26,
+        "duration_visual": "520ms"
+      },
+      "states": [
+        "default",
+        "hover",
+        "selected"
+      ]
+    },
+    {
+      "id": "stagger_in",
+      "number": 6,
+      "label": "Stagger in",
+      "description": "Entrada dos cards com atraso sutil em cascata. Cards entram em sequência com pequenos atrasos e easing suave (ease out) para um fluxo natural.",
+      "grid_order": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "delay_step": "70–90ms",
+      "easing": "ease-out",
+      "also_on_filter_change": "stagger re-entrance of filtered set"
+    }
+  ],
+  "hover_closeups": [
+    {
+      "card": "Laboratório de IA",
+      "combo": [
+        "Hover lift",
+        "Micro rotação",
+        "Radial light"
+      ],
+      "note": "Elevação sutil do card, borda iluminada, micro rotação da thumbnail e luz radial seguindo o cursor."
+    },
+    {
+      "card": "Arquiteturas para Escala",
+      "combo": [
+        "Hover lift",
+        "Micro rotação"
+      ],
+      "note": "Elevação com sombra sofisticada e leve rotação da imagem para sensação de profundidade."
+    },
+    {
+      "card": "Cadernos & Artigos",
+      "combo": [
+        "Hover lift",
+        "Micro rotação"
+      ],
+      "note": "Destaque elegante com borda glow e rotação discreta que valoriza o conteúdo."
+    }
+  ],
+  "closing_quote": "Tecnologia com propósito. Interface com intenção. Experiência que permanece.",
+  "acceptance_criteria": [
+    "Cards revelam no scroll com fade+blur+y.",
+    "Hover combina lift + glow + micro rotate (+ radial light em desktop).",
+    "Filtros usam underline spring.",
+    "Grid stagger 6 cards na entrada e ao filtrar."
+  ]
+}

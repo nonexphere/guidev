@@ -128,7 +128,7 @@
   border: 1px solid var(--border-default);
   border-radius: 6px;
   padding: 22px 18px;
-  background: rgba(255, 255, 255, 0.012);
+  background: var(--surface-glass);
 }
 
 .stepNum {
@@ -159,7 +159,7 @@
   border: 1px solid var(--border-default);
   border-radius: 6px;
   padding: 28px 32px;
-  background: rgba(255, 255, 255, 0.012);
+  background: var(--surface-glass);
   margin-bottom: 40px;
 }
 

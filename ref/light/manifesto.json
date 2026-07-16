@@ -1,0 +1,549 @@
+{
+  "spec_version": "1.0.0",
+  "document_type": "page_theme_spec",
+  "theme": "light",
+  "inherits_layout_from": "manifesto.json",
+  "inherits_motion_from": "motion/manifesto.json",
+  "page": {
+    "id": "manifesto",
+    "route": "/manifesto",
+    "template": "long_form_editorial",
+    "title": "Manifesto",
+    "language": "pt-BR",
+    "theme_default_pair": "light"
+  },
+  "project": {
+    "name": "Guilherme Ferreira — Tecnologia, Pesquisa e Impacto Real",
+    "type": "personal_brand_institutional_ecosystem",
+    "language": "pt-BR",
+    "domain": "guilhermeferreira.dev",
+    "description": "Website pessoal e institucional que apresenta Guilherme Ferreira como construtor de tecnologia, pesquisador, autor e idealizador de iniciativas de impacto humano.",
+    "primary_objectives": [
+      "Apresentar uma visão pessoal que transcende o portfólio tradicional de software.",
+      "Organizar projetos técnicos, pesquisa, artigos e iniciativas sociais em um único ecossistema.",
+      "Comunicar tecnologia, conhecimento e ação prática como instrumentos de transformação humana.",
+      "Preparar a arquitetura visual e informacional para crescimento futuro com novas áreas e conteúdos.",
+      "Criar uma identidade premium, contemplativa, humana e tecnicamente sofisticada."
+    ],
+    "audiences": [
+      "Clientes de tecnologia e software.",
+      "Parceiros técnicos e institucionais.",
+      "Leitores de artigos e manifestos.",
+      "Pesquisadores e profissionais de inteligência artificial.",
+      "Empreendedores e investidores.",
+      "Organizações sociais e possíveis parceiros do futuro instituto.",
+      "Pessoas interessadas em tecnologia, ética, sociedade e futuro."
+    ]
+  },
+  "brand": {
+    "name": "Guilherme Ferreira",
+    "positioning": "Tecnologia, Pesquisa e Impacto Real",
+    "tagline": "Tecnologia com propósito",
+    "supporting_domains": [
+      "Arquitetura",
+      "IA",
+      "Infraestrutura",
+      "Projetos Humanos"
+    ],
+    "brand_personality": [
+      "visionária",
+      "contemplativa",
+      "sofisticada",
+      "humana",
+      "tecnológica",
+      "atemporal",
+      "ética",
+      "institucional",
+      "mística de forma sutil",
+      "séria"
+    ],
+    "tone_of_voice": {
+      "primary": "reflexivo e direto",
+      "secondary": "técnico, humano e aspiracional",
+      "avoid": [
+        "linguagem excessivamente promocional",
+        "promessas impossíveis",
+        "tom messiânico",
+        "linguagem de startup genérica",
+        "jargão sem contexto",
+        "excesso de misticismo literal"
+      ]
+    },
+    "visual_metaphors": [
+      "geometria sagrada abstrata",
+      "horizonte e amanhecer",
+      "conhecimento como luz",
+      "rede neural",
+      "livro e escrita",
+      "mãos sustentando o planeta",
+      "arquitetura e infraestrutura",
+      "círculos, eixos e simetria"
+    ]
+  },
+  "source_reference": {
+    "asset_path": "light/ChatGPT Image 16 de jul. de 2026, 02_11_25 (9).png",
+    "reference_type": "generated_visual_mockup_light",
+    "usage": "Referência visual light da página Manifesto.",
+    "notes": [
+      "Manifesto light: hero, pull-quote, TOC+side quote, 6 princípios, 5 values, CTA, footer expandido."
+    ]
+  },
+  "design_system": {
+    "theme": "light_mystic_editorial",
+    "pair_theme": "dark_mystic_editorial",
+    "color_palette": {
+      "background": {
+        "page": "#F6F1E8",
+        "page_warm": "#F3EDE3",
+        "surface_primary": "#FFFCFA",
+        "surface_secondary": "#FAF6F0",
+        "surface_elevated": "#FFFFFF",
+        "surface_hover": "#F3EBE0",
+        "surface_muted": "#EFE8DC",
+        "browser_frame": "#F0EBE3",
+        "mobile_frame": "#EDE7DD",
+        "hero_wash": "linear-gradient(180deg, rgba(246,241,232,0.2) 0%, #F6F1E8 100%)"
+      },
+      "text": {
+        "primary": "#1C1915",
+        "secondary": "#5C564E",
+        "muted": "#8A8378",
+        "disabled": "#B0A89C",
+        "inverse": "#FFFCFA",
+        "on_accent": "#1C1915"
+      },
+      "accent": {
+        "primary": "#A67C42",
+        "secondary": "#8D6D43",
+        "soft": "#C4A46A",
+        "highlight": "#B8924F",
+        "glow": "rgba(166,124,66,0.16)"
+      },
+      "border": {
+        "default": "rgba(166,124,66,0.28)",
+        "subtle": "rgba(28,25,21,0.08)",
+        "strong": "rgba(166,124,66,0.48)",
+        "browser": "rgba(28,25,21,0.08)"
+      },
+      "state": {
+        "focus": "#B8924F",
+        "hover": "#A67C42",
+        "active": "#8D6D43",
+        "success": "#6F8F62",
+        "warning": "#C19A5D",
+        "error": "#B66A62"
+      },
+      "overlays": {
+        "hero_gradient": "linear-gradient(180deg, rgba(246,241,232,0.15) 0%, rgba(246,241,232,0.55) 60%, #F6F1E8 100%)",
+        "card_gradient": "linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,252,250,0.95) 100%)",
+        "image_overlay": "linear-gradient(180deg, rgba(246,241,232,0.02) 0%, rgba(28,25,21,0.08) 100%)",
+        "radial_light": "radial-gradient(circle, rgba(212,180,120,0.22) 0%, rgba(246,241,232,0) 65%)"
+      },
+      "shadows": {
+        "card": "0 10px 28px rgba(80,60,30,0.08)",
+        "card_hover": "0 14px 36px rgba(80,60,30,0.12)",
+        "browser": "0 24px 64px rgba(60,45,25,0.12)",
+        "glow": "0 0 28px rgba(166,124,66,0.14)"
+      }
+    },
+    "typography": {
+      "font_families": {
+        "display": {
+          "recommended": [
+            "Cormorant Garamond",
+            "Bodoni Moda",
+            "Instrument Serif"
+          ],
+          "fallback": "Georgia, serif",
+          "usage": "Nome, títulos editoriais e títulos dos cards principais."
+        },
+        "body": {
+          "recommended": [
+            "Manrope",
+            "Inter",
+            "DM Sans"
+          ],
+          "fallback": "Arial, sans-serif",
+          "usage": "Textos, navegação, botões e descrições."
+        },
+        "micro": {
+          "recommended": [
+            "Manrope",
+            "IBM Plex Sans"
+          ],
+          "fallback": "Arial, sans-serif",
+          "usage": "Metadados, categorias e labels."
+        }
+      },
+      "desktop_scale": {
+        "hero_title": {
+          "font_family": "display",
+          "font_size": "76px",
+          "line_height": 0.98,
+          "font_weight": 500,
+          "letter_spacing": "-0.025em"
+        },
+        "hero_subtitle": {
+          "font_family": "display",
+          "font_size": "26px",
+          "line_height": 1.2,
+          "font_weight": 500,
+          "letter_spacing": "0.01em"
+        },
+        "hero_domains": {
+          "font_family": "body",
+          "font_size": "16px",
+          "line_height": 1.4,
+          "font_weight": 400,
+          "letter_spacing": "0.04em"
+        },
+        "hero_body": {
+          "font_family": "body",
+          "font_size": "17px",
+          "line_height": 1.65,
+          "font_weight": 400
+        },
+        "section_eyebrow": {
+          "font_family": "body",
+          "font_size": "12px",
+          "line_height": 1.2,
+          "font_weight": 500,
+          "letter_spacing": "0.28em",
+          "text_transform": "uppercase"
+        },
+        "section_title": {
+          "font_family": "display",
+          "font_size": "44px",
+          "line_height": 1.05,
+          "font_weight": 500
+        },
+        "feature_card_title": {
+          "font_family": "display",
+          "font_size": "24px",
+          "line_height": 1.1,
+          "font_weight": 500
+        },
+        "content_card_title": {
+          "font_family": "display",
+          "font_size": "28px",
+          "line_height": 1.05,
+          "font_weight": 500
+        },
+        "body": {
+          "font_family": "body",
+          "font_size": "15px",
+          "line_height": 1.6,
+          "font_weight": 400
+        },
+        "button": {
+          "font_family": "body",
+          "font_size": "13px",
+          "line_height": 1,
+          "font_weight": 600,
+          "letter_spacing": "0.08em",
+          "text_transform": "uppercase"
+        },
+        "navigation": {
+          "font_family": "body",
+          "font_size": "14px",
+          "line_height": 1,
+          "font_weight": 400
+        }
+      },
+      "mobile_scale": {
+        "hero_title": {
+          "font_family": "display",
+          "font_size": "39px",
+          "line_height": 0.98,
+          "font_weight": 500,
+          "letter_spacing": "-0.02em"
+        },
+        "hero_subtitle": {
+          "font_family": "display",
+          "font_size": "18px",
+          "line_height": 1.2,
+          "font_weight": 500
+        },
+        "hero_domains": {
+          "font_family": "body",
+          "font_size": "11px",
+          "line_height": 1.5,
+          "font_weight": 400
+        },
+        "hero_body": {
+          "font_family": "body",
+          "font_size": "13px",
+          "line_height": 1.55,
+          "font_weight": 400
+        },
+        "section_title": {
+          "font_family": "display",
+          "font_size": "30px",
+          "line_height": 1.05,
+          "font_weight": 500
+        },
+        "feature_card_title": {
+          "font_family": "display",
+          "font_size": "18px",
+          "line_height": 1.1,
+          "font_weight": 500
+        },
+        "content_card_title": {
+          "font_family": "display",
+          "font_size": "20px",
+          "line_height": 1.1,
+          "font_weight": 500
+        },
+        "body": {
+          "font_family": "body",
+          "font_size": "12px",
+          "line_height": 1.5,
+          "font_weight": 400
+        },
+        "button": {
+          "font_family": "body",
+          "font_size": "11px",
+          "line_height": 1,
+          "font_weight": 600,
+          "letter_spacing": "0.06em",
+          "text_transform": "uppercase"
+        }
+      }
+    },
+    "spacing": {
+      "base_unit": 4,
+      "scale": {
+        "0": "0px",
+        "1": "4px",
+        "2": "8px",
+        "3": "12px",
+        "4": "16px",
+        "5": "20px",
+        "6": "24px",
+        "8": "32px",
+        "10": "40px",
+        "12": "48px",
+        "16": "64px",
+        "20": "80px",
+        "24": "96px",
+        "32": "128px"
+      },
+      "desktop_section_gap": "96px",
+      "mobile_section_gap": "64px"
+    },
+    "radii": {
+      "none": "0px",
+      "small": "4px",
+      "medium": "8px",
+      "large": "14px",
+      "pill": "999px",
+      "browser": "18px",
+      "mobile_device": "44px"
+    },
+    "borders": {
+      "thin": "1px",
+      "decorative": "1px",
+      "device": "2px"
+    },
+    "motion": {
+      "duration_fast": "160ms",
+      "duration_default": "280ms",
+      "duration_slow": "650ms",
+      "easing_standard": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "easing_soft": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "reduced_motion_behavior": "Desabilitar parallax, rotações e deslocamentos. Manter apenas fades instantâneos ou transições inferiores a 100ms."
+    },
+    "asset_treatment_light": [
+      "Imagens hero e cards em versão light: alta luminosidade, névoa clara, highlights âmbar suaves.",
+      "Geometrias SVG em stroke dourado sobre fundo claro (não inverter para preto puro).",
+      "Ornamentos com opacidade 0.45–0.7 para não pesar no fundo bege.",
+      "Fotos mantêm tratamento editorial; evitar saturação alta."
+    ]
+  },
+  "responsive": {
+    "breakpoints": {
+      "mobile_small": {
+        "min": 0,
+        "max": 374
+      },
+      "mobile": {
+        "min": 375,
+        "max": 767
+      },
+      "tablet": {
+        "min": 768,
+        "max": 1023
+      },
+      "desktop": {
+        "min": 1024,
+        "max": 1439
+      },
+      "desktop_large": {
+        "min": 1440,
+        "max": 1919
+      },
+      "desktop_xl": {
+        "min": 1920
+      }
+    },
+    "content_widths": {
+      "desktop": "1240px",
+      "desktop_large": "1380px",
+      "tablet": "calc(100% - 64px)",
+      "mobile": "calc(100% - 32px)"
+    },
+    "grid": {
+      "desktop": {
+        "columns": 12,
+        "gutter": "24px",
+        "outer_margin": "48px"
+      },
+      "tablet": {
+        "columns": 8,
+        "gutter": "20px",
+        "outer_margin": "32px"
+      },
+      "mobile": {
+        "columns": 4,
+        "gutter": "16px",
+        "outer_margin": "16px"
+      }
+    }
+  },
+  "theme_deltas_vs_dark": {
+    "background": "Bege/creme quente (#F6F1E8) no lugar de quase-preto.",
+    "surfaces": "Branco/off-white com bordas douradas suaves e sombra difusa quente.",
+    "text": "Primário escuro #1C1915; secundário cinza-quente #5C564E.",
+    "accent": "Ouro #A67C42 mantém identidade; glow mais transparente.",
+    "cards": "Fundo claro, borda gold 28% opacity, hover com sombra quente.",
+    "browser_chrome": "Frame claro; traffic lights sobre barra clara.",
+    "mobile_device": "Telefone claro/prata; UI interna cream.",
+    "images": "Variantes light dos mesmos motivos (céu claro, névoa, dourado suave)."
+  },
+  "layout_summary": {
+    "desktop": {
+      "pull_quote": "A tecnologia é neutra. O propósito não...",
+      "principles": 6,
+      "values": [
+        "Verdade",
+        "Excelência",
+        "Integridade",
+        "Disciplina",
+        "Humildade"
+      ],
+      "cta": [
+        "Explorar artigos",
+        "Conhecer projetos",
+        "Ver instituto"
+      ],
+      "footer": [
+        "brand",
+        "Privacidade",
+        "Termos",
+        "Imprensa",
+        "social"
+      ]
+    },
+    "mobile": {
+      "accordion_principles": true,
+      "values_grid": true,
+      "author_card": true
+    }
+  },
+  "navigation": {
+    "active": "Manifesto",
+    "active_indicator": {
+      "type": "bottom_line",
+      "color": "#A67C42",
+      "height": "1px"
+    }
+  },
+  "components_theme": {
+    "button_gold_outline": {
+      "background": "rgba(166,124,66,0.06)",
+      "border": "1px solid rgba(166,124,66,0.55)",
+      "color": "#1C1915",
+      "hover": {
+        "background": "rgba(166,124,66,0.12)",
+        "border_color": "#B8924F",
+        "box_shadow": "0 0 20px rgba(166,124,66,0.14)"
+      }
+    },
+    "button_dark_outline_as_light": {
+      "background": "rgba(255,255,255,0.5)",
+      "border": "1px solid rgba(28,25,21,0.12)",
+      "color": "#1C1915",
+      "hover": {
+        "border_color": "rgba(166,124,66,0.48)",
+        "color": "#A67C42"
+      }
+    },
+    "card": {
+      "background": "#FFFCFA",
+      "border": "1px solid rgba(166,124,66,0.28)",
+      "box_shadow": "0 10px 28px rgba(80,60,30,0.06)"
+    },
+    "input": {
+      "background": "#FFFFFF",
+      "border": "1px solid rgba(166,124,66,0.28)",
+      "color": "#1C1915",
+      "placeholder": "#8A8378",
+      "focus_ring": "0 0 0 3px rgba(166,124,66,0.14)"
+    },
+    "chip": {
+      "border": "1px solid rgba(166,124,66,0.28)",
+      "color": "#5C564E",
+      "active_background": "rgba(166,124,66,0.10)",
+      "active_color": "#1C1915"
+    }
+  },
+  "assets": {
+    "required_theme_variants": [
+      {
+        "dark_asset": "hero-horizon.webp",
+        "light_asset": "hero-horizon-light.webp",
+        "description": "Horizonte claro com névoa e sol dourado suave."
+      },
+      {
+        "dark_asset": "noise-stars.png",
+        "light_asset": "noise-grain-light.png",
+        "description": "Grain sutil claro em vez de estrelas escuras (opcional, baixa opacidade)."
+      }
+    ],
+    "shared_svgs_ok_on_light": [
+      "brand-symbol.svg (stroke gold)",
+      "brand-symbol-orbit.svg",
+      "ornament-corner-*.svg",
+      "divider-ornament.svg",
+      "ícones de traço fino dourado"
+    ],
+    "extra": []
+  },
+  "seo": {
+    "default_title": "Manifesto — Guilherme Ferreira",
+    "description": "Construímos tecnologia, conhecimento e instituições para impacto real e duradouro.",
+    "canonical": "https://guilhermeferreira.dev/manifesto",
+    "open_graph": {
+      "type": "website",
+      "locale": "pt_BR",
+      "image": "/og/manifesto-light.jpg"
+    }
+  },
+  "accessibility": {
+    "contrast": "Validar texto #1C1915 e #5C564E sobre #F6F1E8 / #FFFCFA (WCAG AA).",
+    "focus": "Anel dourado visível sobre fundo claro.",
+    "theme_toggle": "Disponível; animação circular reveal do motion/system.json."
+  },
+  "acceptance_criteria": {
+    "visual": [
+      "Fundo cream/bege; sem blocos pretos grandes.",
+      "Tipografia display escura; acentos e subtítulos em ouro.",
+      "Cards brancos com borda gold sutil e sombra quente.",
+      "Mesma hierarquia e layout do par dark."
+    ],
+    "parity": [
+      "Estrutura de seções idêntica à spec dark correspondente.",
+      "Desktop + mobile presentes no mockup."
+    ]
+  }
+}

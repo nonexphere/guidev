@@ -1,0 +1,139 @@
+{
+  "spec_version": "1.0.0",
+  "document_type": "page_motion_spec",
+  "id": "motion-artigo",
+  "page": "artigo",
+  "route": "/artigos/[slug]",
+  "title": "Artigo — Experiência de Leitura",
+  "subtitle": "Motion Design · Leitura de Artigo",
+  "description": "Uma jornada de leitura fluida, imersiva e envolvente.",
+  "inherits_global": "motion/system.json",
+  "source_reference": {
+    "asset_path": "motion/ChatGPT Image 16 de jul. de 2026, 00_20_03 (4).png",
+    "reference_type": "motion_design_board"
+  },
+  "reading_journey": {
+    "steps": [
+      {
+        "n": 1,
+        "label": "Entrada"
+      },
+      {
+        "n": 2,
+        "label": "Leitura"
+      },
+      {
+        "n": 3,
+        "label": "Imersão"
+      },
+      {
+        "n": 4,
+        "label": "Reflexão"
+      },
+      {
+        "n": 5,
+        "label": "Continuidade"
+      }
+    ],
+    "footer_line": "Cada detalhe em movimento para uma leitura que inspira."
+  },
+  "behaviors": [
+    {
+      "id": "reading_progress",
+      "number": 1,
+      "label": "Reading progress",
+      "description": "Barra de progresso fina no topo que acompanha a leitura de forma sutil.",
+      "placement": "fixed top under header or as header bottom edge",
+      "height": "2px",
+      "color": "#B18A52",
+      "background_track": "transparent or rgba(177,138,82,0.12)",
+      "value": "scrollY / (documentHeight - viewportHeight)",
+      "update": "requestAnimationFrame or scroll listener passive",
+      "transition": "width 80ms linear (near realtime)",
+      "z_index": 50,
+      "reduced_motion": "still show progress; no decorative pulse"
+    },
+    {
+      "id": "active_toc",
+      "number": 2,
+      "label": "Active TOC",
+      "description": "O índice lateral destaca a seção ativa conforme o scroll avança.",
+      "technique": "IntersectionObserver rootMargin -20% 0px -55% 0px",
+      "active_style": {
+        "color": "#E8E1D5",
+        "marker": "gold diamond or left bar",
+        "transition": "200ms"
+      },
+      "mobile": "accordion TOC header stays; optional mini progress on open list"
+    },
+    {
+      "id": "parallax_zoom",
+      "number": 3,
+      "label": "Parallax + Zoom",
+      "description": "A imagem principal recebe um parallax muito sutil e leve zoom ao iniciar a rolagem.",
+      "cover_image": {
+        "parallax_y": "max 16px",
+        "scale_from": 1.0,
+        "scale_to": 1.04,
+        "scroll_range": "0–40% of cover height in view"
+      },
+      "easing": "linear mapped to scroll",
+      "reduced_motion": "static image"
+    },
+    {
+      "id": "mask_reveal",
+      "number": 4,
+      "label": "Mask reveal",
+      "description": "Títulos de seção entram com um reveal elegante por máscara, elevando a leitura.",
+      "technique": "clip-path inset or overflow hidden + translateY",
+      "from": {
+        "y": "100%",
+        "opacity": 0.0
+      },
+      "to": {
+        "y": "0%",
+        "opacity": 1
+      },
+      "duration": "700ms",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "trigger": "section heading enters viewport",
+      "once": true
+    },
+    {
+      "id": "quote_draw",
+      "number": 5,
+      "label": "Quote draw",
+      "description": "A caixa de citação é desenhada em traços dourados, reforçando o ritmo da narrativa.",
+      "technique": "SVG border stroke draw or sequential border sides",
+      "duration": "900–1100ms",
+      "easing": "ease-out-cubic",
+      "text_fade_delay": "300ms",
+      "trigger": "quote in viewport"
+    },
+    {
+      "id": "related_stagger",
+      "number": 6,
+      "label": "Related stagger",
+      "description": "Artigos relacionados aparecem com stagger suave, guiando o olhar para o próximo conteúdo.",
+      "delay_step": "90ms",
+      "from": {
+        "opacity": 0,
+        "y": "16px"
+      },
+      "to": {
+        "opacity": 1,
+        "y": "0px"
+      },
+      "duration": "550ms",
+      "trigger": "related section in view"
+    }
+  ],
+  "acceptance_criteria": [
+    "Barra de progresso acompanha scroll em tempo real.",
+    "TOC ativa seção correta.",
+    "Capa tem parallax+zoom sutil desligável.",
+    "Headings usam mask reveal uma vez.",
+    "Pull-quote desenha borda dourada.",
+    "Related cards staggered."
+  ]
+}

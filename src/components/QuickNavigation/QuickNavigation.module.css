@@ -7,7 +7,7 @@
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   border: 1px solid var(--border-default);
-  background: rgba(255, 255, 255, 0.012);
+  background: var(--surface-glass);
   border-radius: var(--radius-md);
   overflow: hidden;
 }

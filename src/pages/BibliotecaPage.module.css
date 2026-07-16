@@ -15,9 +15,9 @@
   pointer-events: none;
   background:
     radial-gradient(circle at 50% 20%, rgba(177, 138, 82, 0.12), transparent 55%),
-    url("/assets/textures/noise-stars.png") center top / cover no-repeat;
-  opacity: 0.35;
-  mix-blend-mode: screen;
+    var(--texture-noise) center top / cover no-repeat;
+  opacity: var(--texture-noise-opacity);
+  mix-blend-mode: var(--mix-blend-texture);
 }
 
 .corner {
@@ -123,7 +123,7 @@
   padding: 0 14px 0 40px;
   border: 1px solid var(--border-default);
   border-radius: 5px;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface-input);
   color: var(--text-primary);
   font-family: var(--font-body);
   font-size: 14px;
@@ -138,7 +138,7 @@
   padding: 0 14px;
   border: 1px solid var(--border-default);
   border-radius: 5px;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface-input);
   color: var(--text-secondary);
   font-size: 13px;
   min-width: 150px;
@@ -198,7 +198,7 @@
   border: 1px solid rgba(177, 138, 82, 0.28);
   border-radius: 6px;
   padding: 20px;
-  background: rgba(255, 255, 255, 0.012);
+  background: var(--surface-glass);
 }
 
 .panelTitle {
@@ -383,7 +383,7 @@
 .featuredImage {
   min-height: 260px;
   overflow: hidden;
-  background: #0a0a09;
+  background: var(--bg-surface-secondary);
 }
 
 .featuredImage img {
@@ -473,7 +473,7 @@
   padding: 22px;
   border: 1px solid rgba(177, 138, 82, 0.32);
   border-radius: 6px;
-  background: #0d0d0c;
+  background: var(--bg-card);
   text-decoration: none;
   display: flex;
   flex-direction: column;

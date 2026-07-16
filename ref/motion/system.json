@@ -1,0 +1,540 @@
+{
+  "spec_version": "1.0.0",
+  "document_type": "motion_system",
+  "id": "motion-system-global",
+  "title": "Sistema Global de Motion",
+  "tagline": "Movimento que conecta. Experiência que transforma.",
+  "language": "pt-BR",
+  "theme_context": "cross_theme",
+  "source_reference": {
+    "asset_path": "motion/ChatGPT Image 16 de jul. de 2026, 00_20_04 (6).png",
+    "reference_type": "motion_design_board",
+    "usage": "Fonte canônica do sistema global de motion (tokens, princípios, transições de página, theme toggle, microinterações compartilhadas).",
+    "related_boards": [
+      "motion/ChatGPT Image 16 de jul. de 2026, 00_20_03 (1).png",
+      "motion/ChatGPT Image 16 de jul. de 2026, 00_20_03 (2).png",
+      "motion/ChatGPT Image 16 de jul. de 2026, 00_20_03 (3).png",
+      "motion/ChatGPT Image 16 de jul. de 2026, 00_20_03 (4).png",
+      "motion/ChatGPT Image 16 de jul. de 2026, 00_20_03 (5).png"
+    ]
+  },
+  "philosophy": {
+    "headline": "Um sistema de movimento coeso, elegante e significativo que guia, conecta e dá vida à experiência em todas as telas.",
+    "pillars": [
+      {
+        "id": "coerente",
+        "label": "Coerente",
+        "description": "Um único idioma visual de movimento em todas as telas e temas."
+      },
+      {
+        "id": "significativo",
+        "label": "Significativo",
+        "description": "Movimento com propósito — nunca decoração vazia."
+      },
+      {
+        "id": "humano",
+        "label": "Humano",
+        "description": "Natural, fluido e responsivo ao toque, hover e scroll."
+      },
+      {
+        "id": "global",
+        "label": "Global",
+        "description": "Consistente em desktop e mobile, dark e light."
+      }
+    ],
+    "principles": [
+      {
+        "id": "proposito",
+        "label": "Propósito",
+        "description": "Todo movimento tem intenção clara (orientação, feedback, hierarquia ou transição de contexto)."
+      },
+      {
+        "id": "clareza",
+        "label": "Clareza",
+        "description": "Reduz ruído e guia o foco; nunca compete com o conteúdo."
+      },
+      {
+        "id": "ritmo",
+        "label": "Ritmo",
+        "description": "Transições com fluxo e pausa; sequências legíveis, não simultâneas demais."
+      },
+      {
+        "id": "harmonia",
+        "label": "Harmonia",
+        "description": "Coerência visual e emocional com a identidade contemplativa e premium."
+      }
+    ],
+    "closing_line": "Movimento que comunica. Consistência que gera confiança. Experiência que deixa legado."
+  },
+  "tokens": {
+    "duration": {
+      "instant": "80ms",
+      "fast": "160ms",
+      "base": "280ms",
+      "default_range": {
+        "min": "300ms",
+        "max": "600ms",
+        "note": "Faixa recomendada no board global para interações padrão"
+      },
+      "moderate": "450ms",
+      "slow": "650ms",
+      "reveal": "800ms",
+      "entrance_stagger_step": "80ms",
+      "entrance_stagger_step_hero": "250ms",
+      "page_transition": "400ms",
+      "theme_reveal": "900ms",
+      "pulse_cycle": "4000ms",
+      "rotation_cycle": "25000ms",
+      "filter_spring": "520ms",
+      "accordion": "360ms",
+      "layout_reorder": "480ms"
+    },
+    "easing": {
+      "standard": {
+        "css": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "label": "ease-out soft (board home / stagger)",
+        "usage": "Entradas, reveals, elevações"
+      },
+      "soft": {
+        "css": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "label": "ease-out soft alt",
+        "usage": "Fades longos, theme reveal"
+      },
+      "ease_out_cubic": {
+        "css": "cubic-bezier(0.33, 1, 0.68, 1)",
+        "label": "ease-out-cubic (board manifesto)",
+        "usage": "Sequential entrance, line draw, accordion"
+      },
+      "spring_soft": {
+        "type": "spring",
+        "stiffness": 280,
+        "damping": 28,
+        "mass": 0.9,
+        "label": "spring baixa rigidez",
+        "usage": "Nav underline, filter spring, icon bounce sutil"
+      },
+      "linear": {
+        "css": "linear",
+        "usage": "Rotações contínuas em loop, progress bar fill"
+      },
+      "emphasized_decelerate": {
+        "css": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+        "usage": "Page transition exit/enter scale"
+      }
+    },
+    "distance": {
+      "hover_lift_y": "-4px",
+      "hover_lift_y_card": "-5px",
+      "hover_lift_y_button": "-2px",
+      "stagger_y_offset": "12px",
+      "stagger_y_offset_hero": "18px",
+      "scroll_reveal_y": "24px",
+      "accordion_content_y": "8px",
+      "link_arrow_x": "4px",
+      "parallax_max_y": "20px",
+      "parallax_layer_sky": "8px",
+      "parallax_layer_far": "14px",
+      "parallax_layer_mid": "22px",
+      "micro_rotate_deg": "1.5deg",
+      "image_hover_scale": 1.035,
+      "page_exit_scale": 0.98,
+      "page_enter_scale": 1.02,
+      "theme_reveal_origin": "toggle_button"
+    },
+    "opacity": {
+      "hidden": 0,
+      "dimmed": 0.4,
+      "muted_active": 0.72,
+      "visible": 1,
+      "glow_soft": 0.22,
+      "glow_hover": 0.4,
+      "overlay_blur_exit": 0.85
+    },
+    "blur": {
+      "scroll_reveal_start": "8px",
+      "scroll_reveal_end": "0px",
+      "page_transition": "6px",
+      "theme_edge": "2px"
+    },
+    "glow": {
+      "color_dark": "rgba(177,138,82,0.22)",
+      "color_dark_strong": "rgba(177,138,82,0.40)",
+      "color_light": "rgba(177,138,82,0.18)",
+      "color_light_strong": "rgba(177,138,82,0.32)",
+      "button_hover_shadow": "0 0 24px rgba(177,138,82,0.18)",
+      "card_hover_shadow": "0 12px 36px rgba(0,0,0,0.26)",
+      "card_hover_shadow_light": "0 12px 32px rgba(120,90,40,0.12)",
+      "active_icon_glow": "0 0 16px rgba(177,138,82,0.35)",
+      "focus_ring": "0 0 0 3px rgba(177,138,82,0.18)"
+    },
+    "z_index": {
+      "page_transition_overlay": 90,
+      "theme_reveal": 95,
+      "reading_progress": 50,
+      "sticky_header": 40,
+      "sticky_toc": 20
+    }
+  },
+  "language_of_motion": {
+    "primitives": [
+      {
+        "id": "ease_out_suave",
+        "label": "Ease out suave",
+        "description": "Desaceleração natural ao chegar no estado final."
+      },
+      {
+        "id": "spring_elastico",
+        "label": "Spring elástico",
+        "description": "Sub-ressalto controlado para underlines, filtros e toggles."
+      },
+      {
+        "id": "circular_reveal_organico",
+        "label": "Circular reveal orgânico",
+        "description": "Tema e contextos expandidos a partir de um ponto (toggle)."
+      },
+      {
+        "id": "parallax_sutil",
+        "label": "Parallax sutil",
+        "description": "Camadas com deslocamentos pequenos; profundidade sem tontura."
+      },
+      {
+        "id": "fade_and_scale_contextual",
+        "label": "Fade & scale contextual",
+        "description": "Transições de página com opacidade + escala leve + blur opcional."
+      }
+    ]
+  },
+  "global_behaviors": {
+    "theme_reveal": {
+      "id": "theme-reveal",
+      "number": 1,
+      "label": "Theme reveal",
+      "description": "Transição circular que expande o novo tema de forma orgânica e harmoniosa a partir do botão de toggle.",
+      "trigger": "click_on_theme_toggle",
+      "technique": "clip-path circle() expand OR View Transition API with circular mask",
+      "origin": "center of theme toggle control",
+      "duration": "900ms",
+      "easing": "soft",
+      "sequence": [
+        {
+          "t": "0ms",
+          "action": "capture_old_theme_snapshot"
+        },
+        {
+          "t": "0ms",
+          "action": "apply_new_theme_under_mask"
+        },
+        {
+          "t": "0–900ms",
+          "action": "expand_circle_from_toggle_to_full_viewport"
+        },
+        {
+          "t": "900ms",
+          "action": "commit_theme_persist_localStorage"
+        }
+      ],
+      "states_visual": [
+        "dark_full",
+        "eclipse_mid",
+        "light_full"
+      ],
+      "persist": "localStorage key: theme = dark|light|system",
+      "respect_system_pref": true,
+      "reduced_motion": "crossfade 120ms sem circular expand"
+    },
+    "toggle_rotate": {
+      "id": "toggle-rotate",
+      "number": 2,
+      "label": "Toggle rotate",
+      "description": "Ícone do tema gira suavemente ao alternar, reforçando a transição.",
+      "icon_states": [
+        "moon",
+        "sun",
+        "moon_to_sun",
+        "sun_to_moon"
+      ],
+      "rotation": "180deg",
+      "duration": "400ms",
+      "easing": "ease_out_cubic",
+      "optional_morph": "SVG path morph moon ↔ sun",
+      "reduced_motion": "swap icon instantâneo com fade 100ms"
+    },
+    "page_transition": {
+      "id": "page-transition",
+      "number": 3,
+      "label": "Page transition",
+      "description": "Transições suaves entre páginas com desfoque contextual, escala e opacidade.",
+      "route_examples": [
+        "Home",
+        "Artigos",
+        "Biblioteca",
+        "Projeto"
+      ],
+      "exit": {
+        "opacity": {
+          "from": 1,
+          "to": 0
+        },
+        "scale": {
+          "from": 1,
+          "to": 0.98
+        },
+        "filter_blur": {
+          "from": "0px",
+          "to": "6px"
+        },
+        "duration": "280ms",
+        "easing": "emphasized_decelerate"
+      },
+      "enter": {
+        "opacity": {
+          "from": 0,
+          "to": 1
+        },
+        "scale": {
+          "from": 1.02,
+          "to": 1
+        },
+        "filter_blur": {
+          "from": "6px",
+          "to": "0px"
+        },
+        "y": {
+          "from": "8px",
+          "to": "0px"
+        },
+        "duration": "400ms",
+        "easing": "standard",
+        "delay_after_exit": "0ms"
+      },
+      "scroll_behavior": "scroll_to_top_instant_before_enter",
+      "implementation": [
+        "Next.js template transitions",
+        "View Transitions API",
+        "Framer Motion AnimatePresence"
+      ],
+      "reduced_motion": "opacity only 100ms"
+    },
+    "nav_spring": {
+      "id": "nav-spring",
+      "number": 4,
+      "label": "Nav spring",
+      "description": "Underline fluido com movimento elástico que acompanha a navegação.",
+      "element": "header nav active indicator",
+      "indicator": {
+        "type": "bottom_line",
+        "height": "1px",
+        "color": "#B18A52",
+        "layout_id": "nav-underline"
+      },
+      "motion": {
+        "type": "shared_layout_spring",
+        "stiffness": 280,
+        "damping": 28,
+        "duration_visual": "350–520ms"
+      },
+      "on_route_change": "slide_underline_to_active_item",
+      "on_hover_optional": "preview_underline_at_50_percent_opacity",
+      "reduced_motion": "snap underline without spring"
+    },
+    "shared_microinteractions": {
+      "id": "shared-microinteractions",
+      "number": 5,
+      "label": "Shared microinteractions",
+      "description": "Microinterações consistentes que comunicam, orientam e encantam.",
+      "catalog": [
+        {
+          "id": "button_hover",
+          "label": "Hover",
+          "targets": [
+            "primary CTA",
+            "secondary CTA"
+          ],
+          "properties": {
+            "translateY": "-2px",
+            "border_color": "highlight",
+            "box_shadow": "button_hover_shadow",
+            "background_opacity_delta": "+0.07"
+          },
+          "duration": "200ms",
+          "easing": "standard"
+        },
+        {
+          "id": "button_press",
+          "label": "Press",
+          "properties": {
+            "scale": 0.98,
+            "translateY": "0px"
+          },
+          "duration": "100ms"
+        },
+        {
+          "id": "card_hover",
+          "label": "Hover card",
+          "properties": {
+            "translateY": "-5px",
+            "border_intensity": "increase",
+            "image_scale": 1.035,
+            "box_shadow": "card_hover_shadow"
+          },
+          "duration": "280ms"
+        },
+        {
+          "id": "link_hover",
+          "label": "Link hover",
+          "properties": {
+            "color": "#D0AA70",
+            "arrow_translateX": "4px"
+          },
+          "duration": "200ms"
+        },
+        {
+          "id": "icon_hover",
+          "label": "Icon hover",
+          "properties": {
+            "color": "#D0AA70",
+            "scale": 1.06,
+            "optional_glow": "active_icon_glow"
+          },
+          "duration": "200ms"
+        }
+      ]
+    },
+    "global_consistency": {
+      "id": "consistencia-global",
+      "number": 6,
+      "label": "Consistência global",
+      "description": "Mesmo comportamento e sensações em desktop e mobile.",
+      "parity_matrix": [
+        {
+          "page": "Home",
+          "desktop": true,
+          "mobile": true
+        },
+        {
+          "page": "Artigos",
+          "desktop": true,
+          "mobile": true
+        },
+        {
+          "page": "Projeto",
+          "desktop": true,
+          "mobile": true
+        },
+        {
+          "page": "Biblioteca",
+          "desktop": true,
+          "mobile": true
+        }
+      ],
+      "rules": [
+        "Mesmos tokens de duração e easing em breakpoints.",
+        "Parallax e rotações contínuas desligados ou reduzidos em mobile se necessário por performance.",
+        "Touch: preferir press/active states; hover só onde hover is available (pointer: fine).",
+        "Mesma linguagem de stagger, reveal e page transition."
+      ]
+    }
+  },
+  "quick_specs": {
+    "duration_base": "300–600ms",
+    "easing_default": "ease-out / spring (baixa rigidez)",
+    "primary_transitions": [
+      "circular reveal",
+      "fade",
+      "scale",
+      "blur"
+    ],
+    "interaction_states": [
+      "press",
+      "hover",
+      "focus",
+      "toggle"
+    ],
+    "consistency": "mesma linguagem em todas as plataformas"
+  },
+  "accessibility": {
+    "prefers_reduced_motion": {
+      "disable": [
+        "parallax",
+        "continuous_rotation",
+        "pulse_loops",
+        "page_blur",
+        "theme_circular_expand",
+        "auto_playing_ambient_motion"
+      ],
+      "keep": [
+        "opacity fades ≤100ms",
+        "instant state changes for filters",
+        "focus indicators without animation"
+      ]
+    },
+    "focus": {
+      "visible_always": true,
+      "motion": "optional subtle scale 1.0→1.01 em 120ms; nunca remover outline"
+    },
+    "vestibular_safety": [
+      "Parallax máximo 20–24px.",
+      "Sem zooms agressivos ou rotações 3D rápidas.",
+      "Pulse de luz com ciclo ≥4s e amplitude baixa."
+    ]
+  },
+  "implementation": {
+    "recommended_stack": [
+      "CSS custom properties para tokens",
+      "Framer Motion / Motion One para springs e layout animations",
+      "View Transitions API para page + theme quando suportado",
+      "IntersectionObserver para scroll reveal",
+      "matchMedia('(prefers-reduced-motion: reduce)')"
+    ],
+    "css_variables_example": {
+      "--motion-duration-fast": "160ms",
+      "--motion-duration-base": "280ms",
+      "--motion-duration-slow": "650ms",
+      "--motion-ease-standard": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "--motion-ease-soft": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "--motion-lift": "-4px",
+      "--motion-stagger": "80ms"
+    },
+    "performance": [
+      "Animar apenas transform e opacity quando possível.",
+      "will-change sob demanda e limpar após animação.",
+      "Evitar animar box-shadow pesado em muitos cards simultâneos; preferir border-color + translate.",
+      "Desligar parallax em low-end / save-data."
+    ]
+  },
+  "page_board_index": [
+    {
+      "page": "home",
+      "file": "motion/home.json",
+      "source": "ChatGPT Image 16 de jul. de 2026, 00_20_03 (1).png"
+    },
+    {
+      "page": "manifesto",
+      "file": "motion/manifesto.json",
+      "source": "ChatGPT Image 16 de jul. de 2026, 00_20_03 (2).png"
+    },
+    {
+      "page": "projetos",
+      "file": "motion/projetos.json",
+      "source": "ChatGPT Image 16 de jul. de 2026, 00_20_03 (3).png"
+    },
+    {
+      "page": "artigo",
+      "file": "motion/artigo.json",
+      "source": "ChatGPT Image 16 de jul. de 2026, 00_20_03 (4).png"
+    },
+    {
+      "page": "biblioteca",
+      "file": "motion/biblioteca.json",
+      "source": "ChatGPT Image 16 de jul. de 2026, 00_20_03 (5).png"
+    }
+  ],
+  "acceptance_criteria": [
+    "Theme toggle usa circular reveal (ou fallback fade se reduced-motion).",
+    "Page transitions usam fade + scale (±2%) com duração ~280–400ms.",
+    "Nav underline springa entre itens ativos.",
+    "Hover/press/link/icon microinterações compartilham tokens globais.",
+    "Desktop e mobile exibem a mesma linguagem de movimento nas páginas críticas.",
+    "prefers-reduced-motion desliga loops, parallax e blurs de página."
+  ]
+}

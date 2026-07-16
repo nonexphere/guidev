@@ -118,7 +118,7 @@
 .form {
   border: 1px solid var(--border-default);
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.012);
+  background: var(--surface-glass);
 }
 
 .emailCard,
@@ -237,7 +237,7 @@
 .field select,
 .field textarea {
   width: 100%;
-  background: #0a0a09;
+  background: var(--bg-surface-secondary);
   border: 1px solid var(--border-subtle);
   border-radius: 5px;
   color: var(--text-primary);

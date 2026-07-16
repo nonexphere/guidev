@@ -15,9 +15,9 @@
   pointer-events: none;
   background:
     radial-gradient(circle at 50% 20%, rgba(177, 138, 82, 0.12), transparent 55%),
-    url("/assets/textures/noise-stars.png") center top / cover no-repeat;
-  opacity: 0.35;
-  mix-blend-mode: screen;
+    var(--texture-noise) center top / cover no-repeat;
+  opacity: var(--texture-noise-opacity);
+  mix-blend-mode: var(--mix-blend-texture);
 }
 
 .corner {
@@ -117,7 +117,7 @@
   padding: 0 14px 0 38px;
   border: 1px solid var(--border-default);
   border-radius: 5px;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface-input);
   color: var(--text-primary);
   font-family: var(--font-body);
   font-size: 14px;
@@ -158,7 +158,7 @@
   padding: 0 14px;
   border: 1px solid var(--border-default);
   border-radius: 5px;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface-input);
   color: var(--text-secondary);
   font-size: 13px;
 }
@@ -204,7 +204,11 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent 40%, rgba(8, 8, 7, 0.35) 100%);
+  background: linear-gradient(
+    90deg,
+    transparent 40%,
+    color-mix(in srgb, var(--bg-page) 55%, transparent) 100%
+  );
 }
 
 .featuredBody {
@@ -428,7 +432,7 @@
   padding: 0 28px;
   border-radius: 5px;
   border: 1px solid var(--border-default);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface-input);
   color: var(--text-secondary);
   font-size: 13px;
   letter-spacing: 0.04em;

@@ -1,7 +1,8 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useLocale } from "../../i18n/LocaleContext";
 import { LanguageToggle } from "../LanguageToggle/LanguageToggle";
+import { ThemeToggle } from "../ThemeToggle/ThemeToggle";
 import styles from "./Header.module.css";
 
 export function Header() {
@@ -12,6 +13,8 @@ export function Header() {
   const menuId = useId();
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const navListRef = useRef<HTMLUListElement>(null);
+  const [underline, setUnderline] = useState({ left: 0, width: 0, opacity: 0 });
 
   const navItems = [
     { label: t.nav.home, href: "/" },
@@ -69,6 +72,23 @@ export function Header() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
+  useLayoutEffect(() => {
+    const list = navListRef.current;
+    if (!list) return;
+    const active = list.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!active) {
+      setUnderline((u) => ({ ...u, opacity: 0 }));
+      return;
+    }
+    const listRect = list.getBoundingClientRect();
+    const r = active.getBoundingClientRect();
+    setUnderline({
+      left: r.left - listRect.left + (r.width - 32) / 2,
+      width: 32,
+      opacity: 1,
+    });
+  }, [pathname, t.nav.home, menuOpen]);
+
   return (
     <>
       <header
@@ -89,8 +109,8 @@ export function Header() {
             />
           </Link>
 
-          <nav className={styles.nav} aria-label="Principal">
-            <ul className={styles.navList}>
+          <nav className={`${styles.nav} ${styles.navTrack}`} aria-label="Principal">
+            <ul className={styles.navList} ref={navListRef}>
               {navItems.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -105,9 +125,19 @@ export function Header() {
                 </li>
               ))}
             </ul>
+            <span
+              className="nav-underline"
+              style={{
+                left: underline.left,
+                width: underline.width,
+                opacity: underline.opacity,
+              }}
+              aria-hidden
+            />
           </nav>
 
           <div className={styles.rightSlot}>
+            <ThemeToggle />
             <LanguageToggle />
           </div>
 
@@ -168,6 +198,7 @@ export function Header() {
             ))}
           </ul>
           <div className={styles.mobileLang}>
+            <ThemeToggle />
             <LanguageToggle />
           </div>
         </nav>

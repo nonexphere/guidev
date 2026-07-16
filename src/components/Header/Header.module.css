@@ -16,10 +16,10 @@
 
 .scrolled {
   height: var(--header-height-scrolled);
-  background: rgba(8, 8, 7, 0.78);
+  background: var(--header-scrolled-bg);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom-color: rgba(177, 138, 82, 0.12);
+  border-bottom-color: var(--header-scrolled-border);
 }
 
 .inner {
@@ -81,20 +81,18 @@
 }
 
 .navLink.active::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -6px;
-  transform: translateX(-50%);
-  width: 32px;
-  height: 1px;
-  background: var(--accent-primary);
+  content: none;
+}
+
+.navTrack {
+  position: relative;
 }
 
 .rightSlot {
   display: flex;
   justify-content: flex-end;
   align-items: center;
+  gap: 10px;
   width: 100%;
 }
 
@@ -123,7 +121,7 @@
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(8, 8, 7, 0.98);
+  background: var(--mobile-menu-bg);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   display: flex;
