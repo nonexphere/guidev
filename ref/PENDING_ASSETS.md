@@ -3,11 +3,21 @@
 Inventário canônico do que **ainda precisa ser gerado** para fechar o tema light e a fidelidade visual.  
 Código de tema light + motion já está no app; sem estes arquivos o site usa **fallback dark** (fotos escuras + overlay cream).
 
-**Atualizado:** 2026-07-16 (wave integrate + wiring)  
+**Atualizado:** 2026-07-16 (photo policy reset)  
 **Specs:** `ref/light/*.json`, `ref/light/design-system.json`, `ref/motion/system.json`  
-**Código:** `ThemeImage` + `src/theme/lightAsset.ts`; hero CSS multi-url; social/ornaments/covers pluggados; `og:image` no `index.html`.  
-**Handoff OTI:** `ref/OTI_PRONTUARIO_ASSETS.md`  
-**Checklist disco:** ver scratch `light-asset-check.txt` (última corrida).
+**Código:** tema light (tokens cream) OK; **fotos light de data3/data4 DESLIGADAS** (qualidade inaceitável).  
+**Handoff OTI:** `ref/OTI_PRONTUARIO_ASSETS.md` — **bloqueador real** da fidelidade light.
+
+### Política de fotos (não negociar)
+
+Os `*-light.webp` atuais (crops de sprite ChatGPT) **não são masters**:
+- hero light: luminância ~242 (quase branco), flat, 1011×520 vs dark 1920×1080
+- card AI lab light: **portrait** + fundo preto + debris de sprite vs dark 900×675
+- demais cards: 30–50% da resolução dark
+
+**App em light usa masters dark** (hero + cards + covers) + UI cream.  
+`ThemeImage` **só** troca se `lightSrc` explícito e aprovado — **sem** auto `*-light`.  
+Só reativar paths light **depois** de masters OTI com aceite (§11 do prontuário).
 
 ---
 

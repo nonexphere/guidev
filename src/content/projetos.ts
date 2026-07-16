@@ -12,7 +12,10 @@ export type Project = {
   categories: string[];
   featured: boolean;
   coverImage: string;
-  /** Light cover when present; ThemeImage also auto-derives `-light` from coverImage */
+  /**
+   * Optional light cover — only set when quality-approved (not sprite crops).
+   * ThemeImage is opt-in; omit until OTI masters land.
+   */
   coverImageLight?: string;
   tech: string[];
   links: { label: string; href: string }[];
@@ -28,8 +31,6 @@ export const projects: Project[] = [
     categories: ["IA", "Pesquisa"],
     featured: true,
     coverImage: "/assets/projects/project-featured-ai-lab.webp",
-    // Interim proxy (card AI lab light) until OTI delivers project-featured-ai-lab-light.webp
-    coverImageLight: "/assets/images/card-ai-lab-light.webp",
     tech: ["Python", "TypeScript", "LLMs", "RAG"],
     links: [{ label: "Artigos", href: "/artigos" }],
     pt: {
@@ -69,7 +70,6 @@ Em pesquisa ativa e iterações contínuas.
     categories: ["Arquitetura", "Infraestrutura"],
     featured: false,
     coverImage: "/assets/projects/project-card-servers.webp",
-    coverImageLight: "/assets/projects/project-card-servers-light.webp",
     tech: ["Cloud", "Kubernetes", "Postgres", "Observability"],
     links: [],
     pt: {
@@ -94,8 +94,6 @@ Em pesquisa ativa e iterações contínuas.
     categories: ["Conhecimento", "Produto"],
     featured: false,
     coverImage: "/assets/projects/note-quill-geometry.webp",
-    // Interim proxy until OTI delivers note-quill-geometry-light.webp
-    coverImageLight: "/assets/images/card-notebooks-articles-light.webp",
     tech: ["MDX", "Search", "Editorial"],
     links: [{ label: "Biblioteca", href: "/biblioteca" }],
     pt: {
@@ -119,8 +117,6 @@ Em pesquisa ativa e iterações contínuas.
     categories: ["Impacto", "Instituto"],
     featured: false,
     coverImage: "/assets/initiatives/institute-hero-earth-hands-card.webp",
-    coverImageLight:
-      "/assets/initiatives/institute-hero-earth-hands-card-light.webp",
     tech: ["Educação", "Tecnologia social"],
     links: [{ label: "Iniciativas", href: "/iniciativas" }],
     pt: {

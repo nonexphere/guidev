@@ -4,7 +4,7 @@ import { useLocale } from "../../i18n/LocaleContext";
 import { ThemeImage } from "../ThemeImage/ThemeImage";
 import styles from "./Footer.module.css";
 
-/** Dark defaults; ThemeImage swaps to *-light when present. */
+/** Canonical icons (dark discs work; GitHub only has light file). No auto light swap. */
 const SOCIAL_ICONS: Record<string, string> = {
   whatsapp: "/assets/social/social-whatsapp.png",
   linkedin: "/assets/social/social-linkedin.png",
@@ -12,15 +12,6 @@ const SOCIAL_ICONS: Record<string, string> = {
   instagram: "/assets/social/social-instagram.png",
   x: "/assets/social/social-x.png",
   email: "/assets/social/social-email.png",
-};
-
-const SOCIAL_LIGHT: Record<string, string | undefined> = {
-  whatsapp: "/assets/social/social-whatsapp-light.png",
-  linkedin: "/assets/social/social-linkedin-light.png",
-  github: "/assets/social/social-github-light.png",
-  instagram: "/assets/social/social-instagram-light.png",
-  x: "/assets/social/social-x-light.png",
-  email: "/assets/social/social-email-light.png",
 };
 
 export function Footer() {
@@ -43,7 +34,6 @@ export function Footer() {
           <Link to="/" aria-label={t.nav.home}>
             <ThemeImage
               src="/assets/brand/brand-symbol.png"
-              lightSrc="/assets/brand/brand-symbol-circle-light.png"
               alt=""
               width={32}
               height={32}
@@ -75,7 +65,6 @@ export function Footer() {
               >
                 <ThemeImage
                   src={SOCIAL_ICONS[s.id] || SOCIAL_ICONS.email}
-                  lightSrc={SOCIAL_LIGHT[s.id] || SOCIAL_LIGHT.email}
                   alt=""
                   width={18}
                   height={18}
@@ -90,7 +79,6 @@ export function Footer() {
             >
               <ThemeImage
                 src={SOCIAL_ICONS.x}
-                lightSrc={SOCIAL_LIGHT.x}
                 alt=""
                 width={18}
                 height={18}

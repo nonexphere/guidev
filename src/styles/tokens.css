@@ -389,13 +389,14 @@ html[data-theme="light"] {
   --mix-blend-texture: multiply;
 
   /*
-   * Prefer light hero when generated (LA-001); second URL is dark fallback
-   * if the -light file is absent (CSS image layer failure → lower layer).
+   * PHOTO POLICY (2026-07-16): do NOT use data3/data4 sprite-crop “-light” heroes.
+   * Those files are low-res / blown-out cream and destroy the light theme.
+   * Keep cinematic dark masters + cream overlay until OTI delivers real masters
+   * (see ref/OTI_PRONTUARIO_ASSETS.md). When approved, set:
+   *   --hero-image: url("…-light.webp"), url("…hero-horizon.webp");
    */
-  --hero-image: url("/assets/images/hero-horizon-light.webp"),
-    url("/assets/images/hero-horizon.webp");
-  --hero-image-mobile: url("/assets/images/hero-horizon-light-mobile.webp"),
-    url("/assets/images/hero-horizon-mobile.webp");
+  --hero-image: url("/assets/images/hero-horizon.webp");
+  --hero-image-mobile: url("/assets/images/hero-horizon-mobile.webp");
 }
 
 html[data-theme="dark"] {

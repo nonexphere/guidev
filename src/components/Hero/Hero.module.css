@@ -23,9 +23,9 @@
   opacity: 0.72;
 }
 
-/* Light hero art is higher-key; lift opacity so cream overlay doesn't erase it */
+/* Light theme uses dark cinematic hero + cream overlay — keep image present */
 :global(html[data-theme="light"]) .bgImage {
-  opacity: 0.92;
+  opacity: 0.78;
 }
 
 .bgOverlay {

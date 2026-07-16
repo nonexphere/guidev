@@ -104,7 +104,6 @@ export function Header() {
           >
             <ThemeImage
               src="/assets/brand/brand-symbol.png"
-              lightSrc="/assets/brand/brand-symbol-circle-light.png"
               alt=""
               width={38}
               height={38}

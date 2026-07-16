@@ -166,7 +166,12 @@ describe("light token + inventory contracts", () => {
     assert.match(css, /--duration-default:\s*280ms/);
     assert.match(css, /cubic-bezier\(0\.22,\s*1,\s*0\.36,\s*1\)/);
     assert.match(css, /--hero-image:/);
-    assert.match(css, /hero-horizon-light\.webp/);
+    // Photo policy: light theme keeps cinematic dark hero until OTI masters
+    assert.match(css, /hero-horizon\.webp/);
+    assert.doesNotMatch(
+      css,
+      /--hero-image:\s*url\("\/assets\/images\/hero-horizon-light/,
+    );
   });
 
   it("motion.css has reveal and reduced-motion guards", async () => {
@@ -188,7 +193,7 @@ describe("light token + inventory contracts", () => {
     assert.match(md, /pendente|regener|falt/i);
   });
 
-  it("ships light consumption wiring and present principal light files", async () => {
+  it("ships photo policy: ThemeImage opt-in light + dark hero masters", async () => {
     const fs = await import("node:fs/promises");
     const path = await import("node:path");
     const root = path.join(import.meta.dirname, "../..");
@@ -197,8 +202,10 @@ describe("light token + inventory contracts", () => {
       path.join(root, "src/components/ThemeImage/ThemeImage.tsx"),
       "utf8",
     );
-    assert.match(themeImage, /lightAssetPath/);
+    // Opt-in only — no auto lightAssetPath derivation for unapproved crops
+    assert.doesNotMatch(themeImage, /lightAssetPath/);
     assert.match(themeImage, /preferLight/);
+    assert.match(themeImage, /lightSrc/);
 
     const footer = await fs.readFile(
       path.join(root, "src/components/Footer/Footer.tsx"),
@@ -209,23 +216,19 @@ describe("light token + inventory contracts", () => {
 
     const indexHtml = await fs.readFile(path.join(root, "index.html"), "utf8");
     assert.match(indexHtml, /property="og:image"/);
-    assert.match(indexHtml, /og\/home-light\.jpg/);
 
+    // Canonical dark photo masters must exist (light theme falls back to these)
     const mustExist = [
-      "public/og/home-light.jpg",
-      "public/assets/images/hero-horizon-light.webp",
-      "public/assets/images/card-ai-lab-light.webp",
+      "public/assets/images/hero-horizon.webp",
+      "public/assets/images/card-ai-lab.webp",
+      "public/assets/images/card-scale-architecture.webp",
       "public/assets/social/social-github-light.png",
-      "public/assets/textures/noise-grain-light.png",
     ];
     for (const rel of mustExist) {
       await fs.access(path.join(root, rel));
     }
-
-    // og dimensions via file header / sharp not required; size must be non-trivial
-    const ogStat = await fs.stat(path.join(root, "public/og/home-light.jpg"));
-    assert.ok(ogStat.size > 10_000, "home-light.jpg too small");
   });
 });
+
 
 

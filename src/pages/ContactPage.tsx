@@ -72,7 +72,6 @@ export function ContactPage() {
           <ThemeImage
             className={styles.emblem}
             src="/assets/brand/brand-symbol.png"
-            lightSrc="/assets/brand/brand-symbol-circle-light.png"
             alt=""
           />
           <h1 className={styles.title}>{c.title}</h1>
@@ -101,12 +100,6 @@ export function ContactPage() {
                 github: "/assets/social/social-github-light.png",
                 instagram: "/assets/social/social-instagram.png",
               };
-              const lightMap: Record<string, string> = {
-                whatsapp: "/assets/social/social-whatsapp-light.png",
-                linkedin: "/assets/social/social-linkedin-light.png",
-                github: "/assets/social/social-github-light.png",
-                instagram: "/assets/social/social-instagram-light.png",
-              };
               return (
               <a
                 key={ch.id}
@@ -118,9 +111,6 @@ export function ContactPage() {
                 <ThemeImage
                   className={styles.channelIcon}
                   src={iconMap[ch.id] || "/assets/social/social-email.png"}
-                  lightSrc={
-                    lightMap[ch.id] || "/assets/social/social-email-light.png"
-                  }
                   alt=""
                 />
                 <div style={{ flex: 1, minWidth: 0 }}>
