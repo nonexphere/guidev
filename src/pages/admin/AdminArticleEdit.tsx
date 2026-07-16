@@ -454,21 +454,21 @@ export function AdminArticleEdit() {
         {showPreview && previewDoc ? (
           <div
             style={{
-              border: "1px solid rgba(177,138,82,0.25)",
+              border: "1px solid var(--border-default)",
               borderRadius: 8,
               overflow: "auto",
               maxHeight: "85vh",
-              background: "#080807",
+              background: "var(--bg-page)",
             }}
           >
             <div
               style={{
                 padding: "10px 14px",
-                borderBottom: "1px solid rgba(177,138,82,0.2)",
+                borderBottom: "1px solid var(--border-soft)",
                 fontSize: 12,
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
-                color: "#B18A52",
+                color: "var(--accent-primary)",
               }}
             >
               Preview ({tab.toUpperCase()})

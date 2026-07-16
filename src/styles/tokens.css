@@ -218,6 +218,10 @@
   --texture-noise-opacity: 0.35;
   --mix-blend-texture: screen;
 
+  /* Hero photographic layers — theme-aware (light falls back if -light missing) */
+  --hero-image: url("/assets/images/hero-horizon.webp");
+  --hero-image-mobile: url("/assets/images/hero-horizon-mobile.webp");
+
   /* Gradients */
   --hero-overlay: linear-gradient(
     180deg,
@@ -380,9 +384,19 @@ html[data-theme="light"] {
   --header-scrolled-border: rgba(166, 124, 66, 0.16);
   --mobile-menu-bg: rgba(246, 241, 232, 0.98);
   /* noise-grain-light.png missing — dark stars texture at low opacity + multiply */
-  --texture-noise: url("/assets/textures/noise-stars.png");
+  --texture-noise: url("/assets/textures/noise-grain-light.png"),
+    url("/assets/textures/noise-stars.png");
   --texture-noise-opacity: 0.12;
   --mix-blend-texture: multiply;
+
+  /*
+   * Prefer light hero when generated (LA-001); second URL is dark fallback
+   * if the -light file is absent (CSS image layer failure → lower layer).
+   */
+  --hero-image: url("/assets/images/hero-horizon-light.webp"),
+    url("/assets/images/hero-horizon.webp");
+  --hero-image-mobile: url("/assets/images/hero-horizon-light-mobile.webp"),
+    url("/assets/images/hero-horizon-mobile.webp");
 }
 
 html[data-theme="dark"] {

@@ -77,6 +77,9 @@ export const ecosystem = {
       category: "Pesquisa",
       image: "/assets/images/card-ai-lab.webp",
       imageMobile: "/assets/images/card-ai-lab-mobile.webp",
+      /** Preferred under light theme when file exists (LA-003); onError → image */
+      imageLight: "/assets/images/card-ai-lab-light.webp",
+      imageLightMobile: "/assets/images/card-ai-lab-light-mobile.webp",
       imageAlt: "Representação abstrata de uma rede neural iluminada",
       title: "Laboratório de IA",
       description:
@@ -90,6 +93,9 @@ export const ecosystem = {
       category: "Arquitetura",
       image: "/assets/images/card-scale-architecture.webp",
       imageMobile: "/assets/images/card-scale-architecture-mobile.webp",
+      imageLight: "/assets/images/card-scale-architecture-light.webp",
+      imageLightMobile:
+        "/assets/images/card-scale-architecture-light-mobile.webp",
       imageAlt: "Infraestrutura tecnológica e servidores em ambiente escuro",
       title: "Arquiteturas para Escala",
       description:
@@ -103,6 +109,9 @@ export const ecosystem = {
       category: "Conhecimento",
       image: "/assets/images/card-notebooks-articles.webp",
       imageMobile: "/assets/images/card-notebooks-articles-mobile.webp",
+      imageLight: "/assets/images/card-notebooks-articles-light.webp",
+      imageLightMobile:
+        "/assets/images/card-notebooks-articles-light-mobile.webp",
       imageAlt: "Livro aberto, caderno e vela sobre uma mesa escura",
       title: "Cadernos & Artigos",
       description:
@@ -116,6 +125,8 @@ export const ecosystem = {
       category: "Impacto humano",
       image: "/assets/images/card-institute-world.webp",
       imageMobile: "/assets/images/card-institute-world-mobile.webp",
+      imageLight: "/assets/images/card-institute-world-light.webp",
+      imageLightMobile: "/assets/images/card-institute-world-light-mobile.webp",
       imageAlt: "Mãos segurando o planeta Terra",
       title: "Instituto em Construção",
       description:

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ecosystem } from "../../content/home";
 import { useLocale } from "../../i18n/LocaleContext";
+import { ThemeImage } from "../ThemeImage/ThemeImage";
 import styles from "./EcosystemSection.module.css";
 
 export function EcosystemSection() {
@@ -44,8 +45,9 @@ export function EcosystemSection() {
           {ecosystem.cards.map((card) => (
             <article key={card.id} className={styles.card}>
               <div className={styles.imageWrap}>
-                <img
+                <ThemeImage
                   src={card.image}
+                  lightSrc={card.imageLight}
                   alt={card.imageAlt}
                   loading="lazy"
                   className={styles.image}
@@ -73,8 +75,9 @@ export function EcosystemSection() {
         <div className={styles.mobileList} lang={lang}>
           {ecosystem.cards.map((card) => (
             <Link key={card.id} to={card.href} className={styles.mobileItem}>
-              <img
+              <ThemeImage
                 src={card.imageMobile}
+                lightSrc={card.imageLightMobile}
                 alt=""
                 className={styles.thumb}
                 loading="lazy"

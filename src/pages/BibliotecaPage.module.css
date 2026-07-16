@@ -286,14 +286,10 @@
 }
 
 .saveCard {
-  border: 1px solid rgba(177, 138, 82, 0.32);
+  border: 1px solid var(--border-default);
   border-radius: 6px;
   padding: 22px 18px;
-  background: linear-gradient(
-    180deg,
-    rgba(177, 138, 82, 0.06),
-    rgba(255, 255, 255, 0.01)
-  );
+  background: var(--card-gradient);
   text-align: center;
 }
 

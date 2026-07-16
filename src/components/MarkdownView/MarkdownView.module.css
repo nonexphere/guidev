@@ -63,13 +63,13 @@
 .prose :global(code) {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.9em;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--surface-code);
   padding: 0.1em 0.35em;
   border-radius: 3px;
 }
 
 .prose :global(pre) {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface-code);
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
   padding: 14px 16px;

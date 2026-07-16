@@ -19,8 +19,7 @@
 .bgImage {
   position: absolute;
   inset: 0;
-  background:
-    url("/assets/images/hero-horizon.webp") center 58% / cover no-repeat;
+  background: var(--hero-image) center 58% / cover no-repeat;
   opacity: 0.72;
 }
 
@@ -258,7 +257,7 @@
   }
 
   .bgImage {
-    background-image: url("/assets/images/hero-horizon-mobile.webp");
+    background-image: var(--hero-image-mobile);
     background-position: center bottom;
   }
 

@@ -139,6 +139,8 @@ describe("light token + inventory contracts", () => {
     assert.match(css, /--duration-theme-reveal:\s*900ms/);
     assert.match(css, /--duration-default:\s*280ms/);
     assert.match(css, /cubic-bezier\(0\.22,\s*1,\s*0\.36,\s*1\)/);
+    assert.match(css, /--hero-image:/);
+    assert.match(css, /hero-horizon-light\.webp/);
   });
 
   it("motion.css has reveal and reduced-motion guards", async () => {

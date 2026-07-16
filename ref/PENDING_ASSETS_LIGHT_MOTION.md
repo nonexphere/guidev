@@ -124,3 +124,16 @@ A full path-by-path expansion (article cover pairs, project cards, initiative he
 
 Motion boards under `ref/motion/*.png` are design references only — no runtime files required.
 
+---
+
+## H. Code gaps status (2026-07-16 continue)
+
+| ID | Status | Notes |
+|----|--------|-------|
+| CG-001/002 | **wired** | `--hero-image` / `--hero-image-mobile` tokens; light theme prefers `*-light.webp` with dark URL fallback layer |
+| CG-003 | **wired** | `imageLight` / `imageLightMobile` on ecosystem cards + `ThemeImage` onError → dark |
+| CG-004 | open | `og:image` / `/og/` still not wired (SEO polish) |
+| B1 | **fixed** | Admin preview uses `var(--bg-page)` |
+| B2–B3 | **fixed** | MarkdownView code/pre use `var(--surface-code)` |
+
+When LA-001…LA-006 files are dropped into `public/assets/`, light theme picks them up automatically without further code changes for hero/cards.
