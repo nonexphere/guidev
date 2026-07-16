@@ -4,6 +4,7 @@
  */
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { LIGHT_THEME_UI_ENABLED } from "./featureFlags.ts";
 import { lightAssetPath } from "./lightAsset.ts";
 import {
   nextPreference,
@@ -12,6 +13,12 @@ import {
   themeSwitchMode,
   THEME_STORAGE_KEY,
 } from "./resolve.ts";
+
+describe("feature flags", () => {
+  it("keeps light theme UI gated off until assets are ready", () => {
+    assert.equal(LIGHT_THEME_UI_ENABLED, false);
+  });
+});
 
 describe("lightAssetPath", () => {
   it("appends -light before extension", () => {

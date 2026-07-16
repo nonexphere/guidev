@@ -1,10 +1,17 @@
 import { useRef } from "react";
+import { LIGHT_THEME_UI_ENABLED } from "../../theme/featureFlags";
 import { useTheme } from "../../theme/ThemeContext";
 import styles from "./ThemeToggle.module.css";
 
 export function ThemeToggle() {
   const { preference, resolved, cycleTheme } = useTheme();
   const btnRef = useRef<HTMLButtonElement>(null);
+
+  // Temporarily hide toggle until light theme assets are production-ready.
+  // Theme code stays; only the control is gated.
+  if (!LIGHT_THEME_UI_ENABLED) {
+    return null;
+  }
 
   const label =
     preference === "system"

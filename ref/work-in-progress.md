@@ -4,6 +4,7 @@
 **Site:** portfólio institucional Guilherme Ferreira (Vite 8 + React 19 + TS + CSS modules)  
 **Deploy alvo:** Cloudflare Pages + Functions + KV  
 **Documento gerado:** 2026-07-16  
+**Última atualização:** 2026-07-16 — issues commitadas; botão light oculto (`LIGHT_THEME_UI_ENABLED=false`); ver `ref/NEXT_STEPS.md`  
 **Propósito:** handoff completo para revisão (GPT / outro agente / humano) — intenções, histórico, paths, estado, próximos passos e **como validar no Chrome MCP**.
 
 ---

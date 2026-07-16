@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { LIGHT_THEME_UI_ENABLED } from "./featureFlags";
 import {
   nextPreference,
   readStoredPreference,
@@ -39,7 +40,18 @@ function systemIsLight(): boolean {
 }
 
 function resolve(pref: ThemePreference): ResolvedTheme {
-  return resolveTheme(pref, systemIsLight());
+  const next = resolveTheme(pref, systemIsLight());
+  // While light UI is gated off, never surface light (even if OS is light / storage says light).
+  if (!LIGHT_THEME_UI_ENABLED && next === "light") return "dark";
+  return next;
+}
+
+function sanitizePreference(pref: ThemePreference): ThemePreference {
+  if (!LIGHT_THEME_UI_ENABLED && (pref === "light" || pref === "system")) {
+    // system → OS light would resolve light; pin dark until light is re-enabled
+    return "dark";
+  }
+  return pref;
 }
 
 function applyResolved(theme: ResolvedTheme) {
@@ -54,12 +66,12 @@ function themePaint(theme: ResolvedTheme): string {
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [preference, setPreferenceState] = useState<ThemePreference>(() =>
     typeof window !== "undefined"
-      ? readStoredPreference(localStorage)
-      : "system",
+      ? sanitizePreference(readStoredPreference(localStorage))
+      : "dark",
   );
   const [resolved, setResolved] = useState<ResolvedTheme>(() =>
     typeof window !== "undefined"
-      ? resolve(readStoredPreference(localStorage))
+      ? resolve(sanitizePreference(readStoredPreference(localStorage)))
       : "dark",
   );
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -106,7 +118,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   const setPreference = useCallback((pref: ThemePreference) => {
     deferApplyRef.current = false;
-    setPreferenceState(pref);
+    setPreferenceState(sanitizePreference(pref));
   }, []);
 
   const clearRevealTimer = useCallback(() => {
