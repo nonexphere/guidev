@@ -63,7 +63,7 @@
   }
 }
 
-/* Theme circular reveal overlay */
+/* Theme reveal overlay — circular (default motion) or opacity crossfade (reduced) */
 .theme-reveal-layer {
   position: fixed;
   inset: 0;
@@ -74,10 +74,17 @@
   opacity: 0;
 }
 
-.theme-reveal-layer.is-active {
+/* Full-motion circular expand */
+.theme-reveal-layer.is-active.is-circular {
   opacity: 1;
   animation: theme-circle-expand var(--duration-theme-reveal) var(--ease-soft)
     forwards;
+}
+
+/* Spec reduced_motion: crossfade 120ms, no circular expand */
+.theme-reveal-layer.is-active.is-crossfade {
+  clip-path: none;
+  animation: theme-crossfade-in var(--duration-reduced-fade) linear forwards;
 }
 
 @keyframes theme-circle-expand {
@@ -86,6 +93,15 @@
   }
   to {
     clip-path: circle(150% at var(--reveal-x, 50%) var(--reveal-y, 50%));
+  }
+}
+
+@keyframes theme-crossfade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
@@ -153,12 +169,16 @@
     transition: opacity var(--duration-reduced-fade) linear;
   }
 
-  /* No circular expand — ThemeContext uses immediate crossfade */
-  .theme-reveal-layer,
-  .theme-reveal-layer.is-active {
+  /* No circular expand; allow 120ms opacity crossfade only */
+  .theme-reveal-layer.is-active.is-circular {
     animation: none !important;
     opacity: 0 !important;
     clip-path: none !important;
+  }
+
+  .theme-reveal-layer.is-active.is-crossfade {
+    clip-path: none !important;
+    animation: theme-crossfade-in var(--duration-reduced-fade) linear forwards !important;
   }
 
   .theme-toggle-icon {
@@ -197,7 +217,12 @@ html.rm-reduced .spin-slow {
   animation: none !important;
 }
 
-html.rm-reduced .theme-reveal-layer.is-active {
+html.rm-reduced .theme-reveal-layer.is-active.is-circular {
   animation: none !important;
   opacity: 0 !important;
+}
+
+html.rm-reduced .theme-reveal-layer.is-active.is-crossfade {
+  clip-path: none !important;
+  animation: theme-crossfade-in var(--duration-reduced-fade) linear forwards !important;
 }

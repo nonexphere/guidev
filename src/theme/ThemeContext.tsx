@@ -20,6 +20,9 @@ import {
 
 export type { ThemePreference, ResolvedTheme };
 
+/** Spec theme_reveal.reduced_motion duration */
+export const THEME_CROSSFADE_MS = 120;
+
 type ThemeContextValue = {
   preference: ThemePreference;
   resolved: ResolvedTheme;
@@ -42,6 +45,10 @@ function resolve(pref: ThemePreference): ResolvedTheme {
 function applyResolved(theme: ResolvedTheme) {
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
+}
+
+function themePaint(theme: ResolvedTheme): string {
+  return theme === "light" ? "#f6f1e8" : "#080807";
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -78,7 +85,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     } catch {
       /* ignore */
     }
-    // Circular / VT path commits visual theme itself; skip double-apply.
     if (deferApplyRef.current) return;
     const next = resolve(preference);
     setResolved(next);
@@ -103,6 +109,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setPreferenceState(pref);
   }, []);
 
+  const clearRevealTimer = useCallback(() => {
+    if (revealTimerRef.current != null) {
+      window.clearTimeout(revealTimerRef.current);
+      revealTimerRef.current = null;
+    }
+  }, []);
+
   const commitTheme = useCallback(
     (nextPref: ThemePreference, nextResolved: ResolvedTheme) => {
       deferApplyRef.current = false;
@@ -111,6 +124,51 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       setPreferenceState(nextPref);
     },
     [],
+  );
+
+  const finishLayer = useCallback(
+    (
+      layer: HTMLDivElement,
+      nextPref: ThemePreference,
+      nextResolved: ResolvedTheme,
+      onAnimEnd: () => void,
+    ) => {
+      let finished = false;
+      const done = () => {
+        if (finished) return;
+        finished = true;
+        layer.classList.remove("is-active", "is-crossfade", "is-circular");
+        clearRevealTimer();
+        layer.removeEventListener("animationend", done);
+        commitTheme(nextPref, nextResolved);
+        onAnimEnd();
+      };
+      layer.addEventListener("animationend", done);
+      return done;
+    },
+    [clearRevealTimer, commitTheme],
+  );
+
+  /** Spec reduced_motion: opacity crossfade 120ms, no circular expand. */
+  const runCrossfade = useCallback(
+    (nextPref: ThemePreference, nextResolved: ResolvedTheme) => {
+      const layer = revealRef.current;
+      if (!layer) {
+        commitTheme(nextPref, nextResolved);
+        return;
+      }
+
+      clearRevealTimer();
+      layer.style.background = themePaint(nextResolved);
+      deferApplyRef.current = true;
+      layer.classList.remove("is-active", "is-crossfade", "is-circular");
+      void layer.offsetWidth;
+      layer.classList.add("is-active", "is-crossfade");
+
+      const done = finishLayer(layer, nextPref, nextResolved, () => {});
+      revealTimerRef.current = window.setTimeout(done, THEME_CROSSFADE_MS + 40);
+    },
+    [clearRevealTimer, commitTheme, finishLayer],
   );
 
   const runCircularReveal = useCallback(
@@ -125,10 +183,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      if (revealTimerRef.current != null) {
-        window.clearTimeout(revealTimerRef.current);
-        revealTimerRef.current = null;
-      }
+      clearRevealTimer();
 
       const rect = originEl?.getBoundingClientRect();
       const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 48;
@@ -136,30 +191,16 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       document.documentElement.style.setProperty("--reveal-x", `${x}px`);
       document.documentElement.style.setProperty("--reveal-y", `${y}px`);
 
-      // Expand new theme color FROM toggle while document keeps OLD theme.
-      layer.style.background =
-        nextResolved === "light" ? "#f6f1e8" : "#080807";
+      layer.style.background = themePaint(nextResolved);
       deferApplyRef.current = true;
-      layer.classList.remove("is-active");
+      layer.classList.remove("is-active", "is-crossfade", "is-circular");
       void layer.offsetWidth;
-      layer.classList.add("is-active");
+      layer.classList.add("is-active", "is-circular");
 
-      let finished = false;
-      const done = () => {
-        if (finished) return;
-        finished = true;
-        layer.classList.remove("is-active");
-        if (revealTimerRef.current != null) {
-          window.clearTimeout(revealTimerRef.current);
-          revealTimerRef.current = null;
-        }
-        layer.removeEventListener("animationend", done);
-        commitTheme(nextPref, nextResolved);
-      };
-      layer.addEventListener("animationend", done);
+      const done = finishLayer(layer, nextPref, nextResolved, () => {});
       revealTimerRef.current = window.setTimeout(done, 950);
     },
-    [commitTheme],
+    [clearRevealTimer, commitTheme, finishLayer],
   );
 
   const cycleTheme = useCallback(
@@ -189,13 +230,17 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         return;
       }
 
+      if (mode === "crossfade") {
+        runCrossfade(nextPref, nextResolved);
+        return;
+      }
+
       if (mode === "view-transition") {
         const doc = document as Document & {
           startViewTransition: (cb: () => void) => {
             finished: Promise<void>;
           };
         };
-        // Defer preference effect so VT captures old theme first.
         deferApplyRef.current = true;
         setPreferenceState(nextPref);
         const vt = doc.startViewTransition(() => {
@@ -208,10 +253,16 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      // circular: keep document on OLD theme until expand finishes
       runCircularReveal(nextPref, nextResolved, originEl);
     },
-    [preference, reducedMotion, resolved, commitTheme, runCircularReveal],
+    [
+      preference,
+      reducedMotion,
+      resolved,
+      commitTheme,
+      runCrossfade,
+      runCircularReveal,
+    ],
   );
 
   const value = useMemo(

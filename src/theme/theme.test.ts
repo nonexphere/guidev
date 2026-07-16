@@ -45,16 +45,8 @@ describe("readStoredPreference (shipped)", () => {
   });
 });
 
-describe("themeSwitchMode (shipped) — defer apply for circular/VT", () => {
-  it("uses immediate when reduced-motion or same resolved", () => {
-    assert.equal(
-      themeSwitchMode({
-        reducedMotion: true,
-        sameResolved: false,
-        hasViewTransition: false,
-      }),
-      "immediate",
-    );
+describe("themeSwitchMode (shipped) — defer apply for circular/VT/crossfade", () => {
+  it("uses immediate only when same resolved", () => {
     assert.equal(
       themeSwitchMode({
         reducedMotion: false,
@@ -62,6 +54,25 @@ describe("themeSwitchMode (shipped) — defer apply for circular/VT", () => {
         hasViewTransition: true,
       }),
       "immediate",
+    );
+  });
+
+  it("uses 120ms crossfade when reduced-motion (spec theme_reveal.reduced_motion)", () => {
+    assert.equal(
+      themeSwitchMode({
+        reducedMotion: true,
+        sameResolved: false,
+        hasViewTransition: true,
+      }),
+      "crossfade",
+    );
+    assert.equal(
+      themeSwitchMode({
+        reducedMotion: true,
+        sameResolved: false,
+        hasViewTransition: false,
+      }),
+      "crossfade",
     );
   });
 
@@ -111,10 +122,8 @@ describe("reduced-motion CSS contract", () => {
     );
     assert.match(css, /page-enter-reduced/);
     assert.match(css, /--duration-reduced-fade/);
-    assert.match(
-      css,
-      /\.theme-reveal-layer[\s\S]*animation:\s*none\s*!important/,
-    );
+    assert.match(css, /theme-crossfade-in/);
+    assert.match(css, /is-crossfade/);
   });
 });
 

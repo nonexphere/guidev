@@ -22,8 +22,14 @@ html {
     scroll-behavior: auto;
   }
 
+  /*
+   * Do not transition body bg over 900ms under reduced motion — theme switch
+   * uses a dedicated 120ms opacity crossfade layer instead (theme_reveal.reduced_motion).
+   */
   body {
-    transition: none;
+    transition:
+      background-color var(--duration-reduced-fade) linear,
+      color var(--duration-reduced-fade) linear;
   }
 }
 

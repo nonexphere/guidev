@@ -29,18 +29,25 @@ export function readStoredPreference(
   return "system";
 }
 
-export type ThemeSwitchMode = "immediate" | "view-transition" | "circular";
+export type ThemeSwitchMode =
+  | "immediate"
+  | "crossfade"
+  | "view-transition"
+  | "circular";
 
 /**
  * How cycleTheme should apply the next theme visually.
- * circular/view-transition must NOT apply via preference useEffect first.
+ * circular/view-transition/crossfade must NOT apply via preference useEffect first.
+ * reduced_motion (ref/motion/system.json theme_reveal): "crossfade 120ms sem circular expand"
  */
 export function themeSwitchMode(opts: {
   reducedMotion: boolean;
   sameResolved: boolean;
   hasViewTransition: boolean;
 }): ThemeSwitchMode {
-  if (opts.reducedMotion || opts.sameResolved) return "immediate";
+  if (opts.sameResolved) return "immediate";
+  // Spec: reduced_motion → crossfade 120ms (not snap, not circular)
+  if (opts.reducedMotion) return "crossfade";
   if (opts.hasViewTransition) return "view-transition";
   return "circular";
 }
