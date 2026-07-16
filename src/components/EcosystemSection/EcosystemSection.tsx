@@ -47,6 +47,9 @@ export function EcosystemSection() {
               <div className={styles.imageWrap}>
                 <ThemeImage
                   src={card.image}
+                  lightSrc={
+                    "imageLight" in card ? card.imageLight : undefined
+                  }
                   alt={card.imageAlt}
                   loading="lazy"
                   className={styles.image}
@@ -76,6 +79,11 @@ export function EcosystemSection() {
             <Link key={card.id} to={card.href} className={styles.mobileItem}>
               <ThemeImage
                 src={card.imageMobile}
+                lightSrc={
+                  "imageLightMobile" in card
+                    ? card.imageLightMobile
+                    : undefined
+                }
                 alt=""
                 className={styles.thumb}
                 loading="lazy"

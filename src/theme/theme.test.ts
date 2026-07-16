@@ -160,18 +160,16 @@ describe("light token + inventory contracts", () => {
     const css = await fs.readFile(path, "utf8");
     assert.match(css, /html\[data-theme="light"\]/);
     assert.match(css, /--bg-page:\s*#f6f1e8/i);
-    assert.match(css, /--text-primary:\s*#1c1915/i);
-    assert.match(css, /--accent-primary:\s*#a67c42/i);
+    // Contrast-tuned (slightly darker than design-system #1C1915 / #A67C42)
+    assert.match(css, /--text-primary:\s*#141210/i);
+    assert.match(css, /--accent-primary:\s*#8f6a38/i);
     assert.match(css, /--duration-theme-reveal:\s*900ms/);
     assert.match(css, /--duration-default:\s*280ms/);
     assert.match(css, /cubic-bezier\(0\.22,\s*1,\s*0\.36,\s*1\)/);
     assert.match(css, /--hero-image:/);
-    // Photo policy: light theme keeps cinematic dark hero until OTI masters
+    // Light hero from ref/light mock crop + dark cascade fallback
+    assert.match(css, /hero-horizon-light\.webp/);
     assert.match(css, /hero-horizon\.webp/);
-    assert.doesNotMatch(
-      css,
-      /--hero-image:\s*url\("\/assets\/images\/hero-horizon-light/,
-    );
   });
 
   it("motion.css has reveal and reduced-motion guards", async () => {

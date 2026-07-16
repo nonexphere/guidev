@@ -23,9 +23,9 @@
   opacity: 0.72;
 }
 
-/* Light theme uses dark cinematic hero + cream overlay — keep image present */
+/* Light mock hero is high-key; keep visible under cream wash */
 :global(html[data-theme="light"]) .bgImage {
-  opacity: 0.78;
+  opacity: 0.95;
 }
 
 .bgOverlay {
@@ -155,6 +155,11 @@
   color: var(--text-primary);
   text-wrap: balance;
   font-optical-sizing: auto;
+  text-shadow: 0 1px 0 rgba(255, 252, 250, 0.55);
+}
+
+:global(html[data-theme="light"]) .title {
+  text-shadow: 0 1px 12px rgba(246, 241, 232, 0.9), 0 0 1px rgba(246, 241, 232, 0.8);
 }
 
 .subtitle {
@@ -197,6 +202,16 @@
   font-weight: var(--fw-hero-body);
   color: var(--text-secondary);
   text-wrap: pretty;
+}
+
+:global(html[data-theme="light"]) .description,
+:global(html[data-theme="light"]) .domains {
+  color: var(--text-secondary);
+  text-shadow: 0 1px 8px rgba(246, 241, 232, 0.95);
+}
+
+:global(html[data-theme="light"]) .subtitle {
+  text-shadow: 0 1px 8px rgba(246, 241, 232, 0.9);
 }
 
 .actions {

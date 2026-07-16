@@ -329,18 +329,19 @@ html[data-theme="light"] {
   --surface-input: #fffcfa;
   --surface-code: rgba(28, 25, 21, 0.04);
 
-  --text-primary: #1c1915;
-  --text-secondary: #5c564e;
-  --text-muted: #8a8378;
-  --text-disabled: #b0a89c;
+  /* Darker than raw design-system for WCAG-ish contrast on cream #F6F1E8 */
+  --text-primary: #141210;
+  --text-secondary: #3f3a34;
+  --text-muted: #5c564e;
+  --text-disabled: #8a8378;
   --text-inverse: #fffcfa;
 
-  --accent-primary: #a67c42;
-  --accent-secondary: #8d6d43;
-  --accent-soft: #c4a46a;
-  --accent-highlight: #b8924f;
-  --accent-glow: rgba(166, 124, 66, 0.16);
-  --accent-focus: #b8924f;
+  --accent-primary: #8f6a38;
+  --accent-secondary: #7a5c36;
+  --accent-soft: #b8924f;
+  --accent-highlight: #a67c42;
+  --accent-glow: rgba(143, 106, 56, 0.18);
+  --accent-focus: #8f6a38;
 
   --border-default: rgba(166, 124, 66, 0.28);
   --border-subtle: rgba(28, 25, 21, 0.08);
@@ -389,14 +390,13 @@ html[data-theme="light"] {
   --mix-blend-texture: multiply;
 
   /*
-   * PHOTO POLICY (2026-07-16): do NOT use data3/data4 sprite-crop “-light” heroes.
-   * Those files are low-res / blown-out cream and destroy the light theme.
-   * Keep cinematic dark masters + cream overlay until OTI delivers real masters
-   * (see ref/OTI_PRONTUARIO_ASSETS.md). When approved, set:
-   *   --hero-image: url("…-light.webp"), url("…hero-horizon.webp");
+   * Hero light: crop from ref/light home mock (misty mountains + cream sky).
+   * Dark master remains cascade fallback. data3/data4 sprite crops are NOT used.
    */
-  --hero-image: url("/assets/images/hero-horizon.webp");
-  --hero-image-mobile: url("/assets/images/hero-horizon-mobile.webp");
+  --hero-image: url("/assets/images/hero-horizon-light.webp"),
+    url("/assets/images/hero-horizon.webp");
+  --hero-image-mobile: url("/assets/images/hero-horizon-light-mobile.webp"),
+    url("/assets/images/hero-horizon-mobile.webp");
 }
 
 html[data-theme="dark"] {
