@@ -13,17 +13,19 @@ export function AdminLogin() {
     e.preventDefault();
     setLoading(true);
     setError(null);
-    setAdminToken(token.trim());
+    const value = token.trim();
     try {
-      // Probe auth with a harmless GET that accepts admin header; then try PUT no-op via manifesto fetch then unauthorized check
-      await api.getManifesto();
-      // Validate write by attempting PUT of same manifesto
-      const doc = await api.getManifesto();
-      await api.putManifesto(doc);
+      await api.login(value);
+      setAdminToken(value);
       navigate("/admin", { replace: true });
     } catch (err) {
       setAdminToken(null);
-      setError(err instanceof Error ? err.message : "Token inválido");
+      const msg = err instanceof Error ? err.message : "Token inválido";
+      if (/unauthorized/i.test(msg)) {
+        setError("Senha incorreta.");
+      } else {
+        setError(msg);
+      }
     } finally {
       setLoading(false);
     }
@@ -33,9 +35,9 @@ export function AdminLogin() {
     <div className={styles.shell}>
       <form className={styles.loginBox} onSubmit={onSubmit}>
         <h1>Admin</h1>
-        <p>Entre com o token de administração (ADMIN_TOKEN).</p>
+        <p>Entre com a senha de administração.</p>
         <div className={styles.field}>
-          <label htmlFor="token">Token</label>
+          <label htmlFor="token">Senha</label>
           <input
             id="token"
             type="password"

@@ -38,22 +38,59 @@ async function request<T>(
     if (token) headers.set("Authorization", `Bearer ${token}`);
   }
   const res = await fetch(path, { ...init, headers });
-  if (!res.ok) {
-    let message = res.statusText;
-    try {
-      const data = (await res.json()) as { error?: string };
-      if (data.error) message = data.error;
-    } catch {
-      /* ignore */
-    }
-    throw new Error(message || `HTTP ${res.status}`);
+  const contentType = res.headers.get("content-type") || "";
+  const text = await res.text();
+
+  const looksLikeHtml =
+    contentType.includes("text/html") ||
+    text.trimStart().startsWith("<!doctype") ||
+    text.trimStart().startsWith("<!DOCTYPE") ||
+    text.trimStart().startsWith("<html");
+
+  if (looksLikeHtml) {
+    throw new Error(
+      res.ok
+        ? "API indisponível neste ambiente (resposta HTML em vez de JSON). Use o site em produção (guidev.pages.dev) ou rode as Pages Functions."
+        : `API retornou HTML (HTTP ${res.status}). Verifique o deploy das Functions.`,
+    );
   }
-  return (await res.json()) as T;
+
+  let data: unknown = null;
+  if (text) {
+    try {
+      data = JSON.parse(text);
+    } catch {
+      throw new Error(
+        `Resposta inválida da API (HTTP ${res.status}): ${text.slice(0, 120)}`,
+      );
+    }
+  }
+
+  if (!res.ok) {
+    const message =
+      data &&
+      typeof data === "object" &&
+      data !== null &&
+      "error" in data &&
+      typeof (data as { error: unknown }).error === "string"
+        ? (data as { error: string }).error
+        : res.statusText || `HTTP ${res.status}`;
+    throw new Error(message);
+  }
+
+  return data as T;
 }
 
 export const api = {
   locale: () =>
     request<{ country: string; lang: "pt" | "en" }>("/api/locale"),
+
+  /** Validate admin token without side effects. */
+  login: (token: string) =>
+    request<{ ok: boolean; token?: string }>("/api/admin/session", {
+      method: "POST",
+      body: JSON.stringify({ token }),
+    }),
 
   getManifesto: () => request<ManifestoDoc>("/api/manifesto"),
   putManifesto: (doc: ManifestoDoc) =>
