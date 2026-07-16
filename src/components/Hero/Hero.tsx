@@ -54,7 +54,7 @@ export function Hero() {
           ))}
         </p>
 
-        <img
+        <ThemeImage
           className={styles.divider}
           src="/assets/ornaments/divider-ornament.png"
           alt=""

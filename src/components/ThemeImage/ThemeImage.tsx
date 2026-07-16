@@ -8,7 +8,7 @@ type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src"> & {
   /**
    * Preferred when theme is light.
    * If omitted, derives `{stem}-light.{ext}` (and `*-light-mobile` for mobile).
-   * Falls back to `src` on 404.
+   * Falls back to `src` if the light file is missing.
    */
   lightSrc?: string;
   /** When false, never try light variant (default true) */
@@ -16,8 +16,9 @@ type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src"> & {
 };
 
 /**
- * Theme-aware image: prefers light variant under light theme, falls back to src
- * on error so missing -light assets never break the UI.
+ * Theme-aware image: prefers light variant under light theme.
+ * Preloads light src so React Strict Mode remount aborts do not permanently
+ * stick failedLight via img onError.
  */
 export function ThemeImage({
   src,
@@ -30,23 +31,49 @@ export function ThemeImage({
   const derived = lightSrc ?? lightAssetPath(src);
   const preferLight =
     themeAware && theme?.resolved === "light" && Boolean(derived);
-  const [failedLight, setFailedLight] = useState(false);
+
+  /** null = still checking; true = light missing; false = light ok */
+  const [lightMissing, setLightMissing] = useState<boolean | null>(null);
 
   useEffect(() => {
-    setFailedLight(false);
-  }, [src, derived, preferLight]);
+    if (!preferLight || !derived) {
+      setLightMissing(null);
+      return;
+    }
+    let cancelled = false;
+    setLightMissing(null);
+    const probe = new Image();
+    probe.onload = () => {
+      if (!cancelled) setLightMissing(false);
+    };
+    probe.onerror = () => {
+      if (!cancelled) setLightMissing(true);
+    };
+    probe.src = derived;
+    return () => {
+      cancelled = true;
+      probe.onload = null;
+      probe.onerror = null;
+    };
+  }, [preferLight, derived]);
 
+  const useLight = preferLight && derived && lightMissing === false;
+  // While probing, still try light (optimistic); if probe fails → dark
   const resolved =
-    preferLight && derived && !failedLight ? derived : src;
+    preferLight && derived && lightMissing !== true ? derived : src;
 
   return (
     <img
       {...rest}
+      key={resolved}
       src={resolved}
       alt={alt}
+      data-theme-image={useLight ? "light" : "dark"}
       onError={(e) => {
-        if (preferLight && derived && !failedLight) {
-          setFailedLight(true);
+        // Only fall back if we were showing light and probe already confirmed
+        // missing, or probe still pending but load failed for real.
+        if (preferLight && derived && lightMissing !== true) {
+          setLightMissing(true);
           return;
         }
         rest.onError?.(e);

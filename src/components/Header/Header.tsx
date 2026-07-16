@@ -151,7 +151,7 @@ export function Header() {
             aria-controls={menuId}
             onClick={() => setMenuOpen((v) => !v)}
           >
-            <img
+            <ThemeImage
               src={
                 menuOpen
                   ? "/assets/icons/close.png"
@@ -181,7 +181,7 @@ export function Header() {
           aria-label="Close menu"
           onClick={() => setMenuOpen(false)}
         >
-          <img src="/assets/icons/close.png" alt="" width={22} height={22} />
+          <ThemeImage src="/assets/icons/close.png" alt="" width={22} height={22}  />
         </button>
         <nav aria-label="Mobile">
           <ul className={styles.mobileList}>
