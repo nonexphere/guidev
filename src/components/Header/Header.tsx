@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useLocale } from "../../i18n/LocaleContext";
 import { LanguageToggle } from "../LanguageToggle/LanguageToggle";
+import { ThemeImage } from "../ThemeImage/ThemeImage";
 import { ThemeToggle } from "../ThemeToggle/ThemeToggle";
 import styles from "./Header.module.css";
 
@@ -101,8 +102,9 @@ export function Header() {
             className={styles.logo}
             aria-label="Guilherme Ferreira"
           >
-            <img
+            <ThemeImage
               src="/assets/brand/brand-symbol.png"
+              lightSrc="/assets/brand/brand-symbol-circle-light.png"
               alt=""
               width={38}
               height={38}

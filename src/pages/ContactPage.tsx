@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { ThemeImage } from "../components/ThemeImage/ThemeImage";
 import { contactPageContent } from "../content/contato";
 import { useLocale } from "../i18n/LocaleContext";
 import { api } from "../lib/api";
@@ -55,22 +56,23 @@ export function ContactPage() {
     <div className={styles.page}>
       <section className={styles.hero}>
         <div className={styles.heroBg} aria-hidden />
-        <img
+        <ThemeImage
           className={`${styles.corner} ${styles.cornerL}`}
           src="/assets/ornaments/ornament-corner-left.png"
           alt=""
           aria-hidden
         />
-        <img
+        <ThemeImage
           className={`${styles.corner} ${styles.cornerR}`}
           src="/assets/ornaments/ornament-corner-right.png"
           alt=""
           aria-hidden
         />
         <div className={`site-container ${styles.heroInner}`}>
-          <img
+          <ThemeImage
             className={styles.emblem}
             src="/assets/brand/brand-symbol.png"
+            lightSrc="/assets/brand/brand-symbol-circle-light.png"
             alt=""
           />
           <h1 className={styles.title}>{c.title}</h1>
@@ -96,8 +98,14 @@ export function ContactPage() {
               const iconMap: Record<string, string> = {
                 whatsapp: "/assets/social/social-whatsapp.png",
                 linkedin: "/assets/social/social-linkedin.png",
-                github: "/assets/icons/projects-cube.png",
+                github: "/assets/social/social-github-light.png",
                 instagram: "/assets/social/social-instagram.png",
+              };
+              const lightMap: Record<string, string> = {
+                whatsapp: "/assets/social/social-whatsapp-light.png",
+                linkedin: "/assets/social/social-linkedin-light.png",
+                github: "/assets/social/social-github-light.png",
+                instagram: "/assets/social/social-instagram-light.png",
               };
               return (
               <a
@@ -107,9 +115,12 @@ export function ContactPage() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <img
+                <ThemeImage
                   className={styles.channelIcon}
                   src={iconMap[ch.id] || "/assets/social/social-email.png"}
+                  lightSrc={
+                    lightMap[ch.id] || "/assets/social/social-email-light.png"
+                  }
                   alt=""
                 />
                 <div style={{ flex: 1, minWidth: 0 }}>
@@ -130,7 +141,7 @@ export function ContactPage() {
         <div>
           <form className={styles.form} onSubmit={onSubmit}>
             <h2 className={styles.formTitle}>{c.formTitle}</h2>
-            <img
+            <ThemeImage
               className={styles.formDivider}
               src="/assets/ornaments/divider-ornament.png"
               alt=""
@@ -259,7 +270,7 @@ export function ContactPage() {
       </div>
 
       <p className={styles.quote}>“{c.closingQuote}”</p>
-      <img
+      <ThemeImage
         className={styles.quoteDivider}
         src="/assets/ornaments/divider-ornament.png"
         alt=""

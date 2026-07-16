@@ -1,15 +1,26 @@
 import { Link } from "react-router-dom";
 import { contactPageContent } from "../../content/contato";
 import { useLocale } from "../../i18n/LocaleContext";
+import { ThemeImage } from "../ThemeImage/ThemeImage";
 import styles from "./Footer.module.css";
 
+/** Dark defaults; ThemeImage swaps to *-light when present. */
 const SOCIAL_ICONS: Record<string, string> = {
   whatsapp: "/assets/social/social-whatsapp.png",
   linkedin: "/assets/social/social-linkedin.png",
-  github: "/assets/icons/projects-cube.png",
+  github: "/assets/social/social-github-light.png",
   instagram: "/assets/social/social-instagram.png",
   x: "/assets/social/social-x.png",
   email: "/assets/social/social-email.png",
+};
+
+const SOCIAL_LIGHT: Record<string, string | undefined> = {
+  whatsapp: "/assets/social/social-whatsapp-light.png",
+  linkedin: "/assets/social/social-linkedin-light.png",
+  github: "/assets/social/social-github-light.png",
+  instagram: "/assets/social/social-instagram-light.png",
+  x: "/assets/social/social-x-light.png",
+  email: "/assets/social/social-email-light.png",
 };
 
 export function Footer() {
@@ -22,7 +33,7 @@ export function Footer() {
   return (
     <footer id="site-footer" className={styles.footer}>
       <div className={`site-container ${styles.inner}`}>
-        <img
+        <ThemeImage
           className={`${styles.side} ${styles.sideLeft}`}
           src="/assets/ornaments/ornament-corner-left.png"
           alt=""
@@ -30,8 +41,9 @@ export function Footer() {
         />
         <div className={styles.center}>
           <Link to="/" aria-label={t.nav.home}>
-            <img
+            <ThemeImage
               src="/assets/brand/brand-symbol.png"
+              lightSrc="/assets/brand/brand-symbol-circle-light.png"
               alt=""
               width={32}
               height={32}
@@ -61,8 +73,9 @@ export function Footer() {
                 rel="noreferrer"
                 aria-label={s.label}
               >
-                <img
+                <ThemeImage
                   src={SOCIAL_ICONS[s.id] || SOCIAL_ICONS.email}
+                  lightSrc={SOCIAL_LIGHT[s.id] || SOCIAL_LIGHT.email}
                   alt=""
                   width={18}
                   height={18}
@@ -75,12 +88,18 @@ export function Footer() {
               rel="noreferrer"
               aria-label="X"
             >
-              <img src={SOCIAL_ICONS.x} alt="" width={18} height={18} />
+              <ThemeImage
+                src={SOCIAL_ICONS.x}
+                lightSrc={SOCIAL_LIGHT.x}
+                alt=""
+                width={18}
+                height={18}
+              />
             </a>
           </div>
           <p className={styles.copy}>{t.footer.copyright}</p>
         </div>
-        <img
+        <ThemeImage
           className={`${styles.side} ${styles.sideRight}`}
           src="/assets/ornaments/ornament-corner-right.png"
           alt=""

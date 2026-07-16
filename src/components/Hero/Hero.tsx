@@ -1,5 +1,6 @@
 import { useLocale } from "../../i18n/LocaleContext";
 import { Button } from "../Button/Button";
+import { ThemeImage } from "../ThemeImage/ThemeImage";
 import styles from "./Hero.module.css";
 
 export function Hero() {
@@ -16,13 +17,13 @@ export function Hero() {
         <div className={styles.bgGeometry} />
       </div>
 
-      <img
+      <ThemeImage
         className={`${styles.corner} ${styles.cornerLeft}`}
         src="/assets/ornaments/ornament-corner-left.png"
         alt=""
         aria-hidden
       />
-      <img
+      <ThemeImage
         className={`${styles.corner} ${styles.cornerRight}`}
         src="/assets/ornaments/ornament-corner-right.png"
         alt=""
@@ -31,7 +32,7 @@ export function Hero() {
 
       <div className={`site-container ${styles.content}`}>
         <div className={styles.emblemWrap} aria-hidden>
-          <img
+          <ThemeImage
             className={styles.emblem}
             src="/assets/brand/brand-symbol-orbit.png"
             alt=""

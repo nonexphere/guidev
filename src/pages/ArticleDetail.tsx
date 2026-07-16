@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Button } from "../components/Button/Button";
+import { ThemeImage } from "../components/ThemeImage/ThemeImage";
 import { useLocale } from "../i18n/LocaleContext";
 import { api } from "../lib/api";
 import {
@@ -79,7 +80,7 @@ export function ArticleDetailView({
 
       {doc.coverImage ? (
         <div className={`site-container ${styles.cover}`}>
-          <img src={doc.coverImage} alt="" />
+          <ThemeImage src={doc.coverImage} alt="" />
         </div>
       ) : null}
 
@@ -140,7 +141,7 @@ export function ArticleDetailView({
                 to={`/artigos/${card.slug}`}
                 className={styles.relatedCard}
               >
-                <img src={card.coverImage} alt="" loading="lazy" />
+                <ThemeImage src={card.coverImage} alt="" loading="lazy" />
                 <div className={styles.relatedCardBody}>
                   <h3>{card.title}</h3>
                   <p>{card.excerpt}</p>
@@ -157,7 +158,7 @@ export function ArticleDetailView({
 
       <div className={`site-container ${styles.cta}`}>
         <div className={styles.ctaLeft}>
-          <img src="/assets/brand/brand-symbol-orbit.png" alt="" />
+          <ThemeImage src="/assets/brand/brand-symbol-orbit.png" alt="" />
           <div>
             <h3>{t.articles.exploreRelatedTitle}</h3>
             <p>{t.articles.exploreRelatedDesc}</p>

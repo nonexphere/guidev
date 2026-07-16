@@ -63,6 +63,7 @@ export const libraryStaticItems: LibraryItem[] = [
     type: "livro",
     href: "/artigos",
     coverImage: "/assets/library/library-featured-books-cube.webp",
+    // light twin: library-featured-books-cube-light.webp (ThemeImage auto)
     tags: ["Filosofia", "Tecnologia", "Consciência"],
     category: "filosofia",
     featured: true,

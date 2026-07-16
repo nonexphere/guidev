@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import { ThemeImage } from "../components/ThemeImage/ThemeImage";
 import { getProject } from "../content/projetos";
 import { useLocale } from "../i18n/LocaleContext";
 import { renderMarkdown } from "../lib/markdown";
@@ -44,7 +45,11 @@ export function ProjetoDetail() {
       </header>
 
       <div className={`site-container ${styles.cover}`}>
-        <img src={project.coverImage} alt="" />
+        <ThemeImage
+          src={project.coverImage}
+          lightSrc={project.coverImageLight}
+          alt=""
+        />
       </div>
 
       <div className={`site-container ${styles.bodyLayout}`}>
@@ -75,7 +80,7 @@ export function ProjetoDetail() {
 
       <div className={`site-container ${styles.cta}`}>
         <div className={styles.ctaLeft}>
-          <img src="/assets/brand/brand-symbol-orbit.png" alt="" />
+          <ThemeImage src="/assets/brand/brand-symbol-orbit.png" alt="" />
           <div>
             <h3>
               {lang === "en" ? "Explore more" : "Explorar mais"}

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { ThemeImage } from "../components/ThemeImage/ThemeImage";
 import {
   libraryCategories,
   libraryCollections,
@@ -157,20 +158,20 @@ export function BibliotecaPage() {
     <div className={styles.page}>
       <section className={styles.hero}>
         <div className={styles.heroBg} aria-hidden />
-        <img
+        <ThemeImage
           className={`${styles.corner} ${styles.cornerL}`}
           src="/assets/ornaments/ornament-corner-left.png"
           alt=""
           aria-hidden
         />
-        <img
+        <ThemeImage
           className={`${styles.corner} ${styles.cornerR}`}
           src="/assets/ornaments/ornament-corner-right.png"
           alt=""
           aria-hidden
         />
         <div className={`site-container ${styles.heroInner}`}>
-          <img
+          <ThemeImage
             className={styles.emblem}
             src="/assets/brand/brand-symbol-orbit.png"
             alt=""
@@ -179,7 +180,7 @@ export function BibliotecaPage() {
           />
           <h1 className={styles.title}>{L.title}</h1>
           <p className={styles.subtitle}>{L.subtitle}</p>
-          <img
+          <ThemeImage
             className={styles.divider}
             src="/assets/ornaments/divider-ornament.png"
             alt=""
@@ -311,7 +312,7 @@ export function BibliotecaPage() {
                     <p className={styles.sectionLabel}>{L.featured}</p>
                     <Link to={featured.href} className={styles.featured}>
                       <div className={styles.featuredImage}>
-                        <img
+                        <ThemeImage
                           src={
                             featured.coverImage ||
                             "/assets/library/library-featured-books-cube.webp"

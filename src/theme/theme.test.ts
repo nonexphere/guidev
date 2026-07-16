@@ -4,6 +4,7 @@
  */
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { lightAssetPath } from "./lightAsset.ts";
 import {
   nextPreference,
   readStoredPreference,
@@ -11,6 +12,31 @@ import {
   themeSwitchMode,
   THEME_STORAGE_KEY,
 } from "./resolve.ts";
+
+describe("lightAssetPath", () => {
+  it("appends -light before extension", () => {
+    assert.equal(
+      lightAssetPath("/assets/projects/project-card-servers.webp"),
+      "/assets/projects/project-card-servers-light.webp",
+    );
+  });
+
+  it("inserts -light before -mobile", () => {
+    assert.equal(
+      lightAssetPath("/assets/images/card-ai-lab-mobile.webp"),
+      "/assets/images/card-ai-lab-light-mobile.webp",
+    );
+  });
+
+  it("leaves already-light and remote URLs alone", () => {
+    assert.equal(
+      lightAssetPath("/assets/images/hero-horizon-light.webp"),
+      "/assets/images/hero-horizon-light.webp",
+    );
+    assert.equal(lightAssetPath("https://cdn.example/x.webp"), undefined);
+    assert.equal(lightAssetPath(undefined), undefined);
+  });
+});
 
 describe("resolveTheme (shipped)", () => {
   it("maps explicit dark/light", () => {
@@ -155,13 +181,51 @@ describe("light token + inventory contracts", () => {
 
   it("pending assets inventory lists blocking light media", async () => {
     const fs = await import("node:fs/promises");
-    const path = new URL(
-      "../../ref/PENDING_ASSETS_LIGHT_MOTION.md",
-      import.meta.url,
-    );
+    const path = new URL("../../ref/PENDING_ASSETS.md", import.meta.url);
     const md = await fs.readFile(path, "utf8");
     assert.match(md, /hero-horizon-light\.webp/);
     assert.match(md, /noise-grain-light\.png/);
-    assert.match(md, /missing/i);
+    assert.match(md, /pendente|regener|falt/i);
+  });
+
+  it("ships light consumption wiring and present principal light files", async () => {
+    const fs = await import("node:fs/promises");
+    const path = await import("node:path");
+    const root = path.join(import.meta.dirname, "../..");
+
+    const themeImage = await fs.readFile(
+      path.join(root, "src/components/ThemeImage/ThemeImage.tsx"),
+      "utf8",
+    );
+    assert.match(themeImage, /lightAssetPath/);
+    assert.match(themeImage, /preferLight/);
+
+    const footer = await fs.readFile(
+      path.join(root, "src/components/Footer/Footer.tsx"),
+      "utf8",
+    );
+    assert.match(footer, /social-github-light\.png/);
+    assert.doesNotMatch(footer, /projects-cube\.png/);
+
+    const indexHtml = await fs.readFile(path.join(root, "index.html"), "utf8");
+    assert.match(indexHtml, /property="og:image"/);
+    assert.match(indexHtml, /og\/home-light\.jpg/);
+
+    const mustExist = [
+      "public/og/home-light.jpg",
+      "public/assets/images/hero-horizon-light.webp",
+      "public/assets/images/card-ai-lab-light.webp",
+      "public/assets/social/social-github-light.png",
+      "public/assets/textures/noise-grain-light.png",
+    ];
+    for (const rel of mustExist) {
+      await fs.access(path.join(root, rel));
+    }
+
+    // og dimensions via file header / sharp not required; size must be non-trivial
+    const ogStat = await fs.stat(path.join(root, "public/og/home-light.jpg"));
+    assert.ok(ogStat.size > 10_000, "home-light.jpg too small");
   });
 });
+
+

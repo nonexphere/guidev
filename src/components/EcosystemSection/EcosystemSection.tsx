@@ -23,7 +23,7 @@ export function EcosystemSection() {
         <header className={styles.header}>
           <p className={styles.eyebrow}>{t.ecosystem.eyebrow}</p>
           <div className={styles.titleRow}>
-            <img
+            <ThemeImage
               className={styles.sideOrnament}
               src="/assets/ornaments/divider-line-diamonds.png"
               alt=""
@@ -32,7 +32,7 @@ export function EcosystemSection() {
             <h2 id="ecosystem-title" className={styles.title}>
               {t.ecosystem.title}
             </h2>
-            <img
+            <ThemeImage
               className={styles.sideOrnament}
               src="/assets/ornaments/divider-line-diamonds.png"
               alt=""

@@ -1,4 +1,5 @@
 import { Button } from "../components/Button/Button";
+import { ThemeImage } from "../components/ThemeImage/ThemeImage";
 import { iniciativasContent } from "../content/iniciativas";
 import { useLocale } from "../i18n/LocaleContext";
 import styles from "./IniciativasPage.module.css";
@@ -30,7 +31,7 @@ export function IniciativasPage() {
             </div>
           </div>
           <div className={styles.heroImage}>
-            <img
+            <ThemeImage
               src="/assets/initiatives/institute-hero-earth-hands.webp"
               alt=""
             />

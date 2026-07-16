@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { ThemeImage } from "../components/ThemeImage/ThemeImage";
 import { projects } from "../content/projetos";
 import { useLocale } from "../i18n/LocaleContext";
 import styles from "./ArticlesIndex.module.css";
@@ -48,27 +49,27 @@ export function ProjetosIndex() {
     <div className={styles.page}>
       <section className={styles.hero}>
         <div className={styles.heroBg} aria-hidden />
-        <img
+        <ThemeImage
           className={`${styles.corner} ${styles.cornerL}`}
           src="/assets/ornaments/ornament-corner-left.png"
           alt=""
           aria-hidden
         />
-        <img
+        <ThemeImage
           className={`${styles.corner} ${styles.cornerR}`}
           src="/assets/ornaments/ornament-corner-right.png"
           alt=""
           aria-hidden
         />
         <div className={`site-container ${styles.heroInner}`}>
-          <img
+          <ThemeImage
             className={styles.emblem}
             src="/assets/brand/brand-symbol-orbit.png"
             alt=""
           />
           <h1 className={styles.title}>{title}</h1>
           <p className={styles.subtitle}>{subtitle}</p>
-          <img
+          <ThemeImage
             className={styles.divider}
             src="/assets/ornaments/divider-ornament.png"
             alt=""
@@ -115,7 +116,11 @@ export function ProjetosIndex() {
         {featured ? (
           <Link to={`/projetos/${featured.slug}`} className={styles.featured}>
             <div className={styles.featuredImage}>
-              <img src={featured.coverImage} alt="" />
+              <ThemeImage
+                src={featured.coverImage}
+                lightSrc={featured.coverImageLight}
+                alt=""
+              />
             </div>
             <div className={styles.featuredBody}>
               <p className={styles.eyebrow}>
@@ -139,7 +144,12 @@ export function ProjetosIndex() {
               className={styles.card}
             >
               <div className={styles.cardImage}>
-                <img src={p.coverImage} alt="" loading="lazy" />
+                <ThemeImage
+                  src={p.coverImage}
+                  lightSrc={p.coverImageLight}
+                  alt=""
+                  loading="lazy"
+                />
               </div>
               <div className={styles.cardBody}>
                 <p className={styles.category}>{p.category}</p>

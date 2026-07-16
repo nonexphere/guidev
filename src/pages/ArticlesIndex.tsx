@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { ThemeImage } from "../components/ThemeImage/ThemeImage";
 import { useLocale } from "../i18n/LocaleContext";
 import { api } from "../lib/api";
 import {
@@ -122,20 +123,20 @@ export function ArticlesIndex() {
     <div className={styles.page}>
       <section className={styles.hero}>
         <div className={styles.heroBg} aria-hidden />
-        <img
+        <ThemeImage
           className={`${styles.corner} ${styles.cornerL}`}
           src="/assets/ornaments/ornament-corner-left.png"
           alt=""
           aria-hidden
         />
-        <img
+        <ThemeImage
           className={`${styles.corner} ${styles.cornerR}`}
           src="/assets/ornaments/ornament-corner-right.png"
           alt=""
           aria-hidden
         />
         <div className={`site-container ${styles.heroInner}`}>
-          <img
+          <ThemeImage
             className={styles.emblem}
             src="/assets/brand/brand-symbol-orbit.png"
             alt=""
@@ -144,7 +145,7 @@ export function ArticlesIndex() {
           />
           <h1 className={styles.title}>{t.articles.title}</h1>
           <p className={styles.subtitle}>{t.articles.subtitle}</p>
-          <img
+          <ThemeImage
             className={styles.divider}
             src="/assets/ornaments/divider-ornament.png"
             alt=""
@@ -204,7 +205,7 @@ export function ArticlesIndex() {
         {featured ? (
           <Link to={`/artigos/${featured.slug}`} className={styles.featured}>
             <div className={styles.featuredImage}>
-              <img src={featured.coverImage} alt="" />
+              <ThemeImage src={featured.coverImage} alt="" />
             </div>
             <div className={styles.featuredBody}>
               <p className={styles.eyebrow}>
@@ -234,7 +235,7 @@ export function ArticlesIndex() {
               className={styles.card}
             >
               <div className={styles.cardImage}>
-                <img src={card.coverImage} alt="" loading="lazy" />
+                <ThemeImage src={card.coverImage} alt="" loading="lazy" />
               </div>
               <div className={styles.cardBody}>
                 {card.category ? (
@@ -263,7 +264,7 @@ export function ArticlesIndex() {
               to={`/artigos/${card.slug}`}
               className={styles.mobileItem}
             >
-              <img src={card.coverImage} alt="" loading="lazy" />
+              <ThemeImage src={card.coverImage} alt="" loading="lazy" />
               <div>
                 {card.category ? (
                   <p className={styles.category}>{card.category}</p>

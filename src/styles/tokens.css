@@ -383,7 +383,6 @@ html[data-theme="light"] {
   --header-scrolled-bg: rgba(246, 241, 232, 0.86);
   --header-scrolled-border: rgba(166, 124, 66, 0.16);
   --mobile-menu-bg: rgba(246, 241, 232, 0.98);
-  /* noise-grain-light.png missing — dark stars texture at low opacity + multiply */
   --texture-noise: url("/assets/textures/noise-grain-light.png"),
     url("/assets/textures/noise-stars.png");
   --texture-noise-opacity: 0.12;
