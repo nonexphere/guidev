@@ -104,7 +104,7 @@ export function ManifestoPage() {
             <section key={s.id} id={s.id} className={styles.sectionItem}>
               <div className={styles.iconCircle} aria-hidden>
                 {s.icon.startsWith("/") ? (
-                  <img src={s.icon} alt="" width={28} height={28} />
+                  <img src={s.icon} alt="" />
                 ) : (
                   s.icon
                 )}
@@ -122,14 +122,16 @@ export function ManifestoPage() {
       <section className={styles.values}>
         <div className="site-container">
           <div className={styles.valuesHeader}>
+            <span className={styles.valuesRule} aria-hidden />
             <p>{c.principlesLabel}</p>
+            <span className={styles.valuesRule} aria-hidden />
           </div>
           <div className={styles.valuesGrid}>
             {c.principles.map((p) => (
               <article key={p.id} className={styles.valueCard}>
                 <div className={styles.valueIcon} aria-hidden>
                   {p.icon.startsWith("/") ? (
-                    <img src={p.icon} alt="" width={40} height={40} />
+                    <img src={p.icon} alt="" />
                   ) : (
                     p.icon
                   )}

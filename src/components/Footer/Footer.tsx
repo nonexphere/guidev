@@ -1,9 +1,23 @@
 import { Link } from "react-router-dom";
+import { contactPageContent } from "../../content/contato";
 import { useLocale } from "../../i18n/LocaleContext";
 import styles from "./Footer.module.css";
 
+const SOCIAL_ICONS: Record<string, string> = {
+  whatsapp: "/assets/social/social-whatsapp.png",
+  linkedin: "/assets/social/social-linkedin.png",
+  github: "/assets/icons/projects-cube.png",
+  instagram: "/assets/social/social-instagram.png",
+  x: "/assets/social/social-x.png",
+  email: "/assets/social/social-email.png",
+};
+
 export function Footer() {
-  const { t } = useLocale();
+  const { lang, t } = useLocale();
+  const contact = contactPageContent[lang] || contactPageContent.pt;
+  const socials = contact.channels.filter((c) =>
+    ["linkedin", "github", "instagram", "whatsapp"].includes(c.id),
+  );
 
   return (
     <footer id="site-footer" className={styles.footer}>
@@ -24,6 +38,46 @@ export function Footer() {
               className={styles.emblem}
             />
           </Link>
+          <div className={styles.identity}>
+            <p className={styles.name}>Guilherme Ferreira</p>
+            <p className={styles.role}>
+              {lang === "en"
+                ? "Software Engineer"
+                : "Engenheiro de Software"}
+            </p>
+          </div>
+          <nav className={styles.links} aria-label="Footer">
+            <Link to="/manifesto">{t.nav.manifesto}</Link>
+            <Link to="/artigos">{t.nav.articles}</Link>
+            <Link to="/projetos">{t.nav.projects}</Link>
+            <Link to="/contato">{t.nav.contact}</Link>
+          </nav>
+          <div className={styles.socials}>
+            {socials.map((s) => (
+              <a
+                key={s.id}
+                href={s.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={s.label}
+              >
+                <img
+                  src={SOCIAL_ICONS[s.id] || SOCIAL_ICONS.email}
+                  alt=""
+                  width={18}
+                  height={18}
+                />
+              </a>
+            ))}
+            <a
+              href="https://x.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="X"
+            >
+              <img src={SOCIAL_ICONS.x} alt="" width={18} height={18} />
+            </a>
+          </div>
           <p className={styles.copy}>{t.footer.copyright}</p>
         </div>
         <img

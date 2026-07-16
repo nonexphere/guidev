@@ -47,14 +47,14 @@ export const manifestoContent: { pt: ManifestoLocale; en: ManifestoLocale } = {
       {
         id: "construir-para-o-mundo-real",
         number: "02",
-        icon: "/assets/icons/projects-cube.png",
+        icon: "/assets/icons/icon-projects-cube.png",
         title: "Construir para o mundo real",
         body: "Valorizamos o que funciona fora das telas. Nossas ideias ganham vida em produtos, serviços e sistemas que transformam contextos.",
       },
       {
         id: "conhecimento-aberto",
         number: "03",
-        icon: "/assets/icons/library.png",
+        icon: "/assets/icons/icon-book-open.png",
         title: "Conhecimento aberto",
         body: "Acreditamos que compartilhar é multiplicar. Produzimos e disponibilizamos conhecimento com generosidade e rigor.",
       },
@@ -83,35 +83,35 @@ export const manifestoContent: { pt: ManifestoLocale; en: ManifestoLocale } = {
     principles: [
       {
         id: "verdade",
-        icon: "/assets/icons/icon-star-compass.png",
+        icon: "/assets/icons/glyph-star-compass.png",
         title: "Verdade",
         description:
           "Buscamos a verdade com honestidade intelectual e transparência.",
       },
       {
         id: "excelencia",
-        icon: "/assets/icons/icon-laurel.png",
+        icon: "/assets/icons/glyph-laurel.png",
         title: "Excelência",
         description:
           "Elevamos o padrão em cada detalhe. Qualidade é respeito ao futuro.",
       },
       {
         id: "integridade",
-        icon: "/assets/icons/shield.png",
+        icon: "/assets/icons/glyph-shield.png",
         title: "Integridade",
         description:
           "Agimos com coerência entre o que pensamos, dizemos e fazemos.",
       },
       {
         id: "disciplina",
-        icon: "/assets/icons/icon-hourglass.png",
+        icon: "/assets/icons/glyph-hourglass.png",
         title: "Disciplina",
         description:
           "Criamos com foco, constância e profundidade. Disciplina é liberdade.",
       },
       {
         id: "humildade",
-        icon: "/assets/icons/icon-sprout.png",
+        icon: "/assets/icons/glyph-sprout.png",
         title: "Humildade",
         description:
           "O aprendizado é contínuo. Escutamos, evoluímos e servimos ao todo.",
@@ -149,14 +149,14 @@ export const manifestoContent: { pt: ManifestoLocale; en: ManifestoLocale } = {
       {
         id: "construir-para-o-mundo-real",
         number: "02",
-        icon: "/assets/icons/projects-cube.png",
+        icon: "/assets/icons/icon-projects-cube.png",
         title: "Build for the real world",
         body: "We value what works beyond screens. Ideas become products, services, and systems that transform contexts.",
       },
       {
         id: "conhecimento-aberto",
         number: "03",
-        icon: "/assets/icons/library.png",
+        icon: "/assets/icons/icon-book-open.png",
         title: "Open knowledge",
         body: "Sharing multiplies. We produce and share knowledge with generosity and rigor.",
       },
@@ -185,35 +185,35 @@ export const manifestoContent: { pt: ManifestoLocale; en: ManifestoLocale } = {
     principles: [
       {
         id: "verdade",
-        icon: "/assets/icons/icon-star-compass.png",
+        icon: "/assets/icons/glyph-star-compass.png",
         title: "Truth",
         description:
           "We seek truth with intellectual honesty and transparency.",
       },
       {
         id: "excelencia",
-        icon: "/assets/icons/icon-laurel.png",
+        icon: "/assets/icons/glyph-laurel.png",
         title: "Excellence",
         description:
           "We raise the standard in every detail. Quality is respect for the future.",
       },
       {
         id: "integridade",
-        icon: "/assets/icons/shield.png",
+        icon: "/assets/icons/glyph-shield.png",
         title: "Integrity",
         description:
           "We act with coherence between what we think, say, and do.",
       },
       {
         id: "disciplina",
-        icon: "/assets/icons/icon-hourglass.png",
+        icon: "/assets/icons/glyph-hourglass.png",
         title: "Discipline",
         description:
           "We create with focus, constancy, and depth. Discipline is freedom.",
       },
       {
         id: "humildade",
-        icon: "/assets/icons/icon-sprout.png",
+        icon: "/assets/icons/glyph-sprout.png",
         title: "Humility",
         description:
           "Learning is continuous. We listen, evolve, and serve the whole.",

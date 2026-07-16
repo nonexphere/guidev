@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { QuickNavigation } from "../components/QuickNavigation/QuickNavigation";
 import { useLocale } from "../i18n/LocaleContext";
 import { api } from "../lib/api";
 import {
@@ -326,8 +325,6 @@ export function ArticlesIndex() {
           </div>
         ) : null}
       </div>
-
-      <QuickNavigation />
     </div>
   );
 }

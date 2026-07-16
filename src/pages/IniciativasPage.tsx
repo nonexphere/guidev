@@ -1,5 +1,4 @@
 import { Button } from "../components/Button/Button";
-import { QuickNavigation } from "../components/QuickNavigation/QuickNavigation";
 import { iniciativasContent } from "../content/iniciativas";
 import { useLocale } from "../i18n/LocaleContext";
 import styles from "./IniciativasPage.module.css";
@@ -86,8 +85,6 @@ export function IniciativasPage() {
           variant="gold_outline_emphasis"
         />
       </div>
-
-      <QuickNavigation />
     </div>
   );
 }

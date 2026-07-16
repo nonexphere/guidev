@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { QuickNavigation } from "../components/QuickNavigation/QuickNavigation";
 import { projects } from "../content/projetos";
 import { useLocale } from "../i18n/LocaleContext";
 import styles from "./ArticlesIndex.module.css";
@@ -155,7 +154,6 @@ export function ProjetosIndex() {
           ))}
         </div>
       </div>
-      <QuickNavigation />
     </div>
   );
 }
