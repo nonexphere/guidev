@@ -8,6 +8,7 @@ import {
   nextPreference,
   readStoredPreference,
   resolveTheme,
+  themeSwitchMode,
   THEME_STORAGE_KEY,
 } from "./resolve.ts";
 
@@ -41,6 +42,79 @@ describe("readStoredPreference (shipped)", () => {
     assert.equal(readStoredPreference(store), "light");
     assert.equal(readStoredPreference({ getItem: () => null }), "system");
     assert.equal(readStoredPreference(null), "system");
+  });
+});
+
+describe("themeSwitchMode (shipped) — defer apply for circular/VT", () => {
+  it("uses immediate when reduced-motion or same resolved", () => {
+    assert.equal(
+      themeSwitchMode({
+        reducedMotion: true,
+        sameResolved: false,
+        hasViewTransition: false,
+      }),
+      "immediate",
+    );
+    assert.equal(
+      themeSwitchMode({
+        reducedMotion: false,
+        sameResolved: true,
+        hasViewTransition: true,
+      }),
+      "immediate",
+    );
+  });
+
+  it("prefers view-transition when available and motion allowed", () => {
+    assert.equal(
+      themeSwitchMode({
+        reducedMotion: false,
+        sameResolved: false,
+        hasViewTransition: true,
+      }),
+      "view-transition",
+    );
+  });
+
+  it("uses circular when no VT and motion allowed (must not pre-apply theme)", () => {
+    assert.equal(
+      themeSwitchMode({
+        reducedMotion: false,
+        sameResolved: false,
+        hasViewTransition: false,
+      }),
+      "circular",
+    );
+  });
+});
+
+describe("reduced-motion CSS contract", () => {
+  it("global.css does not blanket-zero all animation durations", async () => {
+    const fs = await import("node:fs/promises");
+    const globalCss = await fs.readFile(
+      new URL("../styles/global.css", import.meta.url),
+      "utf8",
+    );
+    // Must NOT kill all animations with 0.01ms !important on *
+    assert.equal(
+      /animation-duration:\s*0\.01ms\s*!important/.test(globalCss),
+      false,
+    );
+    assert.match(globalCss, /prefers-reduced-motion:\s*reduce/);
+  });
+
+  it("motion.css keeps short page-enter fade under reduced motion", async () => {
+    const fs = await import("node:fs/promises");
+    const css = await fs.readFile(
+      new URL("../styles/motion.css", import.meta.url),
+      "utf8",
+    );
+    assert.match(css, /page-enter-reduced/);
+    assert.match(css, /--duration-reduced-fade/);
+    assert.match(
+      css,
+      /\.theme-reveal-layer[\s\S]*animation:\s*none\s*!important/,
+    );
   });
 });
 

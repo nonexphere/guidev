@@ -129,10 +129,12 @@
   animation: spin-slow var(--duration-rotation) var(--ease-linear) infinite;
 }
 
-/* Reduced motion — keep short fades only */
+/* Reduced motion — keep short opacity fades (≤120ms), kill large motion */
 @media (prefers-reduced-motion: reduce) {
   .page-enter {
-    animation: page-enter-reduced var(--duration-reduced-fade) linear both;
+    animation: page-enter-reduced var(--duration-reduced-fade) linear both !important;
+    filter: none !important;
+    transform: none !important;
   }
 
   @keyframes page-enter-reduced {
@@ -151,9 +153,12 @@
     transition: opacity var(--duration-reduced-fade) linear;
   }
 
+  /* No circular expand — ThemeContext uses immediate crossfade */
+  .theme-reveal-layer,
   .theme-reveal-layer.is-active {
-    animation: none;
-    opacity: 0;
+    animation: none !important;
+    opacity: 0 !important;
+    clip-path: none !important;
   }
 
   .theme-toggle-icon {
@@ -165,17 +170,20 @@
   }
 
   .nav-underline {
-    transition: none;
+    transition: none !important;
   }
 
   .spin-slow {
-    animation: none;
+    animation: none !important;
   }
 
+  .lift-hover,
   .lift-hover:hover,
+  .lift-button,
   .lift-button:hover,
   .lift-button:active {
-    transform: none;
+    transform: none !important;
+    transition: none !important;
   }
 }
 
@@ -183,4 +191,13 @@ html.rm-reduced .reveal {
   opacity: 1;
   transform: none;
   filter: none;
+}
+
+html.rm-reduced .spin-slow {
+  animation: none !important;
+}
+
+html.rm-reduced .theme-reveal-layer.is-active {
+  animation: none !important;
+  opacity: 0 !important;
 }

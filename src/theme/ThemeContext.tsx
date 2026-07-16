@@ -12,6 +12,7 @@ import {
   nextPreference,
   readStoredPreference,
   resolveTheme,
+  themeSwitchMode,
   THEME_STORAGE_KEY,
   type ResolvedTheme,
   type ThemePreference,
@@ -56,7 +57,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   );
   const [reducedMotion, setReducedMotion] = useState(false);
   const revealRef = useRef<HTMLDivElement | null>(null);
-  const animating = useRef(false);
+  /** When true, preference useEffect must not apply theme (reveal owns apply). */
+  const deferApplyRef = useRef(false);
+  const revealTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -70,20 +73,23 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const next = resolve(preference);
-    setResolved(next);
-    applyResolved(next);
     try {
       localStorage.setItem(THEME_STORAGE_KEY, preference);
     } catch {
       /* ignore */
     }
+    // Circular / VT path commits visual theme itself; skip double-apply.
+    if (deferApplyRef.current) return;
+    const next = resolve(preference);
+    setResolved(next);
+    applyResolved(next);
   }, [preference]);
 
   useEffect(() => {
     if (preference !== "system") return;
     const mq = window.matchMedia("(prefers-color-scheme: light)");
     const onChange = () => {
+      if (deferApplyRef.current) return;
       const next = resolve("system");
       setResolved(next);
       applyResolved(next);
@@ -93,16 +99,35 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [preference]);
 
   const setPreference = useCallback((pref: ThemePreference) => {
+    deferApplyRef.current = false;
     setPreferenceState(pref);
   }, []);
 
+  const commitTheme = useCallback(
+    (nextPref: ThemePreference, nextResolved: ResolvedTheme) => {
+      deferApplyRef.current = false;
+      applyResolved(nextResolved);
+      setResolved(nextResolved);
+      setPreferenceState(nextPref);
+    },
+    [],
+  );
+
   const runCircularReveal = useCallback(
-    (nextResolved: ResolvedTheme, originEl?: HTMLElement | null) => {
+    (
+      nextPref: ThemePreference,
+      nextResolved: ResolvedTheme,
+      originEl?: HTMLElement | null,
+    ) => {
       const layer = revealRef.current;
-      if (!layer || animating.current) {
-        applyResolved(nextResolved);
-        setResolved(nextResolved);
+      if (!layer) {
+        commitTheme(nextPref, nextResolved);
         return;
+      }
+
+      if (revealTimerRef.current != null) {
+        window.clearTimeout(revealTimerRef.current);
+        revealTimerRef.current = null;
       }
 
       const rect = originEl?.getBoundingClientRect();
@@ -111,27 +136,30 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       document.documentElement.style.setProperty("--reveal-x", `${x}px`);
       document.documentElement.style.setProperty("--reveal-y", `${y}px`);
 
-      // Paint new theme under expanding mask
+      // Expand new theme color FROM toggle while document keeps OLD theme.
       layer.style.background =
         nextResolved === "light" ? "#f6f1e8" : "#080807";
-      animating.current = true;
+      deferApplyRef.current = true;
       layer.classList.remove("is-active");
-      // force reflow
       void layer.offsetWidth;
       layer.classList.add("is-active");
 
+      let finished = false;
       const done = () => {
-        applyResolved(nextResolved);
-        setResolved(nextResolved);
+        if (finished) return;
+        finished = true;
         layer.classList.remove("is-active");
-        animating.current = false;
+        if (revealTimerRef.current != null) {
+          window.clearTimeout(revealTimerRef.current);
+          revealTimerRef.current = null;
+        }
         layer.removeEventListener("animationend", done);
+        commitTheme(nextPref, nextResolved);
       };
       layer.addEventListener("animationend", done);
-      // safety timeout
-      window.setTimeout(done, 950);
+      revealTimerRef.current = window.setTimeout(done, 950);
     },
-    [],
+    [commitTheme],
   );
 
   const cycleTheme = useCallback(
@@ -144,29 +172,46 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       } catch {
         /* ignore */
       }
-      setPreferenceState(nextPref);
 
-      if (reducedMotion || nextResolved === resolved) {
-        applyResolved(nextResolved);
-        setResolved(nextResolved);
+      const hasVT =
+        typeof (
+          document as Document & { startViewTransition?: unknown }
+        ).startViewTransition === "function";
+
+      const mode = themeSwitchMode({
+        reducedMotion,
+        sameResolved: nextResolved === resolved,
+        hasViewTransition: hasVT,
+      });
+
+      if (mode === "immediate") {
+        commitTheme(nextPref, nextResolved);
         return;
       }
 
-      // View Transitions API when available
-      const doc = document as Document & {
-        startViewTransition?: (cb: () => void) => { finished: Promise<void> };
-      };
-      if (typeof doc.startViewTransition === "function") {
-        doc.startViewTransition(() => {
+      if (mode === "view-transition") {
+        const doc = document as Document & {
+          startViewTransition: (cb: () => void) => {
+            finished: Promise<void>;
+          };
+        };
+        // Defer preference effect so VT captures old theme first.
+        deferApplyRef.current = true;
+        setPreferenceState(nextPref);
+        const vt = doc.startViewTransition(() => {
           applyResolved(nextResolved);
           setResolved(nextResolved);
+        });
+        void vt.finished.finally(() => {
+          deferApplyRef.current = false;
         });
         return;
       }
 
-      runCircularReveal(nextResolved, originEl);
+      // circular: keep document on OLD theme until expand finishes
+      runCircularReveal(nextPref, nextResolved, originEl);
     },
-    [preference, reducedMotion, resolved, runCircularReveal],
+    [preference, reducedMotion, resolved, commitTheme, runCircularReveal],
   );
 
   const value = useMemo(
@@ -183,11 +228,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   return (
     <ThemeContext.Provider value={value}>
       {children}
-      <div
-        ref={revealRef}
-        className="theme-reveal-layer"
-        aria-hidden
-      />
+      <div ref={revealRef} className="theme-reveal-layer" aria-hidden />
     </ThemeContext.Provider>
   );
 }
@@ -198,7 +239,6 @@ export function useTheme() {
   return ctx;
 }
 
-/** Safe for components that may render outside provider (tests). */
 export function useThemeOptional() {
   return useContext(ThemeContext);
 }

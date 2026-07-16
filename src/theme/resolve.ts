@@ -28,3 +28,19 @@ export function readStoredPreference(
   }
   return "system";
 }
+
+export type ThemeSwitchMode = "immediate" | "view-transition" | "circular";
+
+/**
+ * How cycleTheme should apply the next theme visually.
+ * circular/view-transition must NOT apply via preference useEffect first.
+ */
+export function themeSwitchMode(opts: {
+  reducedMotion: boolean;
+  sameResolved: boolean;
+  hasViewTransition: boolean;
+}): ThemeSwitchMode {
+  if (opts.reducedMotion || opts.sameResolved) return "immediate";
+  if (opts.hasViewTransition) return "view-transition";
+  return "circular";
+}
