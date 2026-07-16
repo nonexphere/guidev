@@ -23,6 +23,11 @@
   opacity: 0.72;
 }
 
+/* Light hero art is higher-key; lift opacity so cream overlay doesn't erase it */
+:global(html[data-theme="light"]) .bgImage {
+  opacity: 0.92;
+}
+
 .bgOverlay {
   position: absolute;
   inset: 0;
