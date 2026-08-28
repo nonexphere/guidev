@@ -1,0 +1,22 @@
+route,type,result,evidence_or_reason
+/,public,PARTIAL,Web gateway confirmed HTML title only; DOM unavailable
+/manifesto,public,BLOQUEADO,No production DOM/repo
+/artigos,public,BLOQUEADO,No production DOM/repo
+/artigos/:slug,public-dynamic,BLOQUEADO,Slugs could not be discovered
+/projetos,public,BLOQUEADO,No production DOM/repo
+/projetos/:slug,public-dynamic,BLOQUEADO,Slugs could not be discovered
+/iniciativas,public,BLOQUEADO,No production DOM/repo
+/instituto,public/alias?,BLOQUEADO,Canonical decision unavailable
+/biblioteca,public,BLOQUEADO,No production DOM/repo
+/contato,public,BLOQUEADO,Form not exercised
+/ecossistema,alias,BLOQUEADO,Redirect not exercised
+/laboratorio,alias,BLOQUEADO,Redirect not exercised
+/arquiteturas,alias,BLOQUEADO,Redirect not exercised
+/pesquisa,alias,BLOQUEADO,Redirect not exercised
+/admin/login,admin,BLOQUEADO,Auth flow not exercised
+/admin,admin,BLOQUEADO,Auth protection not exercised
+/admin/manifesto,admin,BLOQUEADO,Auth protection not exercised
+/admin/contato,admin,BLOQUEADO,Auth protection not exercised
+/admin/artigos,admin,BLOQUEADO,Auth protection not exercised
+/admin/artigos/:slug,admin-dynamic,BLOQUEADO,Slugs/auth not exercised
+/rota-inexistente,invalid,BLOQUEADO,404/status behavior unavailable

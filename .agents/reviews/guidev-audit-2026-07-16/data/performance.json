@@ -1,0 +1,11 @@
+{
+  "status": "BLOQUEADO",
+  "runs": [],
+  "reason": "Repository/runtime unavailable; no Lighthouse fabricated",
+  "required_runs": [
+    "production-mobile x3",
+    "production-desktop x3",
+    "local-mobile x3",
+    "local-desktop x3"
+  ]
+}
