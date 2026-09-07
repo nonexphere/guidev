@@ -1,0 +1,16 @@
+{
+  "audit_date": "2026-07-16",
+  "status": "PARTIAL_BLOCKED",
+  "task_sha256": "aed74dbbfc533b29bd24020354ef52a11c6dc98b3ff84f00abb6b9fc0eb51e49",
+  "issues": 16,
+  "asset_records_documentary": 49,
+  "routes_inventoried": 21,
+  "viewports_requested": 30,
+  "dynamic_viewports_executed": 0,
+  "screenshots": 0,
+  "videos": 0,
+  "lighthouse_runs": 0,
+  "axe_runs": 0,
+  "repo_access": false,
+  "production_dom_access": false
+}

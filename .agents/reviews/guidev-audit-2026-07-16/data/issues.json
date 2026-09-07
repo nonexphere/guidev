@@ -1,0 +1,442 @@
+[
+  {
+    "id": "DOCS-001",
+    "title": "Inventários canônicos de assets se contradizem no mesmo dia",
+    "severity": "P1",
+    "category": "docs",
+    "subcategory": "source-of-truth",
+    "confidence": "CONFIRMADO",
+    "source": "documentation",
+    "route": "global",
+    "viewport": "n/a",
+    "theme": "light",
+    "status": "OPEN",
+    "summary": "`ref/PENDING_ASSETS.md` declara que todos os itens listados estão ausentes e que `public/og/` não existe; `ref/OTI_PRONTUARIO_ASSETS.md`, produzido no mesmo dia, afirma que cerca de 151 variantes light e os OGs 1200×630 existem, embora muitos estejam ruins.",
+    "impact": "Agentes e pessoas podem gerar arquivos duplicados, sobrescrever material existente, estimar o trabalho incorretamente e tomar decisões de deploy com base em estado falso.",
+    "actual": "Duas fontes tratadas como inventário de engenharia apresentam estados mutuamente exclusivos.",
+    "expected": "Um inventário único, gerado do filesystem e versionado com timestamp/commit, distinguindo `missing`, `present_bad`, `present_ok`, `unused` e `not_wired`.",
+    "evidence": [
+      "File Library: PENDING_ASSETS.md",
+      "File Library: OTI_PRONTUARIO_ASSETS.md"
+    ],
+    "cause": "Documentos atualizados por fluxos diferentes sem reconciliação automática com o repositório.",
+    "recommendation": "Substituir listas manuais por `assets.csv/json` gerado por script; manter um único arquivo canônico e transformar os demais em links/visões derivadas.",
+    "acceptance": [
+      "Inventário reproduzível contém hash e dimensão de cada arquivo",
+      "Nenhum path aparece simultaneamente como ausente e existente",
+      "CI falha quando a documentação divergir do filesystem"
+    ]
+  },
+  {
+    "id": "ASSET-001",
+    "title": "Pipeline de recorte light produziu artefatos e baixa fidelidade em escala",
+    "severity": "P1",
+    "category": "asset",
+    "subcategory": "pipeline-quality",
+    "confidence": "ALTAMENTE PROVÁVEL",
+    "source": "documentation",
+    "route": "multiple",
+    "viewport": "all",
+    "theme": "light",
+    "status": "OPEN",
+    "summary": "O prontuário interno relata aproximadamente 151 arquivos `*-light.*` extraídos de spritesheets com chroma magenta e crop, muitos com resolução baixa, proporção ou composição incorreta.",
+    "impact": "Artefatos magenta, crops inadequados, pixelização e inconsistência de composição podem afetar várias páginas e breakpoints.",
+    "actual": "Assets finais foram derivados de sheets de múltiplos frames, sem garantia de resolução/aspecto equivalentes ao par dark.",
+    "expected": "Um asset final por path, sem chroma residual, com resolução e composição alinhadas ao par dark e aos boards light.",
+    "evidence": [
+      "OTI_PRONTUARIO_ASSETS.md: contexto e critérios de rejeição"
+    ],
+    "cause": "Uso de recortes de spritesheet como arte final sem etapa rígida de QA binário/visual.",
+    "recommendation": "Regenerar a lista P0/P1 a partir das referências dark; validar automaticamente dimensões, razão, bytes, alpha e pixels magenta antes de aceitar.",
+    "acceptance": [
+      "Zero resíduo magenta/checker nos assets publicados",
+      "Largura light >=70% do par dark, salvo ícones",
+      "Diferença de aspect ratio <=0,15",
+      "Revisão visual 200% aprovada"
+    ]
+  },
+  {
+    "id": "ASSET-002",
+    "title": "Assets principais de projetos não possuem variantes light aprovadas",
+    "severity": "P1",
+    "category": "asset",
+    "subcategory": "missing-theme-variants",
+    "confidence": "ALTAMENTE PROVÁVEL",
+    "source": "documentation",
+    "route": "/projetos e /projetos/:slug",
+    "viewport": "all",
+    "theme": "light",
+    "status": "OPEN",
+    "summary": "Os documentos listam como ausentes `project-hero-ai-brain-light.webp`, `project-featured-ai-lab-light.webp`, `project-card-ai-brain-light.webp` e `note-quill-geometry-light.webp`.",
+    "impact": "Listagem e detalhe de projetos exibem fallback dark sobre superfície cream, quebrando contraste, unidade visual e fidelidade ao mock light.",
+    "actual": "O mecanismo tenta variante light e cai no dark quando recebe 404.",
+    "expected": "Todos os heros/cards de projeto têm variante light final no mesmo aspect ratio do par dark.",
+    "evidence": [
+      "PENDING_ASSETS.md: PR-001…PR-005",
+      "OTI_PRONTUARIO_ASSETS.md: seção B1"
+    ],
+    "cause": "Feature de tema implementada antes de concluir o pacote de imagens.",
+    "recommendation": "Gerar primeiro os quatro faltantes e validar `ThemeImage`/preload em listagem e todos os slugs.",
+    "acceptance": [
+      "Nenhum request de variante light retorna 404",
+      "Nenhum fallback dark é usado no tema light",
+      "Cards e heros preservam foco e composição em desktop/mobile"
+    ]
+  },
+  {
+    "id": "ASSET-003",
+    "title": "Card light de servidores está muito abaixo da resolução e com aspecto errado",
+    "severity": "P2",
+    "category": "asset",
+    "subcategory": "low-resolution",
+    "confidence": "ALTAMENTE PROVÁVEL",
+    "source": "documentation",
+    "route": "/projetos",
+    "viewport": "desktop/tablet",
+    "theme": "light",
+    "status": "OPEN",
+    "summary": "`project-card-servers-light.webp` é documentado como 336×294 (~11 KB), enquanto o par dark é 900×600; há ainda irmão de ~9 KB.",
+    "impact": "Upscale perceptível, crop divergente e card visualmente inferior em telas comuns e DPR 2.",
+    "actual": "Razão aproximada 1,14 contra 1,50 do dark, além de apenas 37% da largura.",
+    "expected": "900×600 WebP de alta qualidade e motivo equivalente ao dark.",
+    "evidence": [
+      "OTI_PRONTUARIO_ASSETS.md: A6"
+    ],
+    "cause": "Recorte pequeno de sprite reutilizado como cover de card grande.",
+    "recommendation": "Regenerar 900×600 e descartar/arquivar duplicata fraca se não houver uso.",
+    "acceptance": [
+      "Dimensão >=900×600",
+      "Aspect ratio 1,50 ±0,03",
+      "Sem upscale no maior tamanho renderizado previsto"
+    ]
+  },
+  {
+    "id": "ASSET-004",
+    "title": "Card light do Instituto tem proporção incompatível com o par dark",
+    "severity": "P2",
+    "category": "asset",
+    "subcategory": "aspect-ratio",
+    "confidence": "ALTAMENTE PROVÁVEL",
+    "source": "documentation",
+    "route": "/ e /iniciativas",
+    "viewport": "all",
+    "theme": "light",
+    "status": "OPEN",
+    "summary": "`card-institute-world-light.webp` é descrito como 522×327 (1,60), contra 900×675 (1,33) do dark.",
+    "impact": "`object-fit: cover` precisa cortar mais conteúdo ou deixa composição diferente do mock, com risco de cortar mãos/planeta.",
+    "actual": "Resolução baixa e diferença de razão de 0,27.",
+    "expected": "900×675, composição equivalente e sujeito central protegido para crops mobile.",
+    "evidence": [
+      "OTI_PRONTUARIO_ASSETS.md: A5"
+    ],
+    "cause": "Asset derivado de frame com formato diferente do slot final.",
+    "recommendation": "Regenerar no formato nativo do card e criar variante mobile deliberada.",
+    "acceptance": [
+      "900×675 aprovado",
+      "Assunto principal visível em todos os crops",
+      "Desktop e mobile comparados ao board"
+    ]
+  },
+  {
+    "id": "ASSET-005",
+    "title": "Capa destacada de artigo light será ampliada acima da resolução útil",
+    "severity": "P2",
+    "category": "asset",
+    "subcategory": "low-resolution",
+    "confidence": "ALTAMENTE PROVÁVEL",
+    "source": "documentation",
+    "route": "/artigos e /artigos/:slug",
+    "viewport": "desktop/DPR2",
+    "theme": "light",
+    "status": "OPEN",
+    "summary": "`article-featured-horizon-light.webp` está documentado como 522×353 (~14 KB), contra 1200×720 no dark.",
+    "impact": "A imagem tende a pixelizar no destaque e pode gerar composição/crop divergente.",
+    "actual": "43,5% da largura do par dark e razão 1,48 contra 1,67.",
+    "expected": "No mínimo 1200×720, ideal 1600×900 para hero.",
+    "evidence": [
+      "OTI_PRONTUARIO_ASSETS.md: A7"
+    ],
+    "cause": "Export de baixa resolução aceito como variante final.",
+    "recommendation": "Regenerar capa e thumbnail separadamente; não usar a mesma miniatura como hero.",
+    "acceptance": [
+      "Hero >=1200×720",
+      "Thumbnail tem arquivo próprio",
+      "DPR efetivo não exige upscale"
+    ]
+  },
+  {
+    "id": "ASSET-006",
+    "title": "Hero light de Instituto tem resolução severamente insuficiente",
+    "severity": "P1",
+    "category": "asset",
+    "subcategory": "hero-low-resolution",
+    "confidence": "ALTAMENTE PROVÁVEL",
+    "source": "documentation",
+    "route": "/iniciativas e /instituto",
+    "viewport": "desktop/ultrawide",
+    "theme": "light",
+    "status": "OPEN",
+    "summary": "`institute-hero-earth-hands-light.webp` é documentado como 522×327, enquanto o dark é 1600×900.",
+    "impact": "Pixelização severa e perda do principal elemento visual em uma rota institucional importante, especialmente em 1440px+, DPR 2 e ultrawide.",
+    "actual": "32,6% da largura do par dark e razão diferente.",
+    "expected": "1600×900 ou 1920×1080, mais card 900×600 alinhado.",
+    "evidence": [
+      "OTI_PRONTUARIO_ASSETS.md: A8"
+    ],
+    "cause": "Frame pequeno de spritesheet usado como hero.",
+    "recommendation": "Regenerar o hero antes de habilitar tema light publicamente.",
+    "acceptance": [
+      "Hero >=1600×900",
+      "Sem upscale no viewport 1920×1080 DPR1",
+      "Crop mobile mantém mãos e Terra"
+    ]
+  },
+  {
+    "id": "ASSET-007",
+    "title": "Ícone de envio light é um crop minúsculo e não quadrado",
+    "severity": "P2",
+    "category": "asset",
+    "subcategory": "icon-quality",
+    "confidence": "ALTAMENTE PROVÁVEL",
+    "source": "documentation",
+    "route": "/contato",
+    "viewport": "all",
+    "theme": "light",
+    "status": "OPEN",
+    "summary": "`icon-send-light.png` é documentado como 64×60, contra 193×193 no dark.",
+    "impact": "Ícone borrado, desalinhado e potencial alteração de layout/área clicável no CTA do formulário.",
+    "actual": "Canvas não quadrado, aproximadamente um terço da resolução de referência.",
+    "expected": "192×192 RGBA, glifo centralizado e padding consistente.",
+    "evidence": [
+      "OTI_PRONTUARIO_ASSETS.md: A9"
+    ],
+    "cause": "Crop direto do sheet data3.",
+    "recommendation": "Regenerar/exportar vetor ou PNG 192×192 e validar bounding box visual.",
+    "acceptance": [
+      "Canvas 192×192",
+      "Centro óptico alinhado",
+      "Sem disco escuro indesejado no tema light"
+    ]
+  },
+  {
+    "id": "ASSET-008",
+    "title": "Textura de grain light é pequena para o padrão desejado",
+    "severity": "P3",
+    "category": "asset",
+    "subcategory": "texture-quality",
+    "confidence": "ALTAMENTE PROVÁVEL",
+    "source": "documentation",
+    "route": "global",
+    "viewport": "all",
+    "theme": "light",
+    "status": "OPEN",
+    "summary": "`noise-grain-light.png` é documentado como 309×324, enquanto o target editorial é 512 ou 1024 quadrado.",
+    "impact": "Repetição perceptível, seam ou padrão visual óbvio em superfícies grandes, sobretudo ultrawide.",
+    "actual": "Tile pequeno e não quadrado.",
+    "expected": "Textura seamless 1024×1024, sutil e sem starfield.",
+    "evidence": [
+      "OTI_PRONTUARIO_ASSETS.md: A10"
+    ],
+    "cause": "Recorte reaproveitado sem geração seamless.",
+    "recommendation": "Criar tile quadrado seamless e testar em 3440×1440.",
+    "acceptance": [
+      "Sem emendas visíveis",
+      "Sem repetição óbvia em ultrawide",
+      "Sem estrelas ou magenta residual"
+    ]
+  },
+  {
+    "id": "SEO-001",
+    "title": "Metadado Open Graph image não está conectado no HTML",
+    "severity": "P2",
+    "category": "seo",
+    "subcategory": "open-graph",
+    "confidence": "ALTAMENTE PROVÁVEL",
+    "source": "documentation",
+    "route": "all public routes",
+    "viewport": "n/a",
+    "theme": "both",
+    "status": "OPEN",
+    "summary": "O inventário interno afirma que `index.html` ainda não possui `og:image`, com wiring planejado após a geração dos arquivos.",
+    "impact": "Compartilhamentos podem aparecer sem imagem ou com preview genérico; páginas e slugs não têm identidade social específica.",
+    "actual": "Há especificação de OGs, mas o metadado não está conectado segundo a documentação.",
+    "expected": "OG/Twitter por rota, URL absoluta, 1200×630, status 200 e cache adequado.",
+    "evidence": [
+      "PENDING_ASSETS.md: seção P2 Open Graph"
+    ],
+    "cause": "Entrega de arte e implementação de metadata foram separadas e a segunda não foi concluída.",
+    "recommendation": "Implementar metadata por rota e testes automatizados de URL/status/dimensões.",
+    "acceptance": [
+      "Cada rota pública possui `og:image` absoluto",
+      "Imagem responde 200 e 1200×630",
+      "Slugs têm título/descrição/imagem específicos"
+    ]
+  },
+  {
+    "id": "SEO-002",
+    "title": "Estado dos OGs é contraditório entre documentação de engenharia",
+    "severity": "P2",
+    "category": "seo",
+    "subcategory": "asset-inventory",
+    "confidence": "CONFIRMADO",
+    "source": "documentation",
+    "route": "all public routes",
+    "viewport": "n/a",
+    "theme": "light",
+    "status": "OPEN",
+    "summary": "`PENDING_ASSETS.md` diz que `public/og/` não existe; o prontuário afirma que nove OGs light 1200×630 existem, mas com qualidade inconsistente.",
+    "impact": "Não é possível saber se o próximo passo é gerar, regenerar ou apenas ligar os arquivos; risco de regressão e retrabalho.",
+    "actual": "Estados mutuamente exclusivos para a mesma pasta/arquivos.",
+    "expected": "Inventário gerado do commit com presença, hash, dimensão, qualidade e uso.",
+    "evidence": [
+      "PENDING_ASSETS.md: P2 Open Graph",
+      "OTI_PRONTUARIO_ASSETS.md: contexto/P2 OG"
+    ],
+    "cause": "Documentos desatualizados ou produzidos em snapshots diferentes sem SHA.",
+    "recommendation": "Adicionar commit SHA/timestamp e gerar inventário automaticamente.",
+    "acceptance": [
+      "Estado de cada OG é verificável no commit",
+      "Documentos não divergem",
+      "Preview social validado em ambiente publicado"
+    ]
+  },
+  {
+    "id": "CODE-001",
+    "title": "Wiring de assets light é incompleto fora da Home",
+    "severity": "P2",
+    "category": "code",
+    "subcategory": "theme-assets",
+    "confidence": "ALTAMENTE PROVÁVEL",
+    "source": "documentation",
+    "route": "projetos, biblioteca, artigos, footer/contato",
+    "viewport": "all",
+    "theme": "light",
+    "status": "OPEN",
+    "summary": "O prontuário separa como pendência de engenharia conectar `imageLight` em projetos, biblioteca, artigos, Footer social e OG; também afirma que social light existe, porém o app ainda usa paths dark.",
+    "impact": "Mesmo assets existentes ou regenerados podem nunca aparecer; o tema light permanece parcialmente dark.",
+    "actual": "Home usa ThemeImage/paths explícitos, mas outras áreas teriam hardcodes ou ausência de `imageLight`.",
+    "expected": "Toda imagem temática passa por contrato único com dark/light/mobile/thumb e fallback observável.",
+    "evidence": [
+      "OTI_PRONTUARIO_ASSETS.md: contexto e “Fora do escopo OTI”"
+    ],
+    "cause": "Adoção incremental do componente de tema.",
+    "recommendation": "Mapear todos os `<img>`/backgrounds; migrar para um contrato tipado; falhar em desenvolvimento quando variante obrigatória faltar.",
+    "acceptance": [
+      "Nenhuma rota light carrega path dark não autorizado",
+      "Todos os registros de conteúdo suportam variantes",
+      "Teste E2E intercepta 404 e fallback"
+    ]
+  },
+  {
+    "id": "DESIGN-001",
+    "title": "Tema light não está pronto para equivalência visual com os mocks",
+    "severity": "P1",
+    "category": "design",
+    "subcategory": "theme-readiness",
+    "confidence": "ALTAMENTE PROVÁVEL",
+    "source": "documentation",
+    "route": "global",
+    "viewport": "all",
+    "theme": "light",
+    "status": "OPEN",
+    "summary": "O inventário estima 11 entradas P0 para a Home, cerca de 35 pares fotográficos P1, 9 OGs e grupos de polish, totalizando aproximadamente 60 entradas geráveis.",
+    "impact": "Habilitar o tema light antes desse fechamento cria experiência inconsistente entre rotas e pode expor assets dark, de baixa resolução ou com artefatos.",
+    "actual": "Código de tema/motion é alegadamente existente, mas a camada de assets está incompleta e sem QA final.",
+    "expected": "Feature flag permanece controlada até todos os P0/P1 e testes visuais essenciais passarem.",
+    "evidence": [
+      "PENDING_ASSETS.md: contagem e stop de engenharia"
+    ],
+    "cause": "Implementação técnica e produção de arte avançaram em ritmos diferentes.",
+    "recommendation": "Definir release gate light: zero P0, zero 404, páginas críticas visualmente aprovadas em 390/768/1440/1920.",
+    "acceptance": [
+      "Todos os P0 fechados",
+      "P1 crítico fechado ou fallback explicitamente aprovado",
+      "Regressão visual dark/light aprovada"
+    ]
+  },
+  {
+    "id": "DESIGN-002",
+    "title": "Instituto versus Iniciativas não possui contrato canônico comprovado",
+    "severity": "P2",
+    "category": "design",
+    "subcategory": "information-architecture",
+    "confidence": "AMBIGUIDADE DE DESIGN",
+    "source": "audit-brief",
+    "route": "/instituto e /iniciativas",
+    "viewport": "all",
+    "theme": "both",
+    "status": "OPEN",
+    "summary": "A tarefa exige decidir se as duas rotas são alias deliberado, duplicação, naming indefinido ou problema de SEO; nenhuma fonte acessível comprovou a decisão.",
+    "impact": "Risco de conteúdo duplicado, navegação inconsistente, canonical incorreto e confusão editorial.",
+    "actual": "Há duas nomenclaturas/rotas previstas e documentação de assets sob `initiatives/` usando “institute”.",
+    "expected": "Uma rota e nome canônicos, com redirect/canonical explícitos para a alternativa.",
+    "evidence": [
+      "Brief de auditoria",
+      "Paths de assets `initiatives/institute-*`"
+    ],
+    "cause": "Evolução do naming sem decisão formal registrada.",
+    "recommendation": "Registrar ADR de IA/SEO e aplicar a decisão em header, conteúdo, metadata, sitemap e redirects.",
+    "acceptance": [
+      "Nome canônico aprovado",
+      "Redirect preserva query/hash",
+      "Canonical e sitemap apontam apenas para a rota escolhida"
+    ]
+  },
+  {
+    "id": "NAV-001",
+    "title": "Biblioteca versus Pesquisa e presença no header permanecem ambíguas",
+    "severity": "P3",
+    "category": "nav",
+    "subcategory": "information-architecture",
+    "confidence": "AMBIGUIDADE DE DESIGN",
+    "source": "audit-brief",
+    "route": "/biblioteca e /pesquisa",
+    "viewport": "all",
+    "theme": "both",
+    "status": "OPEN",
+    "summary": "O contrato pede validar `/biblioteca`, o alias `/pesquisa` e se Biblioteca deve aparecer na navegação, mas não há decisão canônica acessível.",
+    "impact": "Usuários e mecanismos de busca podem encontrar labels/URLs diferentes para o mesmo conteúdo.",
+    "actual": "A relação é solicitada como decisão humana pendente, não como regra resolvida.",
+    "expected": "Label, rota canônica, alias e estado ativo documentados.",
+    "evidence": [
+      "Brief de auditoria"
+    ],
+    "cause": "Arquitetura de informação ainda não congelada.",
+    "recommendation": "Escolher label/URL e escrever testes de navegação/redirect.",
+    "acceptance": [
+      "Header usa um único label",
+      "Alias retorna redirect correto",
+      "Estado ativo funciona na rota final"
+    ]
+  },
+  {
+    "id": "MOTION-001",
+    "title": "Status do sistema de motion existe apenas como afirmação documental",
+    "severity": "P2",
+    "category": "motion",
+    "subcategory": "verification-gap",
+    "confidence": "BLOQUEADO",
+    "source": "documentation",
+    "route": "global",
+    "viewport": "all",
+    "theme": "both",
+    "status": "OPEN",
+    "summary": "`PENDING_ASSETS.md` declara tokens, circular reveal, crossfade reduced-motion, page enter, scroll reveal e underline implementados, mas o source, build e produção não puderam ser acessados nesta execução.",
+    "impact": "Não há evidência objetiva de conformidade token a token, reduced motion, FPS, cleanup ou compatibilidade.",
+    "actual": "Somente declaração de status; zero vídeo, trace ou computed style coletado.",
+    "expected": "Inventário executado no build, vídeos normal/slow, reduced motion e comparação com `ref/motion/system.json`.",
+    "evidence": [
+      "PENDING_ASSETS.md: seção Motion",
+      "evidence/repository-access.log",
+      "evidence/network-probe.log"
+    ],
+    "cause": "Bloqueio externo de acesso ao repositório e runtime nesta sessão.",
+    "recommendation": "Executar `scripts/audit-playwright.mjs` e revisão estática quando o workspace estiver montado.",
+    "acceptance": [
+      "Tokens comparados e documentados",
+      "Reduced motion testado",
+      "Sem conteúdo preso invisível",
+      "Trace sem long tasks relevantes"
+    ]
+  }
+]

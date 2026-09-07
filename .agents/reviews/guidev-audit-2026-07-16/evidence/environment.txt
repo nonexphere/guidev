@@ -1,0 +1,23 @@
+audit_started=2026-07-16T23:00:20+00:00
+timezone=
+uname=Linux 5f1b2f3b88cb 4.4.0 #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 GNU/Linux
+os_release:
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.3
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+node=v22.16.0
+npm=10.9.2
+python=Python 3.13.5
+git=git version 2.47.3
+chromium=Chromium 144.0.7559.96 built on Debian GNU/Linux 13 (trixie)
+firefox=unavailable
+webkit=unavailable
+task_file=/mnt/data/Markdown(2).md colado
+aed74dbbfc533b29bd24020354ef52a11c6dc98b3ff84f00abb6b9fc0eb51e49  /mnt/data/Markdown(2).md colado

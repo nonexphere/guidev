@@ -1,0 +1,50 @@
+path,group,documented_state,width,height,dark_width,dark_height,binary_inspected,render_inspected,priority,notes,evidence_source
+public/assets/projects/project-hero-ai-brain-light.webp,projects,missing,,,1400,800,false,false,P1,Hero detail AI Lab,internal docs
+public/assets/projects/project-featured-ai-lab-light.webp,projects,missing,,,1400,800,false,false,P1,Featured projects cover,internal docs
+public/assets/projects/project-card-ai-brain-light.webp,projects,missing,,,900,600,false,false,P1,Projects card,internal docs
+public/assets/projects/note-quill-geometry-light.webp,projects,missing,,,900,600,false,false,P1,Project/card visual,internal docs
+public/assets/projects/project-card-servers-light.webp,projects,present_bad,336,294,900,600,false,false,P2,~11 KB; wrong aspect,internal docs
+public/assets/projects/project-card-cloud-servers-light.webp,projects,present_bad,,,,,false,false,P3,~9 KB documented weak sibling,internal docs
+public/assets/images/card-institute-world-light.webp,home,present_bad,522,327,900,675,false,false,P2,aspect 1.60 vs 1.33,internal docs
+public/assets/articles/covers/article-featured-horizon-light.webp,articles,present_bad,522,353,1200,720,false,false,P2,~14 KB,internal docs
+public/assets/initiatives/institute-hero-earth-hands-light.webp,initiatives,present_bad,522,327,1600,900,false,false,P1,very low for hero,internal docs
+public/assets/icons/icon-send-light.png,icons,present_bad,64,60,193,193,false,false,P2,small non-square crop,internal docs
+public/assets/textures/noise-grain-light.png,textures,present_weak,309,324,,,false,false,P3,ideal 512/1024 seamless,internal docs
+public/og/home-light.jpg,og,contradictory_presence,1200,630,,,false,false,P2,PENDING says missing/folder absent; OTI says exists but inconsistent,internal docs
+public/og/manifesto-light.jpg,og,contradictory_presence,1200,630,,,false,false,P2,PENDING says missing/folder absent; OTI says exists but inconsistent,internal docs
+public/og/artigos-light.jpg,og,contradictory_presence,1200,630,,,false,false,P2,PENDING says missing/folder absent; OTI says exists but inconsistent,internal docs
+public/og/artigo-light.jpg,og,contradictory_presence,1200,630,,,false,false,P2,PENDING says missing/folder absent; OTI says exists but inconsistent,internal docs
+public/og/projetos-light.jpg,og,contradictory_presence,1200,630,,,false,false,P2,PENDING says missing/folder absent; OTI says exists but inconsistent,internal docs
+public/og/projeto-light.jpg,og,contradictory_presence,1200,630,,,false,false,P2,PENDING says missing/folder absent; OTI says exists but inconsistent,internal docs
+public/og/biblioteca-light.jpg,og,contradictory_presence,1200,630,,,false,false,P2,PENDING says missing/folder absent; OTI says exists but inconsistent,internal docs
+public/og/contato-light.jpg,og,contradictory_presence,1200,630,,,false,false,P2,PENDING says missing/folder absent; OTI says exists but inconsistent,internal docs
+public/og/iniciativas-light.jpg,og,contradictory_presence,1200,630,,,false,false,P2,PENDING says missing/folder absent; OTI says exists but inconsistent,internal docs
+public/assets/images/hero-horizon-light.webp,home,missing_or_bad,,,,,false,false,P0,P0/P1 per docs,internal docs
+public/assets/images/hero-horizon-mobile-light.webp,home,missing_or_bad,,,,,false,false,P0,P0/P1 per docs,internal docs
+public/assets/images/card-ai-lab-light.webp,home,missing_or_bad,,,,,false,false,P0,P0/P1 per docs,internal docs
+public/assets/images/card-ai-lab-mobile-light.webp,home,missing_or_bad,,,,,false,false,P0,P0/P1 per docs,internal docs
+public/assets/images/card-scale-architecture-light.webp,home,missing_or_bad,,,,,false,false,P0,P0/P1 per docs,internal docs
+public/assets/images/card-scale-architecture-mobile-light.webp,home,missing_or_bad,,,,,false,false,P0,P0/P1 per docs,internal docs
+public/assets/images/card-notebooks-articles-light.webp,home,missing_or_bad,,,,,false,false,P0,P0/P1 per docs,internal docs
+public/assets/images/card-notebooks-articles-mobile-light.webp,home,missing_or_bad,,,,,false,false,P0,P0/P1 per docs,internal docs
+public/assets/images/card-institute-world-mobile-light.webp,home,missing_or_bad,,,,,false,false,P0,P0/P1 per docs,internal docs
+public/assets/articles/covers/article-cover-purpose-horizon-light.webp,articles,missing_or_bad,,,,,false,false,P1,listed pair requiring generation/review,internal docs
+public/assets/articles/covers/article-featured-horizon-thumb-light.webp,articles,missing_or_bad,,,,,false,false,P1,listed pair requiring generation/review,internal docs
+public/assets/articles/covers/article-card-architecture-building-light.webp,articles,missing_or_bad,,,,,false,false,P1,listed pair requiring generation/review,internal docs
+public/assets/articles/covers/article-card-architecture-building-thumb-light.webp,articles,missing_or_bad,,,,,false,false,P1,listed pair requiring generation/review,internal docs
+public/assets/articles/covers/article-card-sacred-geometry-light.webp,articles,missing_or_bad,,,,,false,false,P1,listed pair requiring generation/review,internal docs
+public/assets/articles/covers/article-card-sacred-geometry-thumb-light.webp,articles,missing_or_bad,,,,,false,false,P1,listed pair requiring generation/review,internal docs
+public/assets/articles/covers/article-card-sacred-geometry-wide-light.webp,articles,missing_or_bad,,,,,false,false,P1,listed pair requiring generation/review,internal docs
+public/assets/articles/covers/article-card-circular-tech-light.webp,articles,missing_or_bad,,,,,false,false,P1,listed pair requiring generation/review,internal docs
+public/assets/articles/covers/article-card-circular-tech-thumb-light.webp,articles,missing_or_bad,,,,,false,false,P1,listed pair requiring generation/review,internal docs
+public/assets/articles/covers/article-card-network-nodes-light.webp,articles,missing_or_bad,,,,,false,false,P1,listed pair requiring generation/review,internal docs
+public/assets/articles/covers/article-card-network-nodes-thumb-light.webp,articles,missing_or_bad,,,,,false,false,P1,listed pair requiring generation/review,internal docs
+public/assets/articles/covers/article-card-library-candle-light.webp,articles,missing_or_bad,,,,,false,false,P1,listed pair requiring generation/review,internal docs
+public/assets/articles/covers/article-card-library-candle-thumb-light.webp,articles,missing_or_bad,,,,,false,false,P1,listed pair requiring generation/review,internal docs
+public/assets/articles/covers/article-card-city-night-light.webp,articles,missing_or_bad,,,,,false,false,P1,listed pair requiring generation/review,internal docs
+public/assets/articles/covers/article-card-city-night-thumb-light.webp,articles,missing_or_bad,,,,,false,false,P1,listed pair requiring generation/review,internal docs
+public/assets/articles/covers/article-card-city-night-hero-light.webp,articles,missing_or_bad,,,,,false,false,P1,listed pair requiring generation/review,internal docs
+public/assets/initiatives/institute-hero-earth-hands-card-light.webp,initiatives,present_or_missing_conflict,,,,,false,false,P1,docs disagree on state,internal docs
+public/assets/initiatives/front-education-light.webp,initiatives,present_or_missing_conflict,,,,,false,false,P1,docs disagree on state,internal docs
+public/assets/library/library-featured-books-cube-light.webp,library,present_or_missing_conflict,,,,,false,false,P1,docs disagree on state,internal docs
+public/assets/library/library-education-hall-light.webp,library,present_or_missing_conflict,,,,,false,false,P1,docs disagree on state,internal docs

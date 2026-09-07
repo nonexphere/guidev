@@ -1,0 +1,169 @@
+route,browser,viewport,theme,state,result,notes
+/,Chromium,390x844,dark,default,PARTIAL,Web gateway confirmed HTML title only; DOM unavailable
+/,Chromium,390x844,light,default,BLOQUEADO,Web gateway confirmed HTML title only; DOM unavailable
+/,Chromium,768x1024,dark,default,PARTIAL,Web gateway confirmed HTML title only; DOM unavailable
+/,Chromium,768x1024,light,default,BLOQUEADO,Web gateway confirmed HTML title only; DOM unavailable
+/,Chromium,1440x900,dark,default,PARTIAL,Web gateway confirmed HTML title only; DOM unavailable
+/,Chromium,1440x900,light,default,BLOQUEADO,Web gateway confirmed HTML title only; DOM unavailable
+/,Chromium,1920x1080,dark,default,PARTIAL,Web gateway confirmed HTML title only; DOM unavailable
+/,Chromium,1920x1080,light,default,BLOQUEADO,Web gateway confirmed HTML title only; DOM unavailable
+/manifesto,Chromium,390x844,dark,default,BLOQUEADO,No production DOM/repo
+/manifesto,Chromium,390x844,light,default,BLOQUEADO,No production DOM/repo
+/manifesto,Chromium,768x1024,dark,default,BLOQUEADO,No production DOM/repo
+/manifesto,Chromium,768x1024,light,default,BLOQUEADO,No production DOM/repo
+/manifesto,Chromium,1440x900,dark,default,BLOQUEADO,No production DOM/repo
+/manifesto,Chromium,1440x900,light,default,BLOQUEADO,No production DOM/repo
+/manifesto,Chromium,1920x1080,dark,default,BLOQUEADO,No production DOM/repo
+/manifesto,Chromium,1920x1080,light,default,BLOQUEADO,No production DOM/repo
+/artigos,Chromium,390x844,dark,default,BLOQUEADO,No production DOM/repo
+/artigos,Chromium,390x844,light,default,BLOQUEADO,No production DOM/repo
+/artigos,Chromium,768x1024,dark,default,BLOQUEADO,No production DOM/repo
+/artigos,Chromium,768x1024,light,default,BLOQUEADO,No production DOM/repo
+/artigos,Chromium,1440x900,dark,default,BLOQUEADO,No production DOM/repo
+/artigos,Chromium,1440x900,light,default,BLOQUEADO,No production DOM/repo
+/artigos,Chromium,1920x1080,dark,default,BLOQUEADO,No production DOM/repo
+/artigos,Chromium,1920x1080,light,default,BLOQUEADO,No production DOM/repo
+/artigos/:slug,Chromium,390x844,dark,default,BLOQUEADO,Slugs could not be discovered
+/artigos/:slug,Chromium,390x844,light,default,BLOQUEADO,Slugs could not be discovered
+/artigos/:slug,Chromium,768x1024,dark,default,BLOQUEADO,Slugs could not be discovered
+/artigos/:slug,Chromium,768x1024,light,default,BLOQUEADO,Slugs could not be discovered
+/artigos/:slug,Chromium,1440x900,dark,default,BLOQUEADO,Slugs could not be discovered
+/artigos/:slug,Chromium,1440x900,light,default,BLOQUEADO,Slugs could not be discovered
+/artigos/:slug,Chromium,1920x1080,dark,default,BLOQUEADO,Slugs could not be discovered
+/artigos/:slug,Chromium,1920x1080,light,default,BLOQUEADO,Slugs could not be discovered
+/projetos,Chromium,390x844,dark,default,BLOQUEADO,No production DOM/repo
+/projetos,Chromium,390x844,light,default,BLOQUEADO,No production DOM/repo
+/projetos,Chromium,768x1024,dark,default,BLOQUEADO,No production DOM/repo
+/projetos,Chromium,768x1024,light,default,BLOQUEADO,No production DOM/repo
+/projetos,Chromium,1440x900,dark,default,BLOQUEADO,No production DOM/repo
+/projetos,Chromium,1440x900,light,default,BLOQUEADO,No production DOM/repo
+/projetos,Chromium,1920x1080,dark,default,BLOQUEADO,No production DOM/repo
+/projetos,Chromium,1920x1080,light,default,BLOQUEADO,No production DOM/repo
+/projetos/:slug,Chromium,390x844,dark,default,BLOQUEADO,Slugs could not be discovered
+/projetos/:slug,Chromium,390x844,light,default,BLOQUEADO,Slugs could not be discovered
+/projetos/:slug,Chromium,768x1024,dark,default,BLOQUEADO,Slugs could not be discovered
+/projetos/:slug,Chromium,768x1024,light,default,BLOQUEADO,Slugs could not be discovered
+/projetos/:slug,Chromium,1440x900,dark,default,BLOQUEADO,Slugs could not be discovered
+/projetos/:slug,Chromium,1440x900,light,default,BLOQUEADO,Slugs could not be discovered
+/projetos/:slug,Chromium,1920x1080,dark,default,BLOQUEADO,Slugs could not be discovered
+/projetos/:slug,Chromium,1920x1080,light,default,BLOQUEADO,Slugs could not be discovered
+/iniciativas,Chromium,390x844,dark,default,BLOQUEADO,No production DOM/repo
+/iniciativas,Chromium,390x844,light,default,BLOQUEADO,No production DOM/repo
+/iniciativas,Chromium,768x1024,dark,default,BLOQUEADO,No production DOM/repo
+/iniciativas,Chromium,768x1024,light,default,BLOQUEADO,No production DOM/repo
+/iniciativas,Chromium,1440x900,dark,default,BLOQUEADO,No production DOM/repo
+/iniciativas,Chromium,1440x900,light,default,BLOQUEADO,No production DOM/repo
+/iniciativas,Chromium,1920x1080,dark,default,BLOQUEADO,No production DOM/repo
+/iniciativas,Chromium,1920x1080,light,default,BLOQUEADO,No production DOM/repo
+/instituto,Chromium,390x844,dark,default,BLOQUEADO,Canonical decision unavailable
+/instituto,Chromium,390x844,light,default,BLOQUEADO,Canonical decision unavailable
+/instituto,Chromium,768x1024,dark,default,BLOQUEADO,Canonical decision unavailable
+/instituto,Chromium,768x1024,light,default,BLOQUEADO,Canonical decision unavailable
+/instituto,Chromium,1440x900,dark,default,BLOQUEADO,Canonical decision unavailable
+/instituto,Chromium,1440x900,light,default,BLOQUEADO,Canonical decision unavailable
+/instituto,Chromium,1920x1080,dark,default,BLOQUEADO,Canonical decision unavailable
+/instituto,Chromium,1920x1080,light,default,BLOQUEADO,Canonical decision unavailable
+/biblioteca,Chromium,390x844,dark,default,BLOQUEADO,No production DOM/repo
+/biblioteca,Chromium,390x844,light,default,BLOQUEADO,No production DOM/repo
+/biblioteca,Chromium,768x1024,dark,default,BLOQUEADO,No production DOM/repo
+/biblioteca,Chromium,768x1024,light,default,BLOQUEADO,No production DOM/repo
+/biblioteca,Chromium,1440x900,dark,default,BLOQUEADO,No production DOM/repo
+/biblioteca,Chromium,1440x900,light,default,BLOQUEADO,No production DOM/repo
+/biblioteca,Chromium,1920x1080,dark,default,BLOQUEADO,No production DOM/repo
+/biblioteca,Chromium,1920x1080,light,default,BLOQUEADO,No production DOM/repo
+/contato,Chromium,390x844,dark,default,BLOQUEADO,Form not exercised
+/contato,Chromium,390x844,light,default,BLOQUEADO,Form not exercised
+/contato,Chromium,768x1024,dark,default,BLOQUEADO,Form not exercised
+/contato,Chromium,768x1024,light,default,BLOQUEADO,Form not exercised
+/contato,Chromium,1440x900,dark,default,BLOQUEADO,Form not exercised
+/contato,Chromium,1440x900,light,default,BLOQUEADO,Form not exercised
+/contato,Chromium,1920x1080,dark,default,BLOQUEADO,Form not exercised
+/contato,Chromium,1920x1080,light,default,BLOQUEADO,Form not exercised
+/ecossistema,Chromium,390x844,dark,default,BLOQUEADO,Redirect not exercised
+/ecossistema,Chromium,390x844,light,default,BLOQUEADO,Redirect not exercised
+/ecossistema,Chromium,768x1024,dark,default,BLOQUEADO,Redirect not exercised
+/ecossistema,Chromium,768x1024,light,default,BLOQUEADO,Redirect not exercised
+/ecossistema,Chromium,1440x900,dark,default,BLOQUEADO,Redirect not exercised
+/ecossistema,Chromium,1440x900,light,default,BLOQUEADO,Redirect not exercised
+/ecossistema,Chromium,1920x1080,dark,default,BLOQUEADO,Redirect not exercised
+/ecossistema,Chromium,1920x1080,light,default,BLOQUEADO,Redirect not exercised
+/laboratorio,Chromium,390x844,dark,default,BLOQUEADO,Redirect not exercised
+/laboratorio,Chromium,390x844,light,default,BLOQUEADO,Redirect not exercised
+/laboratorio,Chromium,768x1024,dark,default,BLOQUEADO,Redirect not exercised
+/laboratorio,Chromium,768x1024,light,default,BLOQUEADO,Redirect not exercised
+/laboratorio,Chromium,1440x900,dark,default,BLOQUEADO,Redirect not exercised
+/laboratorio,Chromium,1440x900,light,default,BLOQUEADO,Redirect not exercised
+/laboratorio,Chromium,1920x1080,dark,default,BLOQUEADO,Redirect not exercised
+/laboratorio,Chromium,1920x1080,light,default,BLOQUEADO,Redirect not exercised
+/arquiteturas,Chromium,390x844,dark,default,BLOQUEADO,Redirect not exercised
+/arquiteturas,Chromium,390x844,light,default,BLOQUEADO,Redirect not exercised
+/arquiteturas,Chromium,768x1024,dark,default,BLOQUEADO,Redirect not exercised
+/arquiteturas,Chromium,768x1024,light,default,BLOQUEADO,Redirect not exercised
+/arquiteturas,Chromium,1440x900,dark,default,BLOQUEADO,Redirect not exercised
+/arquiteturas,Chromium,1440x900,light,default,BLOQUEADO,Redirect not exercised
+/arquiteturas,Chromium,1920x1080,dark,default,BLOQUEADO,Redirect not exercised
+/arquiteturas,Chromium,1920x1080,light,default,BLOQUEADO,Redirect not exercised
+/pesquisa,Chromium,390x844,dark,default,BLOQUEADO,Redirect not exercised
+/pesquisa,Chromium,390x844,light,default,BLOQUEADO,Redirect not exercised
+/pesquisa,Chromium,768x1024,dark,default,BLOQUEADO,Redirect not exercised
+/pesquisa,Chromium,768x1024,light,default,BLOQUEADO,Redirect not exercised
+/pesquisa,Chromium,1440x900,dark,default,BLOQUEADO,Redirect not exercised
+/pesquisa,Chromium,1440x900,light,default,BLOQUEADO,Redirect not exercised
+/pesquisa,Chromium,1920x1080,dark,default,BLOQUEADO,Redirect not exercised
+/pesquisa,Chromium,1920x1080,light,default,BLOQUEADO,Redirect not exercised
+/admin/login,Chromium,390x844,dark,default,BLOQUEADO,Auth flow not exercised
+/admin/login,Chromium,390x844,light,default,BLOQUEADO,Auth flow not exercised
+/admin/login,Chromium,768x1024,dark,default,BLOQUEADO,Auth flow not exercised
+/admin/login,Chromium,768x1024,light,default,BLOQUEADO,Auth flow not exercised
+/admin/login,Chromium,1440x900,dark,default,BLOQUEADO,Auth flow not exercised
+/admin/login,Chromium,1440x900,light,default,BLOQUEADO,Auth flow not exercised
+/admin/login,Chromium,1920x1080,dark,default,BLOQUEADO,Auth flow not exercised
+/admin/login,Chromium,1920x1080,light,default,BLOQUEADO,Auth flow not exercised
+/admin,Chromium,390x844,dark,default,BLOQUEADO,Auth protection not exercised
+/admin,Chromium,390x844,light,default,BLOQUEADO,Auth protection not exercised
+/admin,Chromium,768x1024,dark,default,BLOQUEADO,Auth protection not exercised
+/admin,Chromium,768x1024,light,default,BLOQUEADO,Auth protection not exercised
+/admin,Chromium,1440x900,dark,default,BLOQUEADO,Auth protection not exercised
+/admin,Chromium,1440x900,light,default,BLOQUEADO,Auth protection not exercised
+/admin,Chromium,1920x1080,dark,default,BLOQUEADO,Auth protection not exercised
+/admin,Chromium,1920x1080,light,default,BLOQUEADO,Auth protection not exercised
+/admin/manifesto,Chromium,390x844,dark,default,BLOQUEADO,Auth protection not exercised
+/admin/manifesto,Chromium,390x844,light,default,BLOQUEADO,Auth protection not exercised
+/admin/manifesto,Chromium,768x1024,dark,default,BLOQUEADO,Auth protection not exercised
+/admin/manifesto,Chromium,768x1024,light,default,BLOQUEADO,Auth protection not exercised
+/admin/manifesto,Chromium,1440x900,dark,default,BLOQUEADO,Auth protection not exercised
+/admin/manifesto,Chromium,1440x900,light,default,BLOQUEADO,Auth protection not exercised
+/admin/manifesto,Chromium,1920x1080,dark,default,BLOQUEADO,Auth protection not exercised
+/admin/manifesto,Chromium,1920x1080,light,default,BLOQUEADO,Auth protection not exercised
+/admin/contato,Chromium,390x844,dark,default,BLOQUEADO,Auth protection not exercised
+/admin/contato,Chromium,390x844,light,default,BLOQUEADO,Auth protection not exercised
+/admin/contato,Chromium,768x1024,dark,default,BLOQUEADO,Auth protection not exercised
+/admin/contato,Chromium,768x1024,light,default,BLOQUEADO,Auth protection not exercised
+/admin/contato,Chromium,1440x900,dark,default,BLOQUEADO,Auth protection not exercised
+/admin/contato,Chromium,1440x900,light,default,BLOQUEADO,Auth protection not exercised
+/admin/contato,Chromium,1920x1080,dark,default,BLOQUEADO,Auth protection not exercised
+/admin/contato,Chromium,1920x1080,light,default,BLOQUEADO,Auth protection not exercised
+/admin/artigos,Chromium,390x844,dark,default,BLOQUEADO,Auth protection not exercised
+/admin/artigos,Chromium,390x844,light,default,BLOQUEADO,Auth protection not exercised
+/admin/artigos,Chromium,768x1024,dark,default,BLOQUEADO,Auth protection not exercised
+/admin/artigos,Chromium,768x1024,light,default,BLOQUEADO,Auth protection not exercised
+/admin/artigos,Chromium,1440x900,dark,default,BLOQUEADO,Auth protection not exercised
+/admin/artigos,Chromium,1440x900,light,default,BLOQUEADO,Auth protection not exercised
+/admin/artigos,Chromium,1920x1080,dark,default,BLOQUEADO,Auth protection not exercised
+/admin/artigos,Chromium,1920x1080,light,default,BLOQUEADO,Auth protection not exercised
+/admin/artigos/:slug,Chromium,390x844,dark,default,BLOQUEADO,Slugs/auth not exercised
+/admin/artigos/:slug,Chromium,390x844,light,default,BLOQUEADO,Slugs/auth not exercised
+/admin/artigos/:slug,Chromium,768x1024,dark,default,BLOQUEADO,Slugs/auth not exercised
+/admin/artigos/:slug,Chromium,768x1024,light,default,BLOQUEADO,Slugs/auth not exercised
+/admin/artigos/:slug,Chromium,1440x900,dark,default,BLOQUEADO,Slugs/auth not exercised
+/admin/artigos/:slug,Chromium,1440x900,light,default,BLOQUEADO,Slugs/auth not exercised
+/admin/artigos/:slug,Chromium,1920x1080,dark,default,BLOQUEADO,Slugs/auth not exercised
+/admin/artigos/:slug,Chromium,1920x1080,light,default,BLOQUEADO,Slugs/auth not exercised
+/rota-inexistente,Chromium,390x844,dark,default,BLOQUEADO,404/status behavior unavailable
+/rota-inexistente,Chromium,390x844,light,default,BLOQUEADO,404/status behavior unavailable
+/rota-inexistente,Chromium,768x1024,dark,default,BLOQUEADO,404/status behavior unavailable
+/rota-inexistente,Chromium,768x1024,light,default,BLOQUEADO,404/status behavior unavailable
+/rota-inexistente,Chromium,1440x900,dark,default,BLOQUEADO,404/status behavior unavailable
+/rota-inexistente,Chromium,1440x900,light,default,BLOQUEADO,404/status behavior unavailable
+/rota-inexistente,Chromium,1920x1080,dark,default,BLOQUEADO,404/status behavior unavailable
+/rota-inexistente,Chromium,1920x1080,light,default,BLOQUEADO,404/status behavior unavailable
